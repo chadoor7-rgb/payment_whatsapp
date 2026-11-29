@@ -91,7 +91,346 @@
   </div>
   <button class="menu-toggle" aria-label="منو" aria-expanded="false">☰</button>
 </header>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>چادر کودک | تولید مستقیم و سفارشی در چادردوزی جزیره آمل</title>
+  <meta name="description" content="خرید چادر کودک ایمن و باکیفیت با دوخت سفارشی در کارگاه چادردوزی جزیره آمل. طرح‌های جذاب، اسکلت ایمن و ارسال به سراسر ایران. مشاوره رایگان.">
+  
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Tahoma, 'Segoe UI', sans-serif;
+      line-height: 1.9;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      background: #f7f9f8;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .hero {
+      background: white;
+      border-radius: 20px;
+      padding: 40px 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 32px;
+      color: #1a5f4a;
+      margin-bottom: 12px;
+    }
+    .hero .subtitle {
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 25px;
+    }
+    .badge {
+      display: inline-block;
+      background: #e8f5f0;
+      color: #1a5f4a;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 14px;
+      margin: 0 5px 15px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 30px 0;
+    }
+    .gallery img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 14px;
+      background: #eaeaea;
+    }
+    .cta-main {
+      background: linear-gradient(135deg, #1a5f4a, #2d8a6e);
+      color: white;
+      border-radius: 18px;
+      padding: 35px 25px;
+      text-align: center;
+      margin: 35px 0;
+    }
+    .cta-main h2 {
+      margin: 0 0 10px;
+      font-size: 24px;
+    }
+    .btn-whatsapp {
+      display: inline-block;
+      background: #25D366;
+      color: white !important;
+      padding: 16px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 18px;
+      transition: 0.3s;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+    }
+    .btn-whatsapp:hover {
+      background: #1da851;
+      transform: translateY(-3px);
+    }
+    .section {
+      background: white;
+      border-radius: 18px;
+      padding: 35px 30px;
+      margin-bottom: 28px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+    }
+    .section h2 {
+      color: #1a5f4a;
+      font-size: 24px;
+      margin-top: 0;
+      border-bottom: 3px solid #e0f0ea;
+      padding-bottom: 12px;
+    }
+    .section h3 {
+      color: #1a5f4a;
+      margin-top: 28px;
+    }
+    .specs-box {
+      background: #f0f7f4;
+      border-radius: 14px;
+      padding: 25px;
+      margin: 25px 0;
+    }
+    .specs-box ul {
+      padding-right: 20px;
+      margin: 0;
+    }
+    .specs-box li {
+      margin-bottom: 10px;
+    }
+    .highlight {
+      background: #fff8e6;
+      border-right: 5px solid #f0b429;
+      padding: 18px 22px;
+      border-radius: 0 12px 12px 0;
+      margin: 25px 0;
+    }
+    .faq-item {
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #eee;
+    }
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+    .faq-item strong {
+      display: block;
+      color: #1a5f4a;
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+    @media (max-width: 768px) {
+      .two-col { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 26px; }
+    }
+    .check-list {
+      list-style: none;
+      padding: 0;
+    }
+    .check-list li {
+      padding: 8px 0 8px 0;
+      position: relative;
+      padding-right: 30px;
+    }
+    .check-list li::before {
+      content: "✓";
+      color: #1a5f4a;
+      font-weight: bold;
+      position: absolute;
+      right: 0;
+    }
+  </style>
+</head>
+<body>
 
+<div class="container">
+
+  <!-- هیرو -->
+  <div class="hero">
+    <div>
+      <span class="badge">تولید مستقیم در آمل</span>
+      <span class="badge">دوخت سفارشی</span>
+      <span class="badge">ایمن برای کودک</span>
+    </div>
+    <h1>چادر کودک | طرح‌های جذاب و ایمن</h1>
+    <p class="subtitle">
+      چادر کودک با دوخت تمیز و اسکلت ایمن در کارگاه چادردوزی جزیره آمل.<br>
+      مناسب بازی داخل منزل، حیاط و اولین تجربه کمپینگ بچه‌ها.
+    </p>
+
+    <!-- گالری (آدرس عکس‌های واقعی خودتان را جایگزین کنید) -->
+    <div class="gallery">
+      <img src="images/kids-tent-1.jpg" alt="چادر کودک طرح سگ - چادردوزی جزیره">
+      <img src="images/kids-tent-2.jpg" alt="چادر کودک باز شده">
+      <img src="images/kids-tent-3.jpg" alt="جزئیات دوخت و زیپ چادر کودک">
+      <img src="images/kids-tent-4.jpg" alt="چادر کودک در حال استفاده">
+    </div>
+
+    <a href="https://wa.me/989118031241?text=سلام، می‌خوام در مورد چادر کودک مشاوره بگیرم و سفارش بدم" class="btn-whatsapp" target="_blank">
+      مشاوره و ثبت سفارش در واتساپ
+    </a>
+  </div>
+
+  <!-- معرفی محصول -->
+  <div class="section">
+    <h2>چادر کودک چادردوزی جزیره</h2>
+    <p>
+      چادر کودک فقط یک وسیله بازی نیست. فضایی برای تخیل، قصه‌گویی و گاهی اولین تجربه استقلال بچه‌هاست. 
+      ما در کارگاه جاده هراز آمل، چادر کودک را با تمرکز روی <strong>ایمنی</strong>، <strong>دوخت محکم</strong> و <strong>طرح‌های جذاب</strong> تولید می‌کنیم.
+    </p>
+    <p>
+      فرقی نمی‌کند بخواهید برای داخل منزل سفارش دهید یا مدلی مقاوم‌تر برای حیاط و سفر؛ امکان دوخت کاملاً سفارشی وجود دارد.
+    </p>
+  </div>
+
+  <!-- مشخصات فنی -->
+  <div class="section">
+    <h2>مشخصات فنی</h2>
+    <div class="specs-box">
+      <ul>
+        <li><strong>مناسب سن:</strong> ۳ تا ۱۰ سال (بسته به ابعاد)</li>
+        <li><strong>ابعاد استاندارد:</strong> حدود ۱۲۰ × ۱۲۰ × ۱۳۰ سانتی‌متر (قابل تغییر)</li>
+        <li><strong>جنس پارچه:</strong> پلی‌استر سبک و مقاوم + توری برای تهویه</li>
+        <li><strong>اسکلت:</strong> فایبرگلاس نرم و بدون لبه تیز</li>
+        <li><strong>ویژگی‌ها:</strong> درب زیپی روان، پنجره‌های توری، کف یکپارچه، نصب بسیار آسان</li>
+        <li><strong>قابلیت شستشو:</strong> دارد</li>
+        <li><strong>وزن تقریبی:</strong> ۱.۸ تا ۲.۴ کیلوگرم</li>
+        <li><strong>امکان سفارش:</strong> طرح، رنگ و ابعاد دلخواه</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- دکمه میانی -->
+  <div class="cta-main">
+    <h2>می‌خوای طرح دلخواهت رو سفارش بدی؟</h2>
+    <p>قیمت و زمان آماده‌سازی را همین حالا در واتساپ بپرس</p>
+    <a href="https://wa.me/989118031241?text=سلام، برای سفارش چادر کودک طرح و قیمت می‌خوام" class="btn-whatsapp" target="_blank">
+      استعلام قیمت و ثبت سفارش
+    </a>
+  </div>
+
+  <!-- چرا ما -->
+  <div class="section">
+    <h2>چرا چادر کودک را از چادردوزی جزیره بخرید؟</h2>
+    <ul class="check-list">
+      <li>تولید مستقیم در کارگاه آمل (بدون واسطه)</li>
+      <li>اسکلت ایمن و بدون نقاط برنده</li>
+      <li>دوخت تمیز و محکم (نه دوخت‌های شل ارزان)</li>
+      <li>امکان سفارش طرح و ابعاد دقیقاً مطابق نیاز شما</li>
+      <li>پارچه بدون بوی نامطبوع و مناسب تماس با پوست کودک</li>
+      <li>پشتیبانی واقعی بعد از فروش</li>
+      <li>ارسال به سراسر ایران</li>
+    </ul>
+  </div>
+
+  <!-- راهنمای انتخاب -->
+  <div class="section">
+    <h2>راهنمای انتخاب چادر کودک مناسب</h2>
+
+    <h3>۱. ایمنی؛ مهم‌ترین معیار</h3>
+    <div class="highlight">
+      چادر کودک باید از موادی ساخته شود که برای تماس طولانی با پوست مناسب باشد. اسکلت نباید لبه تیز داشته باشد و زیپ‌ها باید روان کار کنند.
+    </div>
+    <ul>
+      <li>پارچه بدون بوی تند و مواد شیمیایی مشکوک</li>
+      <li>اسکلت بدون لبه تیز یا نقاط برنده</li>
+      <li>زیپ‌های روان و باکیفیت</li>
+      <li>تهویه مناسب برای جلوگیری از گرم شدن بیش از حد</li>
+    </ul>
+
+    <h3>۲. تفاوت چادر بازی خانگی و چادر مسافرتی کودک</h3>
+    <div class="two-col">
+      <div>
+        <strong>چادر بازی خانگی:</strong>
+        <p>سبک‌تر، رنگی‌تر و مناسب استفاده داخل منزل یا حیاط. بیشتر برای بازی و قصه‌گویی طراحی شده است.</p>
+      </div>
+      <div>
+        <strong>چادر مسافرتی کودک:</strong>
+        <p>مقاوم‌تر است و می‌تواند در سفر و کمپینگ واقعی هم استفاده شود. دوام پارچه و اسکلت اهمیت بیشتری دارد.</p>
+      </div>
+    </div>
+
+    <h3>۳. اندازه مناسب بر اساس سن</h3>
+    <ul>
+      <li><strong>۲ تا ۴ سال:</strong> چادر کوچک و کم‌ارتفاع که کودک احساس امنیت کند.</li>
+      <li><strong>۵ تا ۸ سال:</strong> فضای بیشتر برای بازی با اسباب‌بازی یا استراحت کوتاه.</li>
+      <li><strong>۹ سال به بالا:</strong> مدل‌های بزرگ‌تر که حتی در کمپینگ خانوادگی قابل استفاده باشند.</li>
+    </ul>
+  </div>
+
+  <!-- سوالات متداول -->
+  <div class="section">
+    <h2>سوالات متداول</h2>
+
+    <div class="faq-item">
+      <strong>آیا امکان سفارش طرح دلخواه وجود دارد؟</strong>
+      <p>بله. طرح سگ، گربه، شاهزاده، فضانورد، دایناسور و بسیاری طرح‌های دیگر قابل سفارش است. رنگ و ابعاد هم قابل تغییر است.</p>
+    </div>
+
+    <div class="faq-item">
+      <strong>نصب چادر سخت است؟</strong>
+      <p>خیر. معمولاً کمتر از ۲ دقیقه نصب می‌شود و حتی خود کودک هم می‌تواند کمک کند.</p>
+    </div>
+
+    <div class="faq-item">
+      <strong>آیا چادر کودک ضدآب است؟</strong>
+      <p>مدل استاندارد بیشتر برای بازی داخل منزل و حیاط طراحی شده. در صورت نیاز به مدل مقاوم‌تر در برابر رطوبت، می‌توانید به‌صورت سفارشی سفارش دهید.</p>
+    </div>
+
+    <div class="faq-item">
+      <strong>چطور سفارش ثبت کنم؟</strong>
+      <p>کافی است روی دکمه واتساپ بزنید و سن کودک، طرح مورد علاقه و ابعاد تقریبی فضای خود را بگویید. قیمت و زمان آماده‌سازی اعلام می‌شود.</p>
+    </div>
+
+    <div class="faq-item">
+      <strong>ارسال به شهرهای دیگر انجام می‌شود؟</strong>
+      <p>بله، به سراسر ایران ارسال داریم.</p>
+    </div>
+  </div>
+
+  <!-- نکات نگهداری -->
+  <div class="section">
+    <h2>نکات نگهداری چادر کودک</h2>
+    <ul>
+      <li>بعد از هر استفاده آن را کاملاً خشک کنید</li>
+      <li>از قرار دادن چادر خیس داخل کیف خودداری کنید</li>
+      <li>دور از حرارت مستقیم و وسایل نوک‌تیز نگهداری شود</li>
+      <li>زیپ‌ها را با آرامش باز و بسته کنید</li>
+    </ul>
+  </div>
+
+  <!-- دعوت نهایی -->
+  <div class="cta-main">
+    <h2>آماده سفارش چادر کودک هستید؟</h2>
+    <p>تیم چادردوزی جزیره در آمل آماده مشاوره و دوخت سفارشی برای شماست</p>
+    <a href="https://wa.me/989118031241?text=سلام، می‌خوام چادر کودک سفارش بدم" class="btn-whatsapp" target="_blank">
+      شروع سفارش در واتساپ
+    </a>
+    <p style="margin-top: 15px; font-size: 14px; opacity: 0.9;">پاسخگویی همه‌روزه از ۸ صبح تا ۱۰ شب</p>
+  </div>
+
+</di
   <h1>چادر کودک | راهنمای انتخاب ایمن و مناسب</h1>
   <p>
     چادر کودک فقط یک وسیله بازی نیست؛ فضایی برای تخیل، آرامش و گاهی حتی اولین تجربه کمپینگ بچه‌هاست. 
