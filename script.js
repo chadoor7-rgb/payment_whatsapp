@@ -11,7 +11,7 @@
 
   const CART_KEY = "chadoor_cart";
   const WA_NUMBER = "989118031241";
-  const FALLBACK_IMAGE = "hero-chadoor.webp";
+  const FALLBACK_IMAGE = "images/hero-chadoor.webp";
 
   /* ---------- ابزارهای عمومی ---------- */
 
