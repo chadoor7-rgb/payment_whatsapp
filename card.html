@@ -1,424 +1,453 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>کارت ویزیت دیجیتال | چادردوزی جزیره J.A.T</title>
+  <meta name="description" content="چادردوزی جزیره J.A.T - تولیدکننده تخصصی چادر مسافرتی، برزنتی و تجهیزات کمپینگ در آمل">
+  <meta name="theme-color" content="#0d9488">
 
-<title>کارت ویزیت دیجیتال چادردوزی جزیره J.A.T</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
 
-<meta name="description" content="کارت ویزیت رسمی چادردوزی جزیره J.A.T تولیدکننده انواع چادر مسافرتی، برزنت، سایبان و تجهیزات سفری در آمل.">
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --primary-light: #ccfbf1;
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+    }
 
-<meta name="theme-color" content="#123f39">
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-<link rel="canonical" href="https://chadooor.ir/card.html">
+    body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background: linear-gradient(160deg, #e0f2fe 0%, #f0fdfa 50%, #f1f5f9 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      color: var(--text);
+      line-height: 1.7;
+    }
 
-<style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+    .card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--card-bg);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
 
-body {
-  font-family: Tahoma, Arial, sans-serif;
-  background: #f1f4f1;
-  color: #20302b;
-  line-height: 1.9;
-}
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 50%, #14b8a6 100%);
+      padding: 36px 24px 32px;
+      text-align: center;
+      position: relative;
+    }
 
-a {
-  text-decoration: none;
-  color: inherit;
-}
+    .logo-wrapper {
+      width: 92px;
+      height: 92px;
+      background: white;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+      overflow: hidden;
+      border: 4px solid rgba(255,255,255,0.3);
+    }
 
-.container {
-  width: 92%;
-  max-width: 850px;
-  margin: auto;
-}
+    .logo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
-/* سربرگ */
+    .logo-text {
+      font-size: 28px;
+      font-weight: 700;
+      color: #0f766e;
+      letter-spacing: -1px;
+    }
 
-.header {
-  background: linear-gradient(135deg,#102f2a,#1c6155);
-  color: white;
-  padding: 45px 20px 85px;
-  text-align: center;
-  border-bottom: 5px solid #c9a96e;
-}
+    .brand-name {
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
 
-.logo {
-  width: 115px;
-  height: 95px;
-  object-fit: contain;
-  background: white;
-  border-radius: 18px;
-  padding: 8px;
-  margin-bottom: 15px;
-}
+    .brand-en {
+      font-size: 15px;
+      color: #ccfbf1;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
 
-.header h1 {
-  font-size: 29px;
-  margin-bottom: 8px;
-}
+    .main-slogan {
+      font-size: 13.5px;
+      color: #fff;
+      background: rgba(255,255,255,0.2);
+      display: inline-block;
+      padding: 7px 18px;
+      border-radius: 50px;
+      font-weight: 500;
+      backdrop-filter: blur(4px);
+    }
 
-.header h1 span {
-  color: #e2c48a;
-}
+    /* Body */
+    .body {
+      padding: 30px 22px 24px;
+    }
 
-.header p {
-  color: #e4eee9;
-  font-size: 14px;
-}
+    .intro {
+      text-align: center;
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+      line-height: 1.85;
+    }
 
-.slogan {
-  color: #e2c48a !important;
-  margin-top: 12px;
-}
+    .intro strong {
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
 
-/* کارت اصلی */
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 26px;
+    }
 
-.main-card {
-  background: white;
-  width: 92%;
-  max-width: 760px;
-  margin: -48px auto 30px;
-  padding: 28px;
-  border-radius: 22px;
-  box-shadow: 0 12px 40px rgba(0,0,0,.08);
-  position: relative;
-}
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 18px;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.22s ease;
+      border: none;
+      cursor: pointer;
+    }
 
-.section-title {
-  color: #155e55;
-  font-size: 19px;
-  margin-bottom: 18px;
-  border-right: 4px solid #c9a96e;
-  padding-right: 12px;
-}
+    .btn-call {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.25);
+    }
+    .btn-call:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(13, 148, 136, 0.35);
+    }
 
-/* دکمه ها */
+    .btn-wa {
+      background: #25D366;
+      color: white;
+      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.25);
+    }
+    .btn-wa:hover {
+      background: #1da851;
+      transform: translateY(-2px);
+    }
 
-.buttons {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 12px;
-}
+    .btn-save {
+      background: #0f172a;
+      color: white;
+    }
+    .btn-save:hover {
+      background: #1e293b;
+      transform: translateY(-2px);
+    }
 
-.btn {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: #f6f8f6;
-  border: 1px solid #e1e9e3;
-  padding: 14px;
-  border-radius: 13px;
-  transition: .25s;
-  font-size: 14px;
-}
+    .btn-dark {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+    }
+    .btn-dark:hover {
+      background: #e2e8f0;
+      transform: translateY(-2px);
+    }
 
-.btn:hover {
-  background: #eaf3ed;
-  border-color: #155e55;
-  transform: translateY(-3px);
-}
+    .btn-outline {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1.5px solid #cbd5e1;
+    }
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: #f0fdfa;
+    }
 
-.icon {
-  background: #155e55;
-  color: white;
-  min-width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  display: grid;
-  place-items: center;
-  font-size: 19px;
-}
+    /* Info Box */
+    .info-box {
+      background: #f8fafc;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 22px;
+      border: 1px solid var(--border);
+    }
 
-.btn strong {
-  display: block;
-  color: #174b40;
-}
+    .info-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+    .info-row:last-child {
+      margin-bottom: 0;
+    }
 
-.btn small {
-  display: block;
-  color: #78847e;
-  font-size: 11px;
-  direction: ltr;
-  text-align: right;
-}
+    .info-icon {
+      font-size: 18px;
+      width: 26px;
+      text-align: center;
+      flex-shrink: 0;
+    }
 
-/* اطلاعات */
+    .info-content strong {
+      display: block;
+      color: #0f172a;
+      margin-bottom: 3px;
+      font-weight: 600;
+    }
+    .info-content span {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
 
-.info {
-  margin-top: 28px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
+    /* Trust */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 26px;
+    }
 
-.info-box {
-  background: #f5f7f4;
-  padding: 16px;
-  border-radius: 13px;
-  border: 1px solid #e4e9e4;
-}
+    .trust-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 8px;
+      text-align: center;
+    }
 
-.info-box strong {
-  color: #155e55;
-  display: block;
-  margin-bottom: 5px;
-  font-size: 13px;
-}
+    .trust-item .icon {
+      font-size: 22px;
+      margin-bottom: 7px;
+    }
 
-.info-box p {
-  font-size: 12px;
-  color: #58665f;
-}
+    .trust-item .label {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      font-weight: 500;
+    }
 
-/* شبکه اجتماعی */
+    /* QR */
+    .qr-section {
+      text-align: center;
+      padding: 20px 0 6px;
+      border-top: 1px solid var(--border);
+    }
 
-.social {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 14px;
-}
+    .qr-box {
+      width: 150px;
+      height: 150px;
+      background: #fff;
+      margin: 14px auto;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 13px;
+      border: 5px solid var(--primary);
+      font-weight: 500;
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.15);
+    }
 
-.social a {
-  background: #edf3ee;
-  color: #155e55;
-  padding: 8px 13px;
-  border-radius: 30px;
-  font-size: 12px;
-  border: 1px solid #dfe9e1;
-}
+    .qr-note {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
 
-/* QR */
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 12.5px;
+      color: #94a3b8;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+    }
 
-.qr-section {
-  background: #f3f6f2;
-  margin-top: 28px;
-  border-radius: 16px;
-  padding: 20px;
-  text-align: center;
-}
-
-.qr-section img {
-  width: 125px;
-  height: 125px;
-  object-fit: contain;
-  margin-top: 12px;
-  background: white;
-  padding: 5px;
-  border-radius: 10px;
-}
-
-.qr-section p {
-  color: #65736b;
-  font-size: 12px;
-}
-
-/* فوتر */
-
-.footer {
-  text-align: center;
-  color: #75827b;
-  font-size: 12px;
-  padding: 25px 10px 35px;
-}
-
-.footer strong {
-  color: #155e55;
-}
-
-/* موبایل */
-
-@media(max-width:600px) {
-  .header h1 {
-    font-size: 23px;
-  }
-
-  .main-card {
-    padding: 19px;
-  }
-
-  .buttons {
-    grid-template-columns: 1fr;
-  }
-
-  .info {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
+    @media (max-width: 400px) {
+      .brand-name { font-size: 24px; }
+      .trust-grid { grid-template-columns: 1fr; gap: 8px; }
+    }
+  </style>
 </head>
-
 <body>
 
-<header class="header">
+  <div class="card">
 
-  <!-- لوگوی سایت -->
-  <img
-    class="logo"
-    src="https://chadooor.ir/images/favicon.svg"
-    alt="لوگوی چادردوزی جزیره J.A.T"
-    onerror="this.style.display='none'"
-  >
-
-  <h1>
-    چادردوزی جزیره
-    <span>J.A.T</span>
-  </h1>
-
-  <p>
-    تولیدکننده انواع چادر مسافرتی، برزنت، سایبان و تجهیزات سفری
-  </p>
-
-  <p class="slogan">
-    برای هر مسیر، یک پناه مطمئن.
-  </p>
-
-</header>
-
-<main class="main-card">
-
-  <h2 class="section-title">راه‌های ارتباطی با ما</h2>
-
-  <div class="buttons">
-
-    <a class="btn" href="tel:+989118031241">
-      <span class="icon">☎</span>
-      <span>
-        <strong>تماس با ما</strong>
-        <small>09118031241</small>
-      </span>
-    </a>
-
-    <a class="btn" href="https://wa.me/989118031241">
-      <span class="icon">◉</span>
-      <span>
-        <strong>واتساپ شماره اول</strong>
-        <small>ارسال پیام مستقیم</small>
-      </span>
-    </a>
-
-    <a class="btn" href="https://wa.me/989158017134">
-      <span class="icon">◉</span>
-      <span>
-        <strong>واتساپ شماره دوم</strong>
-        <small>ارسال پیام مستقیم</small>
-      </span>
-    </a>
-
-    <a class="btn" href="https://chadooor.ir/shop.html">
-      <span class="icon">▦</span>
-      <span>
-        <strong>فروشگاه اینترنتی</strong>
-        <small>مشاهده محصولات</small>
-      </span>
-    </a>
-
-    <a class="btn" href="https://chadooor.ir/gallery.html">
-      <span class="icon">▧</span>
-      <span>
-        <strong>گالری تصاویر</strong>
-        <small>مشاهده نمونه کارها</small>
-      </span>
-    </a>
-
-    <a class="btn" href="https://maps.app.goo.gl/tmTA6vygLnNnsPhe6" target="_blank" rel="noopener">
-      <span class="icon">⌖</span>
-      <span>
-        <strong>موقعیت کارگاه</strong>
-        <small>مسیریابی در نقشه</small>
-      </span>
-    </a>
-
-  </div>
-
-  <div class="info">
-
-    <div class="info-box">
-      <strong>📍 آدرس کارگاه</strong>
-      <p>
-        مازندران، آمل، جاده هراز،
-        روبروی پلیس‌راه محمدآباد
-      </p>
+    <!-- Header -->
+    <div class="header">
+      <div class="logo-wrapper">
+        <!-- اگر لوگو داری، خط پایین را فعال و خط بعدی را حذف کن -->
+        <!-- <img src="logo.png" alt="لوگو چادردوزی جزیره"> -->
+        <div class="logo-text">JAT</div>
+      </div>
+      <h1 class="brand-name">چادردوزی جزیره</h1>
+      <div class="brand-en">J.A.T</div>
+      <div class="main-slogan">تولید مستقیم در آمل • بیش از ۲۰ سال تجربه</div>
     </div>
 
-    <div class="info-box">
-      <strong>🕒 ساعات کاری</strong>
-      <p>
-        همه‌روزه از ساعت ۸ صبح تا ۲۲ شب
+    <!-- Body -->
+    <div class="body">
+
+      <p class="intro">
+        تولیدکننده تخصصی <strong>چادر مسافرتی</strong>، <strong>برزنتی</strong>، سایبان و تجهیزات کمپینگ.<br>
+        دوخت سفارشی با تمرکز روی دوام واقعی در شرایط شمال ایران.
       </p>
+
+      <!-- دکمه‌ها -->
+      <div class="btn-group">
+        <a href="tel:+989118031241" class="btn btn-call">
+          ☎ تماس مستقیم — ۰۹۱۱ ۸۰۳ ۱۲۴۱
+        </a>
+
+        <a href="https://wa.me/989118031241?text=سلام، از کارت ویزیت دیجیتال پیام می‌دم" 
+           class="btn btn-wa" target="_blank" rel="noopener">
+          واتساپ شماره اول
+        </a>
+
+        <a href="https://wa.me/989158017134?text=سلام، از کارت ویزیت دیجیتال پیام می‌دم" 
+           class="btn btn-wa" target="_blank" rel="noopener">
+          واتساپ شماره دوم
+        </a>
+
+        <!-- دکمه ذخیره مخاطب -->
+        <button onclick="downloadVCard()" class="btn btn-save">
+          📥 ذخیره در مخاطبین
+        </button>
+
+        <a href="https://chadooor.ir/shop.html" class="btn btn-dark">
+          مشاهده فروشگاه و محصولات
+        </a>
+
+        <a href="https://chadooor.ir/gallery.html" class="btn btn-dark">
+          گالری نمونه کارها
+        </a>
+
+        <a href="https://maps.app.goo.gl/tmTA6vygLnNnsPhe6" 
+           class="btn btn-outline" target="_blank" rel="noopener">
+          ✦ مسیریابی کارگاه روی نقشه
+        </a>
+      </div>
+
+      <!-- اطلاعات -->
+      <div class="info-box">
+        <div class="info-row">
+          <div class="info-icon">📍</div>
+          <div class="info-content">
+            <strong>آدرس کارگاه</strong>
+            <span>مازندران، آمل، جاده هراز، روبروی پلیس‌راه محمدآباد</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">🕒</div>
+          <div class="info-content">
+            <strong>ساعات پاسخگویی</strong>
+            <span>همه‌روزه از ساعت ۸ صبح تا ۲۲ شب</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- نقاط قوت -->
+      <div class="trust-grid">
+        <div class="trust-item">
+          <div class="icon">✂️</div>
+          <div class="label">تولید مستقیم<br>بدون واسطه</div>
+        </div>
+        <div class="trust-item">
+          <div class="icon">🛠️</div>
+          <div class="label">دوخت<br>کاملاً سفارشی</div>
+        </div>
+        <div class="trust-item">
+          <div class="icon">🔧</div>
+          <div class="label">تعمیر تخصصی<br>چادر</div>
+        </div>
+      </div>
+
+      <!-- QR -->
+      <div class="qr-section">
+        <div class="qr-box">
+          <!-- تصویر QR را اینجا قرار دهید -->
+          کد QR
+        </div>
+        <p class="qr-note">برای ذخیره سریع اطلاعات، کد را اسکن کنید</p>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      © چادردوزی جزیره J.A.T — تولید مستقیم در آمل
     </div>
 
   </div>
 
-  <h2 class="section-title" style="margin-top:28px">
-    شبکه‌های اجتماعی
-  </h2>
+  <script>
+    function downloadVCard() {
+      const vcard = `BEGIN:VCARD
+VERSION:3.0
+FN:چادردوزی جزیره J.A.T
+ORG:چادردوزی جزیره
+TEL;TYPE=CELL:+989118031241
+TEL;TYPE=CELL:+989158017134
+ADR:;;جاده هراز، روبروی پلیس‌راه محمدآباد;آمل;مازندران;;ایران
+URL:https://chadooor.ir
+EMAIL:
+NOTE:تولیدکننده تخصصی چادر مسافرتی و برزنتی | تولید مستقیم در آمل
+END:VCARD`;
 
-  <div class="social">
-
-    <a href="https://instagram.com/chadoor_" target="_blank" rel="noopener">
-      Instagram @chadoor_
-    </a>
-
-    <a href="https://instagram.com/chadortent.ir" target="_blank" rel="noopener">
-      Instagram @chadortent.ir
-    </a>
-
-    <a href="https://t.me/gattent" target="_blank" rel="noopener">
-      Telegram
-    </a>
-
-    <a href="https://youtube.com/@chadortent" target="_blank" rel="noopener">
-      YouTube
-    </a>
-
-    <a href="https://linktr.ee/chadoor" target="_blank" rel="noopener">
-      Linktree
-    </a>
-
-  </div>
-
-  <div class="qr-section">
-
-    <h3>کارت ویزیت دیجیتال J.A.T</h3>
-
-    <p>
-      برای دسترسی سریع به اطلاعات تماس،
-      کد QR را اسکن کنید.
-    </p>
-
-    <img
-      src="card-qr.png"
-      alt="QR Code کارت ویزیت چادردوزی جزیره"
-    >
-
-    <p>https://chadooor.ir/card.html</p>
-
-  </div>
-
-</main>
-
-<footer class="footer">
-
-  <strong>چادردوزی جزیره J.A.T</strong>
-
-  <p>برای هر مسیر، یک پناه مطمئن.</p>
-
-  <p>
-    <a href="https://chadooor.ir">
-      chadooor.ir
-    </a>
-  </p>
-
-  <p>© تمامی حقوق محفوظ است.</p>
-
-</footer>
+      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Chadooor-JAT.vcf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    }
+  </script>
 
 </body>
 </html>
