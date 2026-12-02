@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>کارت ویزیت دیجیتال | چادردوزی جزیره J.A.T</title>
-  <meta name="description" content="چادردوزی جزیره J.A.T - تولیدکننده تخصصی چادر مسافرتی، برزنتی و تجهیزات کمپینگ در آمل">
+  <meta name="description" content="چادردوزی جزیره J.A.T - تولیدکننده تخصصی چادر مسافرتی و برزنتی در آمل">
   <meta name="theme-color" content="#0d9488">
 
   <style>
@@ -13,13 +13,11 @@
     :root {
       --primary: #0d9488;
       --primary-dark: #0f766e;
-      --primary-light: #ccfbf1;
       --bg: #f1f5f9;
       --card-bg: #ffffff;
       --text: #0f172a;
       --text-muted: #64748b;
       --border: #e2e8f0;
-      --shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
     }
 
     * {
@@ -46,49 +44,41 @@
       background: var(--card-bg);
       border-radius: 28px;
       overflow: hidden;
-      box-shadow: var(--shadow);
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.12);
       border: 1px solid var(--border);
     }
 
     /* Header */
     .header {
-      background: linear-gradient(135deg, #0f766e 0%, #0d9488 50%, #14b8a6 100%);
-      padding: 36px 24px 32px;
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #14b8a6 100%);
+      padding: 36px 24px 30px;
       text-align: center;
-      position: relative;
     }
 
     .logo-wrapper {
-      width: 92px;
-      height: 92px;
-      background: white;
+      width: 90px;
+      height: 90px;
+      background: #ffffff;
       border-radius: 50%;
-      margin: 0 auto 18px;
+      margin: 0 auto 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
-      overflow: hidden;
-      border: 4px solid rgba(255,255,255,0.3);
-    }
-
-    .logo-wrapper img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      border: 4px solid rgba(255,255,255,0.35);
     }
 
     .logo-text {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
       color: #0f766e;
-      letter-spacing: -1px;
+      letter-spacing: -0.5px;
     }
 
     .brand-name {
-      font-size: 28px;
+      font-size: 27px;
       font-weight: 700;
-      color: #fff;
+      color: #ffffff;
       margin-bottom: 4px;
     }
 
@@ -101,18 +91,17 @@
 
     .main-slogan {
       font-size: 13.5px;
-      color: #fff;
+      color: #ffffff;
       background: rgba(255,255,255,0.2);
       display: inline-block;
-      padding: 7px 18px;
+      padding: 7px 16px;
       border-radius: 50px;
       font-weight: 500;
-      backdrop-filter: blur(4px);
     }
 
     /* Body */
     .body {
-      padding: 30px 22px 24px;
+      padding: 28px 22px 22px;
     }
 
     .intro {
@@ -128,7 +117,6 @@
       font-weight: 600;
     }
 
-    /* Buttons */
     .btn-group {
       display: flex;
       flex-direction: column;
@@ -159,13 +147,11 @@
     .btn-call:hover {
       background: var(--primary-dark);
       transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(13, 148, 136, 0.35);
     }
 
     .btn-wa {
       background: #25D366;
       color: white;
-      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.25);
     }
     .btn-wa:hover {
       background: #1da851;
@@ -202,7 +188,6 @@
       background: #f0fdfa;
     }
 
-    /* Info Box */
     .info-box {
       background: #f8fafc;
       border-radius: 18px;
@@ -225,7 +210,6 @@
       font-size: 18px;
       width: 26px;
       text-align: center;
-      flex-shrink: 0;
     }
 
     .info-content strong {
@@ -237,10 +221,8 @@
     .info-content span {
       color: var(--text-muted);
       font-size: 13.5px;
-      line-height: 1.6;
     }
 
-    /* Trust */
     .trust-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -258,45 +240,46 @@
 
     .trust-item .icon {
       font-size: 22px;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
 
     .trust-item .label {
       font-size: 12px;
       color: var(--text-muted);
-      line-height: 1.45;
+      line-height: 1.4;
       font-weight: 500;
     }
 
-    /* QR */
     .qr-section {
       text-align: center;
-      padding: 20px 0 6px;
+      padding-top: 18px;
       border-top: 1px solid var(--border);
     }
 
     .qr-box {
-      width: 150px;
-      height: 150px;
-      background: #fff;
+      width: 160px;
+      height: 160px;
       margin: 14px auto;
       border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #94a3b8;
-      font-size: 13px;
+      overflow: hidden;
       border: 5px solid var(--primary);
-      font-weight: 500;
       box-shadow: 0 8px 20px rgba(13, 148, 136, 0.15);
+      background: white;
+    }
+
+    .qr-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .qr-note {
       font-size: 13px;
       color: var(--text-muted);
+      margin-top: 8px;
     }
 
-    /* Footer */
     .footer {
       text-align: center;
       padding: 16px;
@@ -308,7 +291,7 @@
 
     @media (max-width: 400px) {
       .brand-name { font-size: 24px; }
-      .trust-grid { grid-template-columns: 1fr; gap: 8px; }
+      .trust-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -319,8 +302,6 @@
     <!-- Header -->
     <div class="header">
       <div class="logo-wrapper">
-        <!-- اگر لوگو داری، خط پایین را فعال و خط بعدی را حذف کن -->
-        <!-- <img src="logo.png" alt="لوگو چادردوزی جزیره"> -->
         <div class="logo-text">JAT</div>
       </div>
       <h1 class="brand-name">چادردوزی جزیره</h1>
@@ -336,7 +317,6 @@
         دوخت سفارشی با تمرکز روی دوام واقعی در شرایط شمال ایران.
       </p>
 
-      <!-- دکمه‌ها -->
       <div class="btn-group">
         <a href="tel:+989118031241" class="btn btn-call">
           ☎ تماس مستقیم — ۰۹۱۱ ۸۰۳ ۱۲۴۱
@@ -352,7 +332,6 @@
           واتساپ شماره دوم
         </a>
 
-        <!-- دکمه ذخیره مخاطب -->
         <button onclick="downloadVCard()" class="btn btn-save">
           📥 ذخیره در مخاطبین
         </button>
@@ -371,7 +350,6 @@
         </a>
       </div>
 
-      <!-- اطلاعات -->
       <div class="info-box">
         <div class="info-row">
           <div class="info-icon">📍</div>
@@ -389,7 +367,6 @@
         </div>
       </div>
 
-      <!-- نقاط قوت -->
       <div class="trust-grid">
         <div class="trust-item">
           <div class="icon">✂️</div>
@@ -405,18 +382,17 @@
         </div>
       </div>
 
-      <!-- QR -->
+      <!-- QR Code واقعی -->
       <div class="qr-section">
         <div class="qr-box">
-          <!-- تصویر QR را اینجا قرار دهید -->
-          کد QR
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://chadooor.ir/card.html" 
+               alt="QR Code کارت ویزیت چادردوزی جزیره">
         </div>
         <p class="qr-note">برای ذخیره سریع اطلاعات، کد را اسکن کنید</p>
       </div>
 
     </div>
 
-    <!-- Footer -->
     <div class="footer">
       © چادردوزی جزیره J.A.T — تولید مستقیم در آمل
     </div>
@@ -433,7 +409,6 @@ TEL;TYPE=CELL:+989118031241
 TEL;TYPE=CELL:+989158017134
 ADR:;;جاده هراز، روبروی پلیس‌راه محمدآباد;آمل;مازندران;;ایران
 URL:https://chadooor.ir
-EMAIL:
 NOTE:تولیدکننده تخصصی چادر مسافرتی و برزنتی | تولید مستقیم در آمل
 END:VCARD`;
 
