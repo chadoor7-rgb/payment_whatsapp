@@ -24,33 +24,35 @@ function inject(filePath) {
   let html = fs.readFileSync(filePath, 'utf8');
   const fileName = path.basename(filePath);
 
-  // کلاس active// کلاس active فقط روی لینک‌های منو (نه روی لوگو/برند)
+  // فقط لینک داخل منوی اصلی را active کن (لوگوی برند دست نخورد)
   let header = headerInner.replace(
-    new RegExp(`(<a\\s+href="${fileName}")(?![^>]*class=)`, 'i'),
-    `$1 class="active"`
+    /(<nav class="main-nav"[\s\S]*?<\/nav>)/i,
+    (navBlock) =>
+      navBlock.replace(
+        new RegExp(`(<a href="${fileName}")`, 'i'),
+        '$1 class="active"'
+      )
   );
 
-  // اگر لینک منو از قبل class داشت، active را به همان class اضافه کن
-  header = header.replace(
-    new RegExp(`(<a\\s+href="${fileName}"\\s+class=")([^"]*)(")`, 'i'),
-    (match, p1, classes, p3) => {
-      if (classes.includes('brand')) return match; // لوگوی برند را دست نزن
-      if (classes.includes('active')) return match;
-      return `\( {p1} \){classes} active${p3}`;
-  );
   const headerBlock = `<header class="site-header sticky-header">\n${header}\n</header>`;
   const footerBlock = `<footer class="site-footer">\n${footerInner}\n</footer>`;
 
   // جایگزینی هدر
   if (/<header[\s\S]*?class=["'][^"']*site-header[\s\S]*?<\/header>/i.test(html)) {
-    html = html.replace(/<header[\s\S]*?class=["'][^"']*site-header[\s\S]*?<\/header>/i, headerBlock);
+    html = html.replace(
+      /<header[\s\S]*?class=["'][^"']*site-header[\s\S]*?<\/header>/i,
+      headerBlock
+    );
   } else {
     html = html.replace(/<body[^>]*>/i, (m) => `${m}\n\n  ${headerBlock}\n`);
   }
 
   // جایگزینی فوتر
   if (/<footer[\s\S]*?class=["'][^"']*site-footer[\s\S]*?<\/footer>/i.test(html)) {
-    html = html.replace(/<footer[\s\S]*?class=["'][^"']*site-footer[\s\S]*?<\/footer>/i, footerBlock);
+    html = html.replace(
+      /<footer[\s\S]*?class=["'][^"']*site-footer[\s\S]*?<\/footer>/i,
+      footerBlock
+    );
   } else {
     html = html.replace(/<\/body>/i, `  ${footerBlock}\n</body>`);
   }
