@@ -1,20 +1,25 @@
- /* ==================================================
+/* ==================================================
    CHADOOOR J.A.T - Final Premium Style 2026
-   نسخه کامل و یکپارچه
+   نسخه کامل، یکپارچه و بدون تداخل
 ================================================== */
 
 :root {
   --primary: #0b3d2e;
   --primary-light: #1a5f4a;
   --accent: #2d8f6f;
+  --teal: #0d9488;
+  --teal-light: #14b8a6;
   --lime: #a8e6cf;
   --orange: #ff6b35;
-  --orange-dark: #e55a2b;
   --gold: #f5c518;
   --text: #1a2e28;
   --text-muted: #5c6f68;
+  --muted: #5c6f68;
+  --ink: #1a2e28;
   --bg: #f3f6f5;
   --white: #ffffff;
+  --paper: #ffffff;
+  --line: #e0eae6;
   --radius: 20px;
   --radius-sm: 14px;
   --shadow: 0 10px 30px rgba(11, 61, 46, 0.08);
@@ -46,6 +51,7 @@ body {
   line-height: 1.85;
   direction: rtl;
   text-align: right;
+  padding-bottom: 80px;
 }
 
 img {
@@ -99,6 +105,7 @@ ul {
   color: var(--white);
   flex-shrink: 0;
 }
+
 .brand-logo {
   width: 56px;
   height: 56px;
@@ -207,15 +214,15 @@ ul {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #ff6b35, #ff854f);
+  background: linear-gradient(135deg, var(--teal), var(--teal-light));
   color: var(--white);
-  box-shadow: 0 8px 22px rgba(255, 107, 53, 0.3);
+  box-shadow: 0 8px 22px rgba(13, 148, 136, 0.3);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, #e55a2b, #ff6b35);
+  background: linear-gradient(135deg, #0f766e, var(--teal));
   transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(255, 107, 53, 0.4);
+  box-shadow: 0 12px 28px rgba(13, 148, 136, 0.4);
 }
 
 .btn-sm {
@@ -238,7 +245,24 @@ ul {
   background: linear-gradient(135deg, #1da851, #25d366);
   transform: translateY(-3px);
 }
- /* ================= PAGE HERO ================= */
+
+.btn-white {
+  display: inline-block;
+  background: white;
+  color: var(--primary) !important;
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.btn-white:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* ================= PAGE HERO ================= */
 .page-hero {
   background: linear-gradient(135deg, #0b3d2e 0%, #164f3e 45%, #1f6b52 100%);
   color: white;
@@ -333,7 +357,7 @@ ul {
 .feature-card,
 .feature-item {
   background: var(--white);
-  border: 1px solid #e0eae6;
+  border: 1px solid var(--line);
   border-radius: 18px;
   padding: 26px 20px;
   text-align: center;
@@ -360,7 +384,7 @@ ul {
 .card,
 .cat-card {
   background: var(--white);
-  border: 1px solid #e0eae6;
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 30px 24px;
   box-shadow: var(--shadow);
@@ -391,7 +415,7 @@ ul {
 
 .testimonial {
   background: var(--white);
-  border: 1px solid #e0eae6;
+  border: 1px solid var(--line);
   border-radius: 20px;
   padding: 30px 26px;
   margin: 0 auto 20px;
@@ -406,7 +430,6 @@ ul {
   box-shadow: var(--shadow-hover);
 }
 
-/* ستاره‌های طلایی */
 .stars,
 .testimonial-stars {
   color: var(--gold) !important;
@@ -417,7 +440,6 @@ ul {
   display: block;
 }
 
-/* حذف ستاره اضافی */
 .testimonial::before,
 .testimonial::after {
   content: none !important;
@@ -441,7 +463,6 @@ ul {
   font-style: normal;
 }
 
-/* نظر ویژه (عمده) */
 .testimonial-featured {
   background: linear-gradient(145deg, #f0f9f5 0%, #ffffff 100%);
   border: 2px solid var(--lime);
@@ -452,7 +473,8 @@ ul {
   box-shadow: 0 14px 36px rgba(11, 61, 46, 0.1);
   text-align: center;
 }
- .testimonial-featured:hover {
+
+.testimonial-featured:hover {
   transform: translateY(-4px);
   box-shadow: 0 18px 42px rgba(11, 61, 46, 0.13);
 }
@@ -487,10 +509,10 @@ ul {
 
 /* ================= FOOTER ================= */
 .site-footer {
-  background: var(--primary);
-  color: var(--white);
-  padding: 70px 24px 35px;
-  text-align: center;
+  background: var(--primary) !important;
+  color: var(--white) !important;
+  padding: 60px 20px 100px !important;
+  text-align: center !important;
 }
 
 .footer-top {
@@ -529,9 +551,24 @@ ul {
   color: var(--lime);
 }
 
+.site-footer .brand,
+.site-footer .brand span,
+.site-footer .footer-slogan,
+.site-footer .footer-menu a,
+.site-footer .footer-bottom,
+.site-footer p,
+.site-footer cite {
+  color: #ffffff !important;
+}
+
+.site-footer .footer-menu a:hover {
+  color: #a8e6cf !important;
+}
+
 .social-links {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 14px;
   margin: 30px 0;
 }
@@ -539,7 +576,7 @@ ul {
 .social-links a {
   width: 48px;
   height: 48px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.12);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -548,18 +585,63 @@ ul {
   transition: all 0.3s ease;
 }
 
-.social-links a:hover {
-  background: var(--lime);
-  color: var(--primary);
-  transform: translateY(-5px);
+/* رنگ برند شبکه‌های اجتماعی */
+.social-links a[aria-label="واتساپ"],
+.social-links a[title="واتساپ"] {
+  background: #25d366 !important;
+  color: #ffffff !important;
 }
 
-.footer-bottom {
-  margin-top: 45px;
-  padding-top: 25px;
+.social-links a[aria-label="اینستاگرام"],
+.social-links a[aria-label="اینستاگرام دوم"],
+.social-links a[title="اینستاگرام"] {
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888) !important;
+  color: #ffffff !important;
+}
+
+.social-links a[aria-label="تلگرام"],
+.social-links a[title="تلگرام"] {
+  background: #0088cc !important;
+  color: #ffffff !important;
+}
+
+.social-links a[aria-label="ایکس"],
+.social-links a[title="ایکس"] {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+.social-links a[aria-label="فیسبوک"],
+.social-links a[title="فیسبوک"] {
+  background: #1877F2 !important;
+  color: #ffffff !important;
+}
+
+.social-links a[aria-label="یوتیوب"],
+.social-links a[title="یوتیوب"] {
+  background: #ff0000 !important;
+  color: #ffffff !important;
+}
+
+.social-links a:hover {
+  transform: translateY(-5px) scale(1.08);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  filter: brightness(1.08);
+}
+
+.footer-bottom,
+.copyright {
+  margin-top: 40px;
+  padding-top: 20px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 0.92rem;
-  opacity: 0.75;
+  opacity: 0.8;
+  color: white;
+}
+
+.copyright p {
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.7);
 }
 
 /* ================= FLOATING WHATSAPP ================= */
@@ -589,6 +671,535 @@ ul {
   color: white !important;
 }
 
+/* ================= HOME ================= */
+.hero-v2 {
+  text-align: center;
+  padding-bottom: 20px;
+}
+
+.hero-content,
+.hero-text {
+  padding: 30px 20px;
+  text-align: center !important;
+}
+
+.hero-content h1,
+.hero-content p {
+  text-align: center !important;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(11, 61, 46, 0.08);
+  border: 1px solid #cce3da;
+  color: var(--primary);
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  margin-bottom: 18px;
+}
+
+.hero-content .highlight {
+  color: var(--teal);
+}
+
+.hero-subtitle {
+  text-align: center;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.hero-desc {
+  text-align: center;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto 24px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.hero-features,
+.features-bar {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50px;
+  padding: 10px 22px;
+  display: inline-block;
+  margin: 12px auto;
+  color: white;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.intro-text,
+.hero-description {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 28px 24px;
+  margin: 25px auto;
+  max-width: 700px;
+  box-shadow: 0 8px 24px rgba(11, 61, 46, 0.06);
+  text-align: center;
+}
+
+.trust {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.trust-item {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 6px 18px rgba(11, 61, 46, 0.06);
+}
+
+.trust-item strong {
+  display: block;
+  color: var(--primary);
+  font-size: 1rem;
+}
+
+.trust-item span {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.cats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.cat-card .icon {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+}
+
+.cat-card h3 {
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.cat-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+.cat-card .link {
+  color: var(--teal);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.home-gallery {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.home-gallery h2 {
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.home-gallery > div > p {
+  color: var(--text-muted);
+  margin-bottom: 30px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.repair {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+  text-align: center;
+  padding: 50px 30px;
+  border-radius: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.repair h2 {
+  color: white;
+  margin-bottom: 12px;
+}
+
+.repair p {
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 24px;
+}
+
+.final-cta {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+  text-align: center !important;
+  padding: 70px 24px;
+  margin: 40px 0 0;
+}
+
+.final-cta h2 {
+  color: white !important;
+  text-align: center !important;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  margin-bottom: 1rem;
+}
+
+.final-cta p {
+  color: rgba(255, 255, 255, 0.9) !important;
+  text-align: center !important;
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto 1.5rem;
+}
+
+.final-cta .btn {
+  margin: 8px;
+  background: linear-gradient(135deg, var(--teal), var(--teal-light));
+  color: white;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.final-cta .note {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.9rem;
+}
+
+/* ================= ARTICLE / TOLID ================= */
+.page-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+
+.article-hero {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+  text-align: center;
+  padding: 60px 24px 50px;
+  margin-bottom: 40px;
+}
+
+.article-hero .breadcrumb {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  margin-bottom: 16px;
+}
+
+.article-hero .breadcrumb a {
+  color: var(--lime);
+}
+
+.article-hero h1 {
+  color: white;
+  font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.article-hero p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.content {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 40px 36px;
+  box-shadow: 0 10px 30px rgba(11, 61, 46, 0.07);
+  border: 1px solid #e0e8e5;
+}
+
+.content h2 {
+  color: var(--primary);
+  margin: 2.2rem 0 1rem;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--lime);
+  display: inline-block;
+  font-size: 1.4rem;
+}
+
+.content p {
+  color: #4a5c56;
+  margin-bottom: 1.2rem;
+  line-height: 1.9;
+}
+
+.content .lead {
+  font-size: 1.15rem;
+  color: var(--text);
+  background: #f0f9f5;
+  border-right: 4px solid var(--teal);
+  padding: 18px 20px;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+
+.content ul {
+  margin: 1.2rem 0;
+  padding-right: 8px;
+}
+
+.content ul li {
+  position: relative;
+  padding-right: 26px;
+  margin-bottom: 10px;
+  color: #4a5c56;
+}
+
+.content ul li::before {
+  content: "✓";
+  position: absolute;
+  right: 0;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.highlight-box {
+  background: linear-gradient(135deg, #f0f9f5, #e6f5ef);
+  border: 1px solid var(--lime);
+  border-radius: 16px;
+  padding: 24px 26px;
+  margin: 28px 0;
+}
+
+.highlight-box strong {
+  color: var(--primary);
+  display: block;
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+}
+
+.highlight-box ul {
+  margin: 0;
+  padding-right: 8px;
+}
+
+.highlight-box li {
+  position: relative;
+  padding-right: 26px;
+  margin-bottom: 10px;
+  color: #3d524b;
+}
+
+.highlight-box li::before {
+  content: "✓";
+  position: absolute;
+  right: 0;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.types-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+  margin: 25px 0 35px;
+}
+
+.type-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px 20px;
+  box-shadow: 0 6px 18px rgba(11, 61, 46, 0.05);
+  transition: all 0.3s ease;
+}
+
+.type-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(11, 61, 46, 0.1);
+  border-color: var(--lime);
+}
+
+.type-card h4 {
+  color: var(--primary);
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+}
+
+.type-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0;
+  line-height: 1.7;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 25px 0 35px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(11, 61, 46, 0.06);
+}
+
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.table-wrap th {
+  background: var(--primary);
+  color: white;
+  padding: 14px 18px;
+  text-align: right;
+  font-weight: 600;
+}
+
+.table-wrap td {
+  padding: 13px 18px;
+  border-bottom: 1px solid #eee;
+  color: #3d524b;
+}
+
+.table-wrap tr:hover td {
+  background: #f8faf9;
+}
+
+.steps {
+  display: grid;
+  gap: 14px;
+  margin: 25px 0 35px;
+}
+
+.step {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-right: 4px solid var(--teal);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 14px rgba(11, 61, 46, 0.04);
+}
+
+.step strong {
+  color: var(--primary);
+  font-size: 1.05rem;
+}
+
+.mid-cta {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+  text-align: center;
+  padding: 40px 28px;
+  border-radius: 20px;
+  margin: 40px 0;
+}
+
+.mid-cta h3 {
+  color: white;
+  margin-bottom: 10px;
+  font-size: 1.35rem;
+}
+
+.mid-cta p {
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 20px;
+}
+
+.tip-box {
+  background: #fff8e6;
+  border: 1px solid #f5d78e;
+  border-right: 4px solid var(--gold);
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin: 28px 0;
+  color: #5c4a1f;
+}
+
+.tip-box strong {
+  color: #8a6d1b;
+}
+
+/* ================= SHOP ================= */
+.shop-tools {
+  max-width: 900px;
+  margin: 0 auto 25px;
+  padding: 0 16px;
+}
+
+.shop-search {
+  position: relative;
+  max-width: 550px;
+  margin: 0 auto 20px;
+}
+
+.shop-search input {
+  width: 100%;
+  padding: 14px 45px 14px 15px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.shop-search input:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+.shop-search span {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.shop-result-count {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+.product-card[hidden] {
+  display: none !important;
+}
+
+.product-card img {
+  object-fit: contain;
+  background: #f5f5f2;
+}
+
 /* ================= MOBILE MENU ================= */
 @media (max-width: 980px) {
   .menu-toggle {
@@ -602,7 +1213,10 @@ ul {
     bottom: 0;
     width: min(310px, 86vw);
     height: 100%;
-    background: var(--primary);
+    background: rgba(11, 61, 46, 0.92) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
@@ -653,8 +1267,13 @@ ul {
     padding: 28px 20px;
   }
 
-  .page-hero {
-    padding: 55px 20px 50px;
+  .content {
+    padding: 28px 18px;
+  }
+
+  .page-hero,
+  .article-hero {
+    padding: 45px 18px 40px;
   }
 
   .container {
@@ -677,135 +1296,7 @@ ul {
   img {
     border-radius: 14px;
   }
-}
- @media (max-width: 480px) {
-  .main-nav {
-    width: min(285px, 90vw);
-  }
 
-  .brand span {
-    font-size: 0.98rem;
-  }
-}
-/* ================= فوتر قوی برای موبایل ================= */
-.site-footer {
-  background: #0b3d2e !important;
-  color: #ffffff !important;
-  padding: 60px 20px 100px !important; /* پایین بیشتر تا زیر دکمه شناور نره */
-  text-align: center !important;
-}
-
-.site-footer .brand,
-.site-footer .brand span,
-.site-footer .footer-slogan,
-.site-footer .footer-menu a,
-.site-footer .footer-bottom,
-.site-footer p,
-.site-footer cite {
-  color: #ffffff !important;
-}
-
-.site-footer .footer-menu a:hover {
-  color: #a8e6cf !important;
-}
-
-.site-footer .social-links a {
-  background: rgba(255, 255, 255, 0.12) !important;
-  color: #ffffff !important;
-}
-
-.site-footer .social-links a:hover {
-  background: #a8e6cf !important;
-  color: #0b3d2e !important;
-}
-
-/* فاصله بیشتر پایین صفحه برای دکمه شناور */
-body {
-  padding-bottom: 80px;
-}
-/* ================= تغییر رنگ دکمه‌ها به فیروزه‌ای ================= */
-.btn-primary {
-  background: linear-gradient(135deg, #0d9488, #14b8a6) !important;
-  color: white !important;
-  box-shadow: 0 8px 22px rgba(13, 148, 136, 0.3) !important;
-}
-
-.btn-primary:hover {
-  background: linear-gradient(135deg, #0f766e, #0d9488) !important;
-  box-shadow: 0 12px 28px rgba(13, 148, 136, 0.4) !important;
-  transform: translateY(-3px);
-}
-
-/* ================= بخش «چادر بعدی‌ات...» ================= */
-.final-cta {
-  background: linear-gradient(135deg, #0b3d2e, #1a5f4a);
-  color: white;
-  text-align: center !important;
-  padding: 70px 24px;
-  margin: 40px 0 0;
-  border-radius: 0;
-}
-
-.final-cta h2 {
-  color: white !important;
-  text-align: center !important;
-  font-size: clamp(1.6rem, 4vw, 2.2rem);
-  margin-bottom: 1rem;
-}
-
-.final-cta p {
-  color: rgba(255, 255, 255, 0.9) !important;
-  text-align: center !important;
-  font-size: 1.1rem;
-  max-width: 600px;
-  margin: 0 auto 1.5rem;
-}
-
-.final-cta .btn {
-  margin: 8px;
-}
-
-/* ================= هیرو و متن‌های اصلی ================= */
-.hero-content,
-.hero-text {
-  text-align: center !important;
-}
-
-.hero-content h1,
-.hero-content p {
-  text-align: center !important;
-}
-
-/* کادر برای بخش‌های متنی مهم */
-.hero-badge,
-.hero-features,
-.features-bar {
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 50px;
-  padding: 10px 22px;
-  display: inline-block;
-  margin: 12px auto;
-  color: white;
-  font-size: 0.95rem;
-  text-align: center;
-}
-
-/* کادر سفید برای متن‌های زیر هیرو */
-.intro-text,
-.hero-description {
-  background: #ffffff;
-  border: 1px solid #e0eae6;
-  border-radius: 18px;
-  padding: 28px 24px;
-  margin: 25px auto;
-  max-width: 700px;
-  box-shadow: 0 8px 24px rgba(11, 61, 46, 0.06);
-  text-align: center;
-}
-
-/* ================= موبایل ================= */
-@media (max-width: 768px) {
   .final-cta {
     padding: 50px 20px;
   }
@@ -813,643 +1304,23 @@ body {
   .final-cta h2 {
     font-size: 1.5rem;
   }
-}
-/* ================= کلاس‌های صفحه اصلی ================= */
 
-/* نوار اعتماد */
-.trust {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
-  max-width: 1100px;
-  margin: 30px auto;
-  padding: 0 20px;
-}
-
-.trust-item {
-  background: #ffffff;
-  border: 1px solid #e0eae6;
-  border-radius: 16px;
-  padding: 20px 16px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  box-shadow: 0 6px 18px rgba(11, 61, 46, 0.06);
-}
-
-.trust-item strong {
-  display: block;
-  color: #0b3d2e;
-  font-size: 1rem;
-}
-
-.trust-item span {
-  color: #5c6f68;
-  font-size: 0.88rem;
-}
-
-/* دسته‌بندی‌ها */
-.cats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 20px;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-.cat-card {
-  background: #ffffff;
-  border: 1px solid #e0eae6;
-  border-radius: 18px;
-  padding: 28px 22px;
-  text-align: center;
-  box-shadow: 0 8px 24px rgba(11, 61, 46, 0.06);
-  transition: all 0.3s ease;
-  display: block;
-}
-
-.cat-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 16px 40px rgba(11, 61, 46, 0.12);
-  border-color: #a8e6cf;
-}
-
-.cat-card .icon {
-  font-size: 2.2rem;
-  margin-bottom: 12px;
-}
-
-.cat-card h3 {
-  color: #0b3d2e;
-  margin-bottom: 8px;
-}
-
-.cat-card p {
-  color: #5c6f68;
-  font-size: 0.95rem;
-  margin-bottom: 12px;
-}
-
-.cat-card .link {
-  color: #0d9488;
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-
-/* گالری صفحه اصلی */
-.home-gallery {
-  padding: 60px 20px;
-  text-align: center;
-}
-
-.home-gallery h2 {
-  color: #0b3d2e;
-  margin-bottom: 8px;
-}
-
-.home-gallery > div > p {
-  color: #5c6f68;
-  margin-bottom: 30px;
-}
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-  margin-bottom: 30px;
-}
-
-.gallery-grid img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  border-radius: 16px;
-}
-
-/* بخش تعمیر */
-.repair {
-  background: linear-gradient(135deg, #0b3d2e, #1a5f4a);
-  color: white;
-  text-align: center;
-  padding: 50px 30px;
-  border-radius: 20px;
-  max-width: 900px;
-  margin: 0 auto;
-}
-
-.repair h2 {
-  color: white;
-  margin-bottom: 12px;
-}
-
-.repair p {
-  color: rgba(255,255,255,0.9);
-  margin-bottom: 24px;
-}
-
-/* CTA نهایی */
-.final-cta {
-  background: linear-gradient(135deg, #0b3d2e, #1a5f4a);
-  color: white;
-  text-align: center;
-  padding: 70px 24px;
-}
-
-.final-cta h2 {
-  color: white;
-  margin-bottom: 12px;
-}
-
-.final-cta p {
-  color: rgba(255,255,255,0.9);
-  margin-bottom: 20px;
-}
-
-.final-cta .btn {
-  background: linear-gradient(135deg, #0d9488, #14b8a6);
-  color: white;
-  padding: 14px 32px;
-  border-radius: 50px;
-  font-weight: 600;
-  display: inline-block;
-  margin-bottom: 12px;
-}
-
-.final-cta .note {
-  color: rgba(255,255,255,0.75);
-  font-size: 0.9rem;
-}
-
-/* فوتر - کپی‌رایت */
-.copyright {
-  margin-top: 40px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255,255,255,0.12);
-  font-size: 0.92rem;
-  opacity: 0.8;
-  color: white;
-}
-
-.copyright p {
-  margin-top: 6px;
-  color: rgba(255,255,255,0.7);
-}
-
-/* هیرو */
-.hero-v2 {
-  text-align: center;
-  padding-bottom: 20px;
-}
-
-.hero-content {
-  padding: 30px 20px;
-  text-align: center;
-}
-
-.hero-badge {
-  display: inline-block;
-  background: rgba(11, 61, 46, 0.08);
-  border: 1px solid #cce3da;
-  color: #0b3d2e;
-  padding: 8px 18px;
-  border-radius: 50px;
-  font-size: 0.9rem;
-  margin-bottom: 18px;
-}
-
-.hero-content h1 {
-  text-align: center;
-  margin-bottom: 12px;
-}
-
-.hero-content .highlight {
-  color: #0d9488;
-}
-
-.hero-subtitle {
-  text-align: center;
-  font-weight: 600;
-  color: #1a2e28;
-  margin-bottom: 10px;
-}
-
-.hero-desc {
-  text-align: center;
-  color: #5c6f68;
-  max-width: 600px;
-  margin: 0 auto 24px;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  justify-content: center;
-}
-
-/* موبایل */
-@media (max-width: 768px) {
   .trust {
     grid-template-columns: 1fr 1fr;
   }
-  
-  .cats-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .gallery-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-[12/08/1405 01:53 PM] 🏕Travel Tent: /* ================= صفحه تولید (tolid-chador) ================= */
 
-.page-wrapper {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 0 20px 60px;
-}
-
-/* هیرو مقاله */
-.article-hero {
-  background: linear-gradient(135deg, #0b3d2e, #1a5f4a);
-  color: white;
-  text-align: center;
-  padding: 60px 24px 50px;
-  margin-bottom: 40px;
-}
-
-.article-hero .breadcrumb {
-  font-size: 0.9rem;
-  opacity: 0.85;
-  margin-bottom: 16px;
-}
-
-.article-hero .breadcrumb a {
-  color: #a8e6cf;
-}
-
-.article-hero h1 {
-  color: white;
-  font-size: clamp(1.7rem, 4.5vw, 2.4rem);
-  margin-bottom: 14px;
-  text-align: center;
-}
-
-.article-hero p {
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 1.1rem;
-  max-width: 700px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-/* محتوای مقاله */
-.content {
-  background: #ffffff;
-  border-radius: 20px;
-  padding: 40px 36px;
-  box-shadow: 0 10px 30px rgba(11, 61, 46, 0.07);
-  border: 1px solid #e0e8e5;
-}
-
-.content h2 {
-  color: #0b3d2e;
-  margin: 2.2rem 0 1rem;
-  padding-bottom: 10px;
-  border-bottom: 3px solid #a8e6cf;
-  display: inline-block;
-  font-size: 1.4rem;
-}
-
-.content p {
-  color: #4a5c56;
-  margin-bottom: 1.2rem;
-  line-height: 1.9;
-}
-
-.content .lead {
-  font-size: 1.15rem;
-  color: #1a2e28;
-  background: #f0f9f5;
-  border-right: 4px solid #0d9488;
-  padding: 18px 20px;
-  border-radius: 12px;
-  margin-bottom: 2rem;
-}
-
-/* باکس هایلایت */
-.highlight-box {
-  background: linear-gradient(135deg, #f0f9f5, #e6f5ef);
-  border: 1px solid #a8e6cf;
-  border-radius: 16px;
-  padding: 24px 26px;
-  margin: 28px 0;
-}
-
-.highlight-box strong {
-  color: #0b3d2e;
-  display: block;
-  margin-bottom: 12px;
-  font-size: 1.1rem;
-}
-
-.highlight-box ul {
-  margin: 0;
-  padding-right: 8px;
-}
-
-.highlight-box li {
-  position: relative;
-  padding-right: 26px;
-  margin-bottom: 10px;
-  color: #3d524b;
-}
-
-.highlight-box li::before {
-  content: "✓";
-  position: absolute;
-  right: 0;
-  color: #0d9488;
-  font-weight: 700;
-}
-
-/* کارت انواع چادر */
-.types-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 18px;
-  margin: 25px 0 35px;
-}
-
-.type-card {
-  background: #ffffff;
-  border: 1px solid #e0eae6;
-  border-radius: 16px;
-  padding: 22px 20px;
-  box-shadow: 0 6px 18px rgba(11, 61, 46, 0.05);
-  transition: all 0.3s ease;
-}
-
-.type-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(11, 61, 46, 0.1);
-  border-color: #a8e6cf;
-}
-
-.type-card h4 {
-  color: #0b3d2e;
-  margin-bottom: 8px;
-  font-size: 1.1rem;
-}
-
-.type-card p {
-  color: #5c6f68;
-  font-size: 0.95rem;
-  margin: 0;
-  line-height: 1.7;
-}
-
-/* جدول */
-.table-wrap {
-  overflow-x: auto;
-  margin: 25px 0 35px;
-  border-radius: 14px;
-  box-shadow: 0 6px 18px rgba(11, 61, 46, 0.06);
-}
-
-.table-wrap table {
-  width: 100%;
-  border-collapse: collapse;
-  background: white;
-}
-
-.table-wrap th {
-  background: #0b3d2e;
-  color: white;
-  padding: 14px 18px;
-  text-align: right;
-  font-weight: 600;
-}
-
-.table-wrap td {
-  padding: 13px 18px;
-  border-bottom: 1px solid #eee;
-  color: #3d524b;
-}
-
-.table-wrap tr:hover td {
-  background: #f8faf9;
-}
-
-/* مراحل تولید */
-.steps {
-  display: grid;
-  gap: 14px;
-  margin: 25px 0 35px;
-}
-
-.step {
-  background: #ffffff;
-  border: 1px solid #e0eae6;
-  border-right: 4px solid #0d9488;
-  border-radius: 14px;
-  padding: 18px 20px;
-  box-shadow: 0 4px 14px rgba(11, 61, 46, 0.04);
-}
-
-.step strong {
-  color: #0b3d2e;
-  font-size: 1.05rem;
-}
-
-/* CTA وسط صفحه */
-.mid-cta {
-  background: linear-gradient(135deg, #0b3d2e, #1a5f4a);
-  color: white;
-  text-align: center;
-  padding: 40px 28px;
-  border-radius: 20px;
-  margin: 40px 0;
-}
-
-.mid-cta h3 {
-  color: white;
-  margin-bottom: 10px;
-  font-size: 1.35rem;
-}
-
-.mid-cta p {
-  color: rgba(255, 255, 255, 0.9);
-  margin-bottom: 20px;
-}
-
-.btn-white {
-  display: inline-block;
-  background: white;
-  color: #0b3d2e !important;
-  padding: 14px 28px;
-  border-radius: 50px;
-  font-weight: 700;
-  font-size: 1rem;
-  transition: all 0.3s ease;
-}
-
-.btn-white:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-}
-[12/08/1405 01:53 PM] 🏕Travel Tent: /* باکس پیشنهاد */
-.tip-box {
-  background: #fff8e6;
-  border: 1px solid #f5d78e;
-  border-right: 4px solid #f5c518;
-  border-radius: 14px;
-  padding: 20px 22px;
-  margin: 28px 0;
-  color: #5c4a1f;
-}
-
-.tip-box strong {
-  color: #8a6d1b;
-}
-
-/* لیست‌ها */
-.content ul {
-  margin: 1.2rem 0;
-  padding-right: 8px;
-}
-
-.content ul li {
-  position: relative;
-  padding-right: 26px;
-  margin-bottom: 10px;
-  color: #4a5c56;
-}
-
-.content ul li::before {
-  content: "✓";
-  position: absolute;
-  right: 0;
-  color: #0d9488;
-  font-weight: 700;
-}
-
-/* موبایل */
-@media (max-width: 768px) {
-  .content {
-    padding: 28px 18px;
-  }
-
-  .article-hero {
-    padding: 45px 18px 40px;
-  }
-
+  .cats-grid,
   .types-grid {
     grid-template-columns: 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
   }
 
   .mid-cta {
     padding: 32px 20px;
   }
-}
-/* ================= منوی همبرگری شیشه‌ای ================= */
-@media (max-width: 980px) {
-  .main-nav {
-    background: rgba(11, 61, 46, 0.88) !important;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-right: 1px solid rgba(255, 255, 255, 0.1);
-  }
-}
-
-/* ================= رنگ اصلی شبکه‌های اجتماعی ================= */
-.social-links a[aria-label="واتساپ"],
-.social-links a[title="واتساپ"] {
-  background: #25d366 !important;
-  color: white !important;
-}
-
-.social-links a[aria-label="اینستاگرام"] {
-  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888) !important;
-  color: white !important;
-}
-
-.social-links a[aria-label="تلگرام"] {
-  background: #0088cc !important;
-  color: white !important;
-}
-
-.social-links a[aria-label="ایکس"] {
-  background: #000000 !important;
-  color: white !important;
-}
-
-.social-links a[aria-label="یوتیوب"] {
-  background: #ff0000 !important;
-  color: white !important;
-}
-
-/* افکت هاور */
-.social-links a:hover {
-  transform: translateY(-5px) scale(1.08);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-}
-/* مخفی کردن محصولات خارج از دسته انتخاب‌شده */
-.product-card[hidden] {
-    display: none !important;
-}
-.shop-tools {
-  max-width: 900px;
-  margin: 0 auto 25px;
-  padding: 0 16px;
-}
-
-.shop-search {
-  position: relative;
-  max-width: 550px;
-  margin: 0 auto 20px;
-}
-
-.shop-search input {
-  width: 100%;
-  padding: 14px 45px 14px 15px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 14px;
-  outline: none;
-  box-sizing: border-box;
-}
-
-.shop-search input:focus {
-  border-color: var(--teal);
-  box-shadow: 0 0 0 3px rgba(35, 93, 86, .12);
-}
-
-.shop-search span {
-  position: absolute;
-  right: 15px;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.shop-result-count {
-  text-align: center;
-  color: var(--muted);
-  font-size: 13px;
-  margin: 12px 0;
-}
-
-.product-card[hidden] {
-  display: none !important;
-}
-
-.product-card img {
-  object-fit: contain;
-  background: #f5f5f2;
 }
 
 @media (max-width: 600px) {
@@ -1480,17 +1351,18 @@ body {
   }
 }
 
+@media (max-width: 480px) {
+  .main-nav {
+    width: min(285px, 90vw);
+  }
+
+  .brand span {
+    font-size: 0.98rem;
+  }
+}
+
 @media (max-width: 360px) {
   .products-grid {
     grid-template-columns: 1fr;
   }
-}.site-footer .social-links a[aria-label="اینستاگرام"]:hover,
-.site-footer .social-links a[aria-label="اینستاگرام دوم"]:hover {
-  background: #E1306C !important;
-  color: #ffffff !important;
-}
-
-.site-footer .social-links a[aria-label="فیسبوک"]:hover {
-  background: #1877F2 !important;
-  color: #ffffff !important;
-}
+ }
