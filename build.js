@@ -4,15 +4,15 @@ const path = require('path');
 const ROOT = __dirname;
 const PARTIALS = path.join(ROOT, 'partials');
 
-const headerInner = fs.readFileSync(path.join(PARTIALS, 'header.html'), 'utf8');
-const footerInner = fs.readFileSync(path.join(PARTIALS, 'footer.html'), 'utf8');
+// خواندن یک فایل واحد
+const layout = fs.readFileSync(path.join(PARTIALS, 'layout.html'), 'utf8');
 
-// صفحاتی که نباید دست بخورند
-const SKIP = new Set([
-  'header.html',
-  'footer.html',
-  'card.html' // اگر کارت جدا است
-]);
+// جدا کردن هدر و فوتر
+const [headerPart, footerPart] = layout.split('<!-- ===== FOOTER ===== -->');
+const headerInner = headerPart.replace('<!-- ===== HEADER ===== -->', '').trim();
+const footerInner = footerPart.trim();
+
+const SKIP = new Set(['header.html', 'footer.html', 'layout.html', 'card.html']);
 
 function getHtmlFiles(dir) {
   return fs.readdirSync(dir)
@@ -24,7 +24,7 @@ function inject(filePath) {
   let html = fs.readFileSync(filePath, 'utf8');
   const fileName = path.basename(filePath);
 
-  // کلاس active برای لینک صفحه جاری
+  // کلاس active
   let header = headerInner.replace(
     new RegExp(`href="${fileName}"`, 'i'),
     `href="${fileName}" class="active"`
@@ -33,25 +33,17 @@ function inject(filePath) {
   const headerBlock = `<header class="site-header sticky-header">\n${header}\n</header>`;
   const footerBlock = `<footer class="site-footer">\n${footerInner}\n</footer>`;
 
-  // جایگزینی هدر (اگر وجود داشته باشد)
+  // جایگزینی هدر
   if (/<header[\s\S]*?class=["'][^"']*site-header[\s\S]*?<\/header>/i.test(html)) {
-    html = html.replace(
-      /<header[\s\S]*?class=["'][^"']*site-header[\s\S]*?<\/header>/i,
-      headerBlock
-    );
+    html = html.replace(/<header[\s\S]*?class=["'][^"']*site-header[\s\S]*?<\/header>/i, headerBlock);
   } else {
-    // اگر هدر نبود، بعد از <body> اضافه کن
     html = html.replace(/<body[^>]*>/i, (m) => `${m}\n\n  ${headerBlock}\n`);
   }
 
   // جایگزینی فوتر
   if (/<footer[\s\S]*?class=["'][^"']*site-footer[\s\S]*?<\/footer>/i.test(html)) {
-    html = html.replace(
-      /<footer[\s\S]*?class=["'][^"']*site-footer[\s\S]*?<\/footer>/i,
-      footerBlock
-    );
+    html = html.replace(/<footer[\s\S]*?class=["'][^"']*site-footer[\s\S]*?<\/footer>/i, footerBlock);
   } else {
-    // قبل از </body> اضافه کن
     html = html.replace(/<\/body>/i, `  ${footerBlock}\n</body>`);
   }
 
@@ -59,6 +51,6 @@ function inject(filePath) {
   console.log('✓', fileName);
 }
 
-console.log('Building headers & footers...\n');
+console.log('Building headers & footers from single layout file...\n');
 getHtmlFiles(ROOT).forEach(inject);
 console.log('\nDone.');
