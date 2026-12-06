@@ -24,12 +24,21 @@ function inject(filePath) {
   let html = fs.readFileSync(filePath, 'utf8');
   const fileName = path.basename(filePath);
 
-  // کلاس active
+  // کلاس active// کلاس active فقط روی لینک‌های منو (نه روی لوگو/برند)
   let header = headerInner.replace(
-    new RegExp(`href="${fileName}"`, 'i'),
-    `href="${fileName}" class="active"`
+    new RegExp(`(<a\\s+href="${fileName}")(?![^>]*class=)`, 'i'),
+    `$1 class="active"`
   );
 
+  // اگر لینک منو از قبل class داشت، active را به همان class اضافه کن
+  header = header.replace(
+    new RegExp(`(<a\\s+href="${fileName}"\\s+class=")([^"]*)(")`, 'i'),
+    (match, p1, classes, p3) => {
+      if (classes.includes('brand')) return match; // لوگوی برند را دست نزن
+      if (classes.includes('active')) return match;
+      return `\( {p1} \){classes} active${p3}`;
+    }
+  );
   const headerBlock = `<header class="site-header sticky-header">\n${header}\n</header>`;
   const footerBlock = `<footer class="site-footer">\n${footerInner}\n</footer>`;
 
