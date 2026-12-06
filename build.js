@@ -37,7 +37,6 @@ function inject(filePath) {
       if (classes.includes('brand')) return match; // لوگوی برند را دست نزن
       if (classes.includes('active')) return match;
       return `\( {p1} \){classes} active${p3}`;
-    }
   );
   const headerBlock = `<header class="site-header sticky-header">\n${header}\n</header>`;
   const footerBlock = `<footer class="site-footer">\n${footerInner}\n</footer>`;
