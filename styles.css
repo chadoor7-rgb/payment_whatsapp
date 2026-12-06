@@ -1484,4 +1484,13 @@ body {
   .products-grid {
     grid-template-columns: 1fr;
   }
+}.site-footer .social-links a[aria-label="اینستاگرام"]:hover,
+.site-footer .social-links a[aria-label="اینستاگرام دوم"]:hover {
+  background: #E1306C !important;
+  color: #ffffff !important;
+}
+
+.site-footer .social-links a[aria-label="فیسبوک"]:hover {
+  background: #1877F2 !important;
+  color: #ffffff !important;
 }
