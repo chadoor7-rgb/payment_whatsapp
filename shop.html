@@ -399,6 +399,65 @@
         height: 210px;
       }
     }
+    
+  /* هماهنگی کارت‌های ساخته‌شده توسط script.js */
+
+.product-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.product-actions a,
+.product-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 10px 4px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.product-details-btn {
+  background: #155e55;
+  color: #fff !important;
+}
+
+.product-actions .add-cart-btn {
+  background: #edf5f2;
+  color: #155e55;
+  border: 1px solid #155e55;
+}
+
+.product-whatsapp-btn {
+  background: #25d366;
+  color: #fff !important;
+}
+
+.product-card .product-title {
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 8px;
+}
+
+.product-card .product-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .product-actions a,
+  .product-actions button {
+    font-size: 10px;
+    padding: 9px 2px;
+  }
+}
   </style>
   
 
