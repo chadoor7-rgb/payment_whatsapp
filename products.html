@@ -1,183 +1,488 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>محصولات چادر مسافرتی و برزنتی | لیست کامل تولیدات چادردوزی جزیره</title>
-<meta name="description" content="مشاهده انواع چادر مسافرتی، چادر برزنتی، چادر کودک، سایبان و تجهیزات کمپینگ تولید شده در چادردوزی جزیره آمل.">
+
+  <title>محصولات چادر مسافرتی و برزنتی | تولید چادردوزی جزیره J.A.T</title>
+
+  <meta name="description" content="مشاهده محصولات چادردوزی جزیره J.A.T در آمل؛ تولید و عرضه چادر مسافرتی، چادر برزنتی، چادر کودک، پشه‌بند، سایبان و تجهیزات کمپینگ با امکان سفارش سفارشی و ارسال به سراسر ایران.">
+
+  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <meta name="author" content="چادردوزی جزیره J.A.T">
+  <meta name="theme-color" content="#155e55">
+
   <link rel="canonical" href="https://chadooor.ir/products.html">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="styles.css">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:site_name" content="چادردوزی جزیره J.A.T">
+  <meta property="og:title" content="محصولات چادردوزی جزیره J.A.T">
+  <meta property="og:description" content="انواع چادر مسافرتی، برزنتی، کودک، پشه‌بند و تجهیزات کمپینگ با تولید مستقیم در آمل.">
+  <meta property="og:url" content="https://chadooor.ir/products.html">
+  <meta property="og:image" content="https://chadooor.ir/images/favicon.svg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="محصولات چادردوزی جزیره">
+  <meta name="twitter:description" content="تولید انواع چادر مسافرتی و برزنتی در آمل">
+
   <style>
+    :root {
+      --jat-green: #155e55;
+      --jat-green-dark: #10483f;
+      --jat-light: #f4f8f5;
+      --jat-text: #26332e;
+      --jat-muted: #68736f;
+      --jat-border: #e3eae5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Estedad', sans-serif;
+      color: var(--jat-text);
+    }
+
+    a {
+      transition: .25s ease;
+    }
+
+    /* Hero */
+
     .products-hero {
       text-align: center;
-      padding: 2.8rem 1rem 2rem;
-      background: linear-gradient(180deg, #f6f8f6 0%, #fff 100%);
+      padding: 65px 20px 55px;
+      background: linear-gradient(180deg, #edf5ef, #fff);
     }
+
     .products-hero h1 {
-      font-size: 2rem;
-      margin: 0 0 0.7rem;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
       font-weight: 800;
-      line-height: 1.4;
+      line-height: 1.7;
+      margin: 0 0 12px;
+      color: var(--jat-green-dark);
     }
+
     .products-hero p {
-      color: #68736f;
-      max-width: 580px;
-      margin: 0 auto 1.5rem;
-      line-height: 1.85;
+      max-width: 760px;
+      margin: 0 auto 25px;
+      color: var(--jat-muted);
+      line-height: 2.1;
+      font-size: 1rem;
     }
+
+    .products-hero .hero-note {
+      display: block;
+      margin-top: 18px;
+      color: var(--jat-green);
+      font-size: .9rem;
+      font-weight: 600;
+    }
+
+    /* Buttons */
+
+    .jat-btn {
+      display: inline-block;
+      padding: 12px 25px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      background: var(--jat-green);
+      color: white;
+    }
+
+    .jat-btn:hover {
+      background: var(--jat-green-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Category section */
+
+    .category-section {
+      padding: 55px 18px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+      font-size: 1.7rem;
+      color: var(--jat-green-dark);
+      margin: 0 0 10px;
+      font-weight: 800;
+    }
+
+    .section-heading p {
+      color: var(--jat-muted);
+      line-height: 1.9;
+      margin: 0 auto;
+      max-width: 700px;
+    }
+
     .category-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 1rem 3rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
     }
+
     .category-card {
-      background: #fff;
-      border: 1px solid #e5e8e5;
-      border-radius: 18px;
-      padding: 1.8rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
-      transition: transform 0.25s, box-shadow 0.25s;
+      padding: 30px 22px;
+      background: white;
+      border: 1px solid var(--jat-border);
+      border-radius: 18px;
       text-decoration: none;
-      color: inherit;
-      display: block;
+      color: var(--jat-text);
+      box-shadow: 0 5px 20px rgba(20, 60, 40, .035);
+      min-height: 245px;
     }
+
     .category-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 14px 32px rgba(21,40,34,0.1);
+      transform: translateY(-5px);
+      border-color: var(--jat-green);
+      box-shadow: 0 12px 30px rgba(21, 94, 85, .10);
     }
+
     .category-icon {
-      font-size: 2.4rem;
-      margin-bottom: 0.9rem;
+      width: 65px;
+      height: 65px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--jat-light);
+      border-radius: 18px;
+      font-size: 2rem;
+      margin-bottom: 15px;
     }
-    .category-card h2 {
-      font-size: 1.25rem;
-      margin: 0 0 0.6rem;
+
+    .category-card h3 {
+      font-size: 1.2rem;
+      margin: 0 0 10px;
+      color: var(--jat-green-dark);
       font-weight: 800;
     }
+
     .category-card p {
-      color: #68736f;
-      font-size: 0.92rem;
-      line-height: 1.75;
-      margin: 0 0 1.1rem;
+      font-size: .91rem;
+      color: var(--jat-muted);
+      line-height: 1.9;
+      margin: 0 0 15px;
     }
+
     .category-card .btn-link {
-      display: inline-block;
-      color: #155e55;
-      font-weight: 700;
-      font-size: 0.9rem;
+      margin-top: auto;
+      color: var(--jat-green);
+      font-weight: 800;
+      font-size: .9rem;
     }
+
+    /* Benefits */
+
     .why-section {
-      background: #f6f8f6;
-      padding: 3rem 1rem;
+      background: var(--jat-light);
+      padding: 55px 18px;
     }
+
     .why-section h2 {
       text-align: center;
-      font-size: 1.5rem;
-      margin-bottom: 2rem;
+      font-size: 1.7rem;
+      color: var(--jat-green-dark);
+      margin: 0 0 35px;
     }
+
     .why-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.4rem;
-      max-width: 1000px;
-      margin: 0 auto;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 1100px;
+      margin: auto;
     }
+
     .why-item {
-      background: #fff;
-      border-radius: 14px;
-      padding: 1.4rem;
+      background: white;
+      padding: 24px 15px;
+      border-radius: 15px;
       text-align: center;
     }
+
     .why-item strong {
       display: block;
-      margin-bottom: 0.4rem;
-      font-size: 1.05rem;
+      margin-bottom: 10px;
+      color: var(--jat-green-dark);
+      font-size: 1rem;
     }
+
     .why-item span {
-      color: #68736f;
-      font-size: 0.88rem;
-      line-height: 1.7;
+      display: block;
+      color: var(--jat-muted);
+      font-size: .88rem;
+      line-height: 1.9;
     }
+
+    /* Ordering */
+
     .order-steps {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 3rem 1rem;
+      max-width: 1100px;
+      margin: auto;
+      padding: 60px 18px;
     }
+
     .order-steps h2 {
       text-align: center;
-      margin-bottom: 2rem;
-      font-size: 1.5rem;
+      font-size: 1.7rem;
+      color: var(--jat-green-dark);
+      margin: 0 0 35px;
     }
+
     .steps {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 1.2rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
     }
+
     .step {
       text-align: center;
-      padding: 1.2rem;
+      padding: 15px;
     }
+
     .step-num {
-      width: 42px;
-      height: 42px;
-      background: #155e55;
-      color: #fff;
+      width: 45px;
+      height: 45px;
+      background: var(--jat-green);
+      color: white;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      margin: 0 auto 0.8rem;
+      margin: 0 auto 13px;
     }
+
     .step h3 {
       font-size: 1rem;
-      margin: 0 0 0.4rem;
+      margin: 0 0 8px;
     }
+
     .step p {
-      color: #68736f;
-      font-size: 0.88rem;
-      line-height: 1.7;
+      color: var(--jat-muted);
+      font-size: .88rem;
+      line-height: 1.9;
       margin: 0;
     }
-    .final-cta {
-      text-align: center;
-      padding: 2.5rem 1rem 3.5rem;
-      background: #155e55;
-      color: #fff;
-    }
-    .final-cta h2 {
-      margin: 0 0 0.7rem;
-      font-size: 1.45rem;
-    }
-    .final-cta p {
-      opacity: 0.9;
-      margin-bottom: 1.4rem;
-    }
-    .final-cta .btn {
+
+    /* Internal links */
+
+    .related-section {
       background: #fff;
-      color: #155e55;
-      font-weight: 800;
-      padding: 0.85rem 1.8rem;
-      border-radius: 12px;
+      padding: 15px 18px 45px;
+      text-align: center;
+    }
+
+    .related-section h2 {
+      font-size: 1.3rem;
+      color: var(--jat-green-dark);
+    }
+
+    .related-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .related-links a {
+      color: var(--jat-green);
+      border: 1px solid var(--jat-border);
+      border-radius: 10px;
+      padding: 10px 16px;
       text-decoration: none;
+      font-size: .9rem;
+    }
+
+    .related-links a:hover {
+      background: var(--jat-light);
+    }
+
+    /* Wholesale review */
+
+    .wholesale-review {
+      padding: 35px 18px 55px;
+      background: var(--jat-light);
+    }
+
+    .wholesale-review__card {
+      max-width: 850px;
+      margin: auto;
+      background: white;
+      border: 1px solid var(--jat-border);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, .04);
+    }
+
+    .wholesale-review__badge {
       display: inline-block;
+      padding: 7px 16px;
+      border-radius: 30px;
+      background: #e8f3ed;
+      color: var(--jat-green);
+      font-size: .85rem;
+      font-weight: 700;
+    }
+
+    .wholesale-review__card h2 {
+      font-size: 1.35rem;
+      color: var(--jat-green-dark);
+      margin: 18px 0 10px;
+    }
+
+    .wholesale-review__stars {
+      color: #e4a52b;
+      font-size: 1.3rem;
+      letter-spacing: 3px;
+    }
+
+    .wholesale-review blockquote {
+      margin: 20px auto;
+      color: #59655f;
+      line-height: 2.2;
+      font-size: .96rem;
+    }
+
+    .wholesale-review__footer {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: .88rem;
+      color: var(--jat-muted);
+    }
+
+    /* CTA */
+
+    .final-cta {
+      background: var(--jat-green);
+      color: white;
+      padding: 50px 18px;
+      text-align: center;
+    }
+
+    .final-cta h2 {
+      font-size: 1.55rem;
+      margin: 0 0 12px;
+    }
+
+    .final-cta p {
+      line-height: 1.9;
+      margin: 0 0 22px;
+    }
+
+    .final-cta .jat-btn {
+      background: white;
+      color: var(--jat-green);
+    }
+
+    .final-cta .jat-btn:hover {
+      background: #edf5ef;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 800px) {
+      .why-grid,
+      .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .category-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .products-hero {
+        padding: 45px 18px;
+      }
+
+      .products-hero p {
+        font-size: .91rem;
+      }
+
+      .category-card {
+        min-height: auto;
+        padding: 25px 18px;
+      }
+
+      .why-grid,
+      .steps {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .why-item {
+        padding: 18px 10px;
+      }
+
+      .wholesale-review__card {
+        padding: 22px 16px;
+      }
+
+      .wholesale-review__footer {
+        flex-direction: column;
+        gap: 7px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .why-grid,
+      .steps {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
-  <link rel="canonical" href="https://chadooor.ir/products.html">
 </head>
+
 <body>
+
 <header class="site-header sticky-header">
+
   <a href="index.html" class="brand">
-    <img src="images/favicon.svg" alt="لوگو چادردوزی جزیره" class="brand-logo" width="44" height="44">
+    <img
+      src="images/favicon.svg"
+      alt="لوگوی چادردوزی جزیره"
+      class="brand-logo"
+      width="44"
+      height="44"
+    >
     <span>چادردوزی جزیره J.A.T</span>
   </a>
+
   <nav class="main-nav" aria-label="منوی اصلی">
-    <a href="products.html">محصولات</a>
+    <a href="products.html" aria-current="page">محصولات</a>
     <a href="tolid-chador.html">تولید</a>
     <a href="shop.html">فروشگاه</a>
     <a href="services.html">خدمات</a>
@@ -186,151 +491,324 @@
     <a href="blog.html">مجله سفر</a>
     <a href="privacy.html">حریم خصوصی</a>
   </nav>
+
   <div class="header-actions">
-    <a class="cart-link" href="cart.html" aria-label="سبد خرید">🛒 <span id="cartCount">0</span></a>
+    <a class="cart-link" href="cart.html" aria-label="سبد خرید">
+      🛒 <span id="cartCount">0</span>
+    </a>
     <a href="contact.html" class="btn btn-primary btn-sm">ثبت سفارش</a>
   </div>
-  <button class="menu-toggle" aria-label="منو" aria-expanded="false">☰</button>
+
+  <button class="menu-toggle" aria-label="باز کردن منو" aria-expanded="false">
+    ☰
+  </button>
+
 </header>
 
 <main>
+
+  <!-- معرفی اصلی -->
+
   <section class="products-hero">
-    <h1>برای هر مسیر،<br>یک انتخاب مطمئن</h1>
-    <p>چادر مسافرتی، برزنتی، چادر کودک و پشه‌بند — همه با دوخت دقیق و متریال مناسب شرایط واقعی سفر و استفاده طولانی‌مدت در شمال ایران.</p>
-    <a href="shop.html" class="btn btn-primary">مشاهده فروشگاه و قیمت‌ها</a>
+
+    <h1>
+      محصولات چادردوزی جزیره J.A.T
+      <br>
+      برای هر مسیر، یک انتخاب مطمئن
+    </h1>
+
+    <p>
+      تولیدکننده انواع چادر مسافرتی، چادر برزنتی، چادر کودک،
+      پشه‌بند و تجهیزات سفر در آمل.
+      محصولات ما با توجه به نوع استفاده، نیاز مشتری و شرایط محیطی
+      طراحی و تولید می‌شوند.
+      امکان سفارش محصولات با ابعاد و مشخصات سفارشی نیز وجود دارد.
+    </p>
+
+    <a href="shop.html" class="jat-btn">
+      مشاهده فروشگاه و قیمت محصولات
+    </a>
+
+    <span class="hero-note">
+      تولید مستقیم در آمل | مشاوره و سفارش | ارسال به سراسر ایران
+    </span>
+
   </section>
 
-  <div class="category-grid">
-    <a href="https://chadooor.ir/tent-for-north-iran.html" class="category-card" onclick="sessionStorage.setItem('filter','مسافرتی')">
-      <div class="category-icon">⛺</div>
-      <h2>چادر مسافرتی</h2>
-      <p>چادرهای مقاوم و جادار برای کمپینگ، سفرهای خانوادگی و طبیعت‌گردی. از ۲ نفره تا ۱۲ نفره و مدل‌های پکینیو.</p>
-      <h2>چادر مسافرتی</h2>
+  <!-- دسته بندی محصولات -->
+
+  <section class="category-section">
+
+    <div class="section-heading">
+      <h2>دسته‌بندی محصولات ما</h2>
       <p>
-        چادرهای مقاوم و جادار برای کمپینگ، سفرهای خانوادگی و طبیعت‌گردی. از ۲ نفره تا ۱۲ نفره و مدل‌های پکینیو.
-        <br>
- <span class="btn-link">مشاهده محصولات ←</span>
-    </a>
-    <a href="https://chadooor.ir/winter-tent.html" class="category-card">
-      <div class="category-icon">🏠</div>
-      <h2>چادر برزنتی</h2>
-      <p>راه‌حل محکم برای باغ، حیاط و استفاده طولانی. برزنت ضخیم با دوخت حرفه‌ای و امکان سفارش ابعاد دلخواه.</p>
-      <span class="btn-link">مشاهده محصولات ←</span>
-    </a>
-
-    <a href="https://chadooor.ir/kids-tent.html" class="category-card">
-      <div class="category-icon">🧒</div>
-      <h2>چادر کودک</h2>
-      <p>چادرهای رنگی و جذاب برای بازی کودکان. ابعاد حدود ۱۴۰×۱۴۰ سانتی‌متر با طرح‌های متنوع دخترانه و پسرانه.</p>
-      <span class="btn-link">مشاهده محصولات ←</span>
-    </a>
-
-    <a href="https://chadooor.ir/camping-table-chair.html" class="category-card">
-      <div class="category-icon">🦟</div>
-      <h2>پشه‌بند و تجهیزات</h2>
-      <p>پشه‌بند سفارشی، سایبان، میز و صندلی مسافرتی و سرویس بهداشتی. همه با امکان سفارش و ارسال.</p>
-      <span class="btn-link">مشاهده محصولات ←</span>
-    </a>
-  </div>
- <a href="folding-storing-travel-tent.html">آموزش بستن و جمع کردن چادر ←</a>
+        برای مشاهده محصولات هر گروه، دسته‌بندی مورد نظر خود را انتخاب کنید.
       </p>
+    </div>
+
+    <div class="category-grid">
+
+      <a href="tent-for-north-iran.html" class="category-card">
+
+        <div class="category-icon">⛺</div>
+
+        <h3>چادر مسافرتی</h3>
+
+        <p>
+          انواع چادر مسافرتی خانوادگی و کمپینگ در ظرفیت‌ها و مدل‌های مختلف،
+          مناسب سفر، طبیعت‌گردی و استفاده خانوادگی.
+        </p>
+
+        <span class="btn-link">مشاهده محصولات ←</span>
+
+      </a>
+
+      <a href="winter-tent.html" class="category-card">
+
+        <div class="category-icon">🏠</div>
+
+        <h3>چادر برزنتی</h3>
+
+        <p>
+          انواع چادر برزنتی برای باغ، حیاط، فضای باز و کاربردهای مختلف،
+          با امکان سفارش ابعاد و مشخصات مورد نیاز.
+        </p>
+
+        <span class="btn-link">مشاهده محصولات ←</span>
+
+      </a>
+
+      <a href="kids-tent.html" class="category-card">
+
+        <div class="category-icon">🧒</div>
+
+        <h3>چادر کودک</h3>
+
+        <p>
+          چادرهای بازی کودک با طرح‌ها و رنگ‌های متنوع،
+          مناسب فضای بازی و سرگرمی کودکان.
+        </p>
+
+        <span class="btn-link">مشاهده محصولات ←</span>
+
+      </a>
+
+      <a href="camping-table-chair.html" class="category-card">
+
+        <div class="category-icon">🦟</div>
+
+        <h3>پشه‌بند و تجهیزات کمپینگ</h3>
+
+        <p>
+          پشه‌بند سفارشی و تجهیزات سفر و کمپینگ،
+          برای تکمیل وسایل مورد نیاز سفر و طبیعت‌گردی.
+        </p>
+
+        <span class="btn-link">مشاهده محصولات ←</span>
+
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- مزایای تولید -->
+
   <section class="why-section">
-    <h2>چرا محصولات چادردوزی جزیره؟</h2>
+
+    <h2>چرا چادردوزی جزیره J.A.T؟</h2>
+
     <div class="why-grid">
+
       <div class="why-item">
         <strong>✂️ تولید مستقیم</strong>
-        <span>از انتخاب پارچه تا دوخت نهایی در کارگاه خودمان انجام می‌شود.</span>
+        <span>
+          تولید و دوخت محصولات در کارگاه چادردوزی جزیره.
+        </span>
       </div>
+
       <div class="why-item">
-        <strong>📏 سفارشی‌سازی</strong>
-        <span>ابعاد و مشخصات را دقیقاً مطابق نیاز شما می‌سازیم.</span>
+        <strong>📏 سفارش سفارشی</strong>
+        <span>
+          امکان بررسی و سفارش ابعاد و مشخصات متناسب با نیاز مشتری.
+        </span>
       </div>
+
       <div class="why-item">
-        <strong>🛡️ دوام واقعی</strong>
-        <span>طراحی‌شده برای استفاده طولانی در شرایط واقعی شمال ایران.</span>
+        <strong>🛡️ توجه به کیفیت</strong>
+        <span>
+          انتخاب پارچه و روش دوخت متناسب با نوع استفاده محصول.
+        </span>
       </div>
+
       <div class="why-item">
-        <strong>🚚 ارسال سراسر ایران</strong>
-        <span>از آمل به تمام شهرها ارسال و پیگیری می‌شود.</span>
+        <strong>🚚 ارسال به سراسر ایران</strong>
+        <span>
+          ثبت سفارش از آمل و ارسال محصولات به شهرهای مختلف کشور.
+        </span>
       </div>
+
     </div>
+
   </section>
+
+  <!-- مراحل سفارش -->
 
   <section class="order-steps">
-    <h2>چطور سفارش بدهید؟</h2>
+
+    <h2>مراحل ثبت سفارش</h2>
+
     <div class="steps">
+
       <div class="step">
         <div class="step-num">۱</div>
-        <h3>مشاوره</h3>
-        <p>نیاز و بودجه خود را بگویید تا بهترین گزینه پیشنهاد شود.</p>
+        <h3>مشاوره و انتخاب</h3>
+        <p>
+          محصول مورد نظر و نوع استفاده خود را مشخص کنید.
+        </p>
       </div>
+
       <div class="step">
         <div class="step-num">۲</div>
-        <h3>تأیید مشخصات</h3>
-        <p>ابعاد، نوع پارچه و جزئیات نهایی مشخص می‌شود.</p>
+        <h3>تعیین مشخصات</h3>
+        <p>
+          ابعاد، جنس پارچه و جزئیات سفارش بررسی می‌شود.
+        </p>
       </div>
+
       <div class="step">
         <div class="step-num">۳</div>
-        <h3>تولید و دوخت</h3>
-        <p>سفارش شما با دقت در کارگاه دوخته و کنترل کیفیت می‌شود.</p>
+        <h3>تولید و آماده‌سازی</h3>
+        <p>
+          سفارش مطابق مشخصات تأییدشده تولید و آماده می‌شود.
+        </p>
       </div>
+
       <div class="step">
         <div class="step-num">۴</div>
-        <h3>ارسال</h3>
-        <p>محصول آماده و به آدرس شما در سراسر ایران ارسال می‌گردد.</p>
+        <h3>ارسال سفارش</h3>
+        <p>
+          محصول آماده‌شده برای مشتری ارسال می‌شود.
+        </p>
       </div>
+
     </div>
+
   </section>
+
+  <!-- لینک های داخلی -->
+
+  <section class="related-section">
+
+    <h2>مطالب و خدمات مرتبط</h2>
+
+    <div class="related-links">
+
+      <a href="gallery.html">گالری تصاویر محصولات</a>
+
+      <a href="services.html">خدمات چادردوزی</a>
+
+      <a href="folding-storing-travel-tent.html">
+        آموزش جمع کردن چادر
+      </a>
+
+      <a href="repair-tent.html">تعمیر چادر مسافرتی</a>
+
+      <a href="blog.html">مجله سفر و آموزش</a>
+
+      <a href="contact.html">تماس و ثبت سفارش</a>
+
+    </div>
+
+  </section>
+
+  <!-- رضایت مشتری عمده -->
+
+  <section class="wholesale-review" aria-labelledby="wholesale-review-title">
+
+    <div class="wholesale-review__card">
+
+      <span class="wholesale-review__badge">
+        تجربه خرید عمده
+      </span>
+
+      <h2 id="wholesale-review-title">
+        رضایت خریدار عمده چادر مسافرتی
+      </h2>
+
+      <div class="wholesale-review__stars" aria-label="پنج ستاره">
+        ★★★★★
+      </div>
+
+      <blockquote>
+        «خرید چادر مسافرتی به‌صورت عمده در سایزهای مختلف کودک،
+        نوجوان، ۴ نفره، ۶ نفره، ۸ نفره و ۱۲ نفره داشتیم؛
+        در مجموع حدود ۲۷۵ عدد.
+        همه چادرها عالی بودند.
+        از تیم J.A.T چادردوزی جزیره بابت کیفیت محصولات و
+        پیگیری خوبشان تشکر می‌کنیم.
+        این اولین خرید ما بود و حالا مشتری همیشگی این مجموعه شده‌ایم.»
+      </blockquote>
+
+      <div class="wholesale-review__footer">
+
+        <strong>اشکان - 0914***0430</strong>
+
+        <span>ارومیه</span>
+
+        <span>سفارش عمده حدود ۲۷۵ عدد</span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- دعوت به سفارش -->
 
   <section class="final-cta">
+
     <h2>محصول مورد نظرتان را پیدا نکردید؟</h2>
-    <p>بسیاری از سفارش‌ها به صورت کاملاً سفارشی دوخته می‌شوند.</p>
-    <a href="contact.html" class="btn">درخواست مشاوره رایگان</a>
+
+    <p>
+      برای سفارش محصولات سفارشی و دریافت مشاوره با تیم چادردوزی جزیره تماس بگیرید.
+    </p>
+
+    <a href="contact.html" class="jat-btn">
+      درخواست مشاوره و ثبت سفارش
+    </a>
+
   </section>
+
 </main>
 
-<!-- تجربه خرید عمده مشتریان -->
-<section class="wholesale-review" dir="rtl" aria-labelledby="wholesale-review-title">
-  <div class="wholesale-review__card">
+<!-- Footer -->
 
-    <span class="wholesale-review__badge">تجربه خرید عمده</span>
+<footer class="site-footer">
 
-    <h2 id="wholesale-review-title">
-      رضایت خریدار عمده چادر مسافرتی
-    </h2>
-
-    <div class="wholesale-review__stars" aria-label="۵ ستاره">
-      ★★★★★
-    </div>
-
-    <blockquote>
-      «خرید چادر مسافرتی به‌صورت عمده در سایزهای مختلف کودک،
-      نوجوان، ۴ نفره، ۶ نفره، ۸ نفره و ۱۲ نفره داشتیم؛ در مجموع
-      حدود ۲۷۵ عدد. همه چادرها عالی بودند. از تیم J.A.T
-      چادردوزی جزیره بابت کیفیت محصولات و پیگیری خوبشان تشکر
-      می‌کنیم. این اولین خرید ما بود و حالا مشتری همیشگی این
-      مجموعه شده‌ایم.»
-    </blockquote>
-
-    <div class="wholesale-review__footer">
-      <strong>-0914***0430-اشکان</strong>
-      <span>ارومیه</span>
-      <span>سفارش عمده حدود ۲۷۵ عدد</span>
-    </div>
-
-  </div>
-</section>
-
- <footer class="site-footer">
   <div class="footer-top">
+
     <a href="index.html" class="brand" style="color:white;">
-      <img src="images/favicon.svg" alt="لوگوی چادردوزی جزیره" width="44" height="44">
+
+      <img
+        src="images/favicon.svg"
+        alt="لوگوی چادردوزی جزیره"
+        width="44"
+        height="44"
+      >
+
       <span>چادردوزی جزیره J.A.T</span>
+
     </a>
-    <p class="footer-slogan">برای هر مسیر، یک پناه مطمئن.</p>
+
+    <p class="footer-slogan">
+      برای هر مسیر، یک پناه مطمئن.
+    </p>
+
   </div>
 
   <nav class="footer-menu" aria-label="پیوندهای پایین صفحه">
+
     <a href="products.html">محصولات</a>
     <a href="shop.html">فروشگاه</a>
     <a href="services.html">خدمات</a>
@@ -338,58 +816,86 @@
     <a href="about.html">درباره ما</a>
     <a href="blog.html">مجله سفر</a>
     <a href="contact.html">تماس</a>
+
   </nav>
 
   <div class="social-links" aria-label="شبکه‌های اجتماعی">
-    <!-- واتساپ -->
-    <a href="https://wa.me/989118031241" target="_blank" rel="noopener noreferrer" aria-label="واتساپ" title="واتساپ">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.1 0C5.55 0 .22 5.33.22 11.88c0 2.1.55 4.15 1.6 5.96L.12 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.88-5.33 11.88-11.88a11.8 11.8 0 0 0-3.47-8.44ZM12.1 21.78h-.01a9.86 9.86 0 0 1-5.02-1.37l-.36-.21-3.74.98 1-3.65-.24-.37a9.84 9.84 0 0 1-1.51-5.28c0-5.45 4.43-9.88 9.88-9.88a9.8 9.8 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.88 9.88Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"></path></svg>
-    </a>
-    <!-- اینستاگرام -->
-    <a href="https://instagram.com/chadoor_" target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-3a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"></path></svg>
-    </a>
-    <!-- تلگرام -->
-    <a href="https://t.me/GATTENT" target="_blank" rel="noopener noreferrer" aria-label="تلگرام">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22.4 2.6 19 21c-.25 1.3-.95 1.6-1.92 1l-5.3-3.9-2.56 2.46c-.28.28-.52.52-1.06.52l.38-5.4L18.36 6.9c.4-.38-.09-.59-.62-.21L6.1 14.2.9 12.57c-1.13-.36-1.15-1.13.24-1.68L21.48 3c.94-.35 1.76.23.92-.4Z"></path></svg>
-    </a>
-    <!-- ایکس -->
-    <a href="https://x.com/korosh_ariaie" target="_blank" rel="noopener noreferrer" aria-label="ایکس">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.35L5.62 22H2.5l7.25-8.29L1.8 2h6.4l4.43 6.77L18.9 2Zm-1.1 18h1.73L7.27 3.9H5.4L17.8 20Z"></path></svg>
-    </a>
-    <!-- اینستاگرام دوم -->
-    <a href="https://instagram.com/chadortent.ir" target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-3a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"></path></svg>
-    </a>
-   
-      <a href="https://facebook.com/travel0tent"
-         target="_blank" rel="noopener noreferrer"
-         aria-label="فیسبوک" title="فیسبوک">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M13.5 22v-8.2h2.76l.41-3.2H13.5V8.56c0-.93.26-1.56 1.6-1.56h1.7V4.14A22 22 0 0 0 14.32 4c-2.46 0-4.14 1.5-4.14 4.26v2.34H7.4v3.2h2.78V22h3.32Z"/>
-        </svg>
-      </a>
 
-    <!-- یوتیوب -->
-    <a href="https://youtube.com/@chadoortent" target="_blank" rel="noopener noreferrer" aria-label="یوتیوب">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.55 3.56 12 3.56 12 3.56s-7.55 0-9.4.52A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.12c1.85.52 9.4.52 9.4.52s7.55 0 9.4-.52a3 3 0 0 0 2.1-2.12A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"></path></svg>
+    <a href="https://wa.me/989118031241"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="واتساپ">
+      واتساپ
     </a>
+
+    <a href="https://instagram.com/chadoor_"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="اینستاگرام">
+      اینستاگرام
+    </a>
+
+    <a href="https://t.me/GATTENT"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="تلگرام">
+      تلگرام
+    </a>
+
+    <a href="https://x.com/korosh_ariaie"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="ایکس">
+      X
+    </a>
+
+    <a href="https://youtube.com/@chadoortent"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="یوتیوب">
+      یوتیوب
+    </a>
+
+    <a href="https://facebook.com/travel0tent"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="فیسبوک">
+      فیسبوک
+    </a>
+
+    <a href="https://instagram.com/chadortent.ir"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="اینستاگرام دوم">
+      اینستاگرام دوم
+    </a>
+
   </div>
+
   <div class="copyright">
+
     © ۲۰۲۶ چادردوزی جزیره J.A.T
+
     <p>کلیه حقوق این وب‌سایت محفوظ است.</p>
+
   </div>
+
 </footer>
+
+<!-- اسکریپت اصلی سایت -->
+
 <script src="script.js"></script>
 
-<!-- اطلاعات کسب‌وکار برای موتورهای جست‌وجو -->
+<!-- اطلاعات ساختاریافته کسب و کار -->
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
+  "@id": "https://chadooor.ir/#business",
   "name": "چادردوزی جزیره J.A.T",
-  "image": "https://chadooor.ir/images/favicon.svg",
   "url": "https://chadooor.ir/",
+  "image": "https://chadooor.ir/images/favicon.svg",
   "telephone": "+989118031241",
   "address": {
     "@type": "PostalAddress",
@@ -401,18 +907,52 @@
 }
 </script>
 
+<!-- اطلاعات صفحه محصولات -->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://chadooor.ir/products.html#webpage",
+  "url": "https://chadooor.ir/products.html",
+  "name": "محصولات چادردوزی جزیره J.A.T",
+  "description": "معرفی انواع چادر مسافرتی، چادر برزنتی، چادر کودک و تجهیزات کمپینگ تولید شده در چادردوزی جزیره آمل.",
+  "inLanguage": "fa-IR",
+  "isPartOf": {
+    "@type": "WebSite",
+    "url": "https://chadooor.ir/",
+    "name": "چادردوزی جزیره J.A.T"
+  },
+  "about": {
+    "@id": "https://chadooor.ir/#business"
+  }
+}
+</script>
+
 <!-- دکمه شناور واتساپ -->
+
 <a
-  href="https://wa.me/989118031241?text=%D8%AF%D8%B1%D9%88%D8%AF%D8%8C%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%20%DA%86%D8%A7%D8%AF%D8%B1%20%D8%B3%D9%88%D8%A7%D9%84%20%D8%AF%D8%A7%D8%B1%D9%85"
+  href="https://wa.me/989118031241?text=%D8%AF%D8%B1%D9%88%D8%AF%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%AE%D8%B1%DB%8C%D8%AF%20%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%20%D8%B3%D9%88%D8%A7%D9%84%20%D8%AF%D8%A7%D8%B1%D9%85"
   class="floating-whatsapp"
   target="_blank"
   rel="noopener noreferrer"
   aria-label="مشاوره از طریق واتساپ"
-  title="گفتگو در واتساپ">
-  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  title="گفتگو در واتساپ"
+>
+
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="28"
+    height="28"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
   </svg>
+
   <span>تیم پشتیبانی</span>
+
 </a>
 
 </body>
