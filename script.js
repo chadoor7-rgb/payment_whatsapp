@@ -1,7 +1,7 @@
 
 /* ==================================================
    CHADOOOR J.A.T
-   نسخه یکپارچه و بهینه‌شده
+   نسخه کامل و یکپارچه
    منوی موبایل، سبد خرید، واتساپ، محصولات،
    جست‌وجو، فیلتر، تصاویر و قیمت استعلامی
 ================================================== */
@@ -33,6 +33,7 @@
       .replace(/ۀ/g, "ه")
       .replace(/ة/g, "ه")
       .replace(/[\u064B-\u065F\u0670]/g, "")
+      .replace(/[\u200c\u200e\u200f]/g, "")
       .replace(/\s+/g, " ")
       .trim();
   }
@@ -40,9 +41,11 @@
   function formatPrice(price) {
     const value = Math.max(0, Number(price) || 0);
 
-    return value > 0
-      ? value.toLocaleString("fa-IR") + " تومان"
-      : "جهت استعلام قیمت تماس بگیرید";
+    if (value <= 0) {
+      return "استعلام قیمت";
+    }
+
+    return value.toLocaleString("fa-IR") + " تومان";
   }
 
   function safeImagePath(value) {
@@ -59,7 +62,11 @@
   }
 
   function setImageFallback(img) {
-    if (!img) return;
+    if (!img || img.dataset.fallbackInitialized === "true") {
+      return;
+    }
+
+    img.dataset.fallbackInitialized = "true";
 
     img.addEventListener("error", function () {
       if (this.dataset.fallbackApplied === "true") {
@@ -78,28 +85,35 @@
     const value = normalizeText(category);
 
     const categoryMap = {
+      /* برزنت */
       "چادر برزنتی": "tarpaulin",
       "برزنتی": "tarpaulin",
+      "برزنت": "tarpaulin",
       "tarpaulin": "tarpaulin",
 
+      /* چادر مسافرتی و کوهنوردی */
       "چادر مسافرتی": "travel",
       "مسافرتی": "travel",
       "چادر کوهنوردی": "travel",
+      "کوهنوردی": "travel",
       "travel": "travel",
 
+      /* محصولات کودک */
       "چادر کودک": "kids",
       "کودک": "kids",
       "kids": "kids",
 
+      /* تجهیزات کمپینگ و پشه‌بند */
       "پشه بند": "accessories",
-      "پشه‌بند": "accessories",
+      "پشهبند": "accessories",
       "تجهیزات کمپینگ": "accessories",
-      "روکش خودرو": "accessories",
-      "گونی جامبو": "accessories",
+      "لوازم کمپینگ": "accessories",
       "accessories": "accessories",
 
+      /* خدمات و محصولات سفارشی */
       "خدمات": "services",
       "تعمیرات": "services",
+      "روکش خودرو": "services",
       "services": "services"
     };
 
@@ -113,7 +127,9 @@
       const raw = localStorage.getItem(CART_KEY);
       const data = raw ? JSON.parse(raw) : [];
 
-      if (!Array.isArray(data)) return [];
+      if (!Array.isArray(data)) {
+        return [];
+      }
 
       return data
         .filter((item) =>
@@ -166,7 +182,9 @@
   }
 
   function addToCart(product) {
-    if (!product || product.id === undefined) return;
+    if (!product || product.id === undefined) {
+      return;
+    }
 
     const id = Number(product.id);
 
@@ -229,11 +247,21 @@
     const nav = document.querySelector(".main-nav");
     const header = document.querySelector(".site-header");
 
-    if (!menuButton || !nav) return;
+    if (!menuButton || !nav) {
+      return;
+    }
 
-    if (menuButton.dataset.menuInitialized === "true") return;
+    if (menuButton.dataset.menuInitialized === "true") {
+      return;
+    }
 
     menuButton.dataset.menuInitialized = "true";
+
+    if (!nav.id) {
+      nav.id = "main-nav";
+    }
+
+    menuButton.setAttribute("aria-controls", nav.id);
 
     let overlay = document.getElementById("navOverlay");
 
@@ -259,7 +287,9 @@
       overlay.classList.add("show");
       overlay.setAttribute("aria-hidden", "false");
 
-      if (header) header.style.zIndex = "10060";
+      if (header) {
+        header.style.zIndex = "10060";
+      }
     }
 
     function closeMenu() {
@@ -273,7 +303,9 @@
       overlay.classList.remove("show");
       overlay.setAttribute("aria-hidden", "true");
 
-      if (header) header.style.zIndex = "";
+      if (header) {
+        header.style.zIndex = "";
+      }
     }
 
     menuButton.addEventListener("click", function (event) {
@@ -307,7 +339,9 @@
 
   function initContactForms() {
     document.querySelectorAll(".contact-form").forEach((form) => {
-      if (form.dataset.waFormInitialized === "true") return;
+      if (form.dataset.waFormInitialized === "true") {
+        return;
+      }
 
       form.dataset.waFormInitialized = "true";
 
@@ -358,7 +392,9 @@
   /* ---------- دکمه شناور واتساپ ---------- */
 
   function initFloatingWhatsApp() {
-    if (document.querySelector(".floating-whatsapp")) return;
+    if (document.querySelector(".floating-whatsapp")) {
+      return;
+    }
 
     const btn = document.createElement("a");
 
@@ -392,7 +428,9 @@
     const search = document.querySelector("#shopSearch");
     const resultCount = document.querySelector("#shopResultCount");
 
-    if (!grid) return;
+    if (!grid) {
+      return;
+    }
 
     const buttons = document.querySelectorAll(".filter-btn");
 
@@ -429,7 +467,9 @@
 
         card.hidden = !show;
 
-        if (show) visible++;
+        if (show) {
+          visible++;
+        }
       });
 
       if (resultCount) {
@@ -442,7 +482,9 @@
     }
 
     buttons.forEach((button) => {
-      if (button.dataset.filterInitialized === "true") return;
+      if (button.dataset.filterInitialized === "true") {
+        return;
+      }
 
       button.dataset.filterInitialized = "true";
 
@@ -471,14 +513,26 @@
       search.addEventListener("input", applyFilters);
     }
 
+    buttons.forEach((button) => {
+      const active =
+        (button.dataset.filter || "all") ===
+        (grid.dataset.activeFilter || "all");
+
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+
     applyFilters();
   }
 
   /* ---------- ساخت کارت محصول ---------- */
 
   function createProductCard(product) {
-    const id = encodeURIComponent(String(product.id));
-    const name = String(product.name || "محصول");
+    const numericId = Number(product.id);
+    const id = encodeURIComponent(String(numericId));
+
+    const name = String(product.name || "محصول J.A.T");
+    const description = String(product.description || "");
     const price = Math.max(0, Number(product.price) || 0);
     const image = safeImagePath(product.image);
     const category = getFilterCategory(product.category);
@@ -487,61 +541,92 @@
       "https://wa.me/" + WA_NUMBER +
       "?text=" +
       encodeURIComponent(
-        "سلام، درباره «" + name + "» سؤال دارم."
+        "سلام، درباره محصول «" + name +
+        "» با شناسه " + numericId +
+        " اطلاعات می‌خواستم."
       );
 
     const article = document.createElement("article");
 
     article.className = "shop-card product-card";
     article.dataset.category = category;
+    article.dataset.id = String(numericId);
 
     article.dataset.search = normalizeText(
       name + " " +
-      String(product.description || "") + " " +
+      description + " " +
       String(product.category || "")
     );
 
-    article.innerHTML =
-      '<a href="product.html?id=' + id + '" class="shop-image">' +
-        '<img src="' + esc(image) +
-        '" alt="' + esc(name) +
-        '" loading="lazy" decoding="async" width="400" height="300">' +
-      "</a>" +
+    article.innerHTML = `
+      <a
+        href="product.html?id=${id}"
+        class="product-image-link"
+        aria-label="مشاهده ${esc(name)}"
+      >
+        <img
+          src="${esc(image)}"
+          alt="${esc(name)}"
+          loading="lazy"
+          decoding="async"
+          width="400"
+          height="300"
+        >
+      </a>
 
-      '<div class="product-body">' +
+      <div class="product-body">
 
-        '<h3 class="product-title">' +
-          '<a href="product.html?id=' + id + '">' +
-            esc(name) +
-          "</a>" +
-        "</h3>" +
+        <span class="product-cat">
+          ${esc(product.category || "محصولات J.A.T")}
+        </span>
 
-        '<p class="product-description">' +
-          esc(product.description || "") +
-        "</p>" +
+        <h3>
+          <a
+            href="product.html?id=${id}"
+            class="product-title-link"
+          >
+            ${esc(name)}
+          </a>
+        </h3>
 
-        '<div class="product-price">' +
-          esc(formatPrice(price)) +
-        "</div>" +
+        <p>${esc(description)}</p>
 
-        '<div class="product-actions">' +
+        <div class="product-price">
+          ${esc(formatPrice(price))}
+        </div>
 
-          '<a href="product.html?id=' + id +
-          '" class="product-details-btn">جزئیات</a>' +
+        <div class="product-actions">
 
-          '<button type="button" class="add-cart-btn" data-id="' +
-          esc(product.id) +
-          '" data-name="' + esc(name) +
-          '" data-price="' + price +
-          '" data-image="' + esc(image) +
-          '">+ سبد</button>' +
+          <a
+            href="product.html?id=${id}"
+            class="product-details-btn"
+          >
+            جزئیات محصول
+          </a>
 
-          '<a href="' + esc(whatsappUrl) +
-          '" target="_blank" rel="noopener noreferrer" ' +
-          'class="product-whatsapp-btn">واتساپ</a>' +
+          <button
+            type="button"
+            class="add-cart-btn"
+            data-id="${numericId}"
+            data-name="${esc(name)}"
+            data-price="${price}"
+            data-image="${esc(image)}"
+          >
+            افزودن به سبد
+          </button>
 
-        "</div>" +
-      "</div>";
+          <a
+            href="${esc(whatsappUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="product-whatsapp-btn"
+          >
+            سفارش در واتساپ
+          </a>
+
+        </div>
+      </div>
+    `;
 
     setImageFallback(article.querySelector("img"));
 
@@ -553,15 +638,21 @@
   function initShop() {
     const productGrid = document.querySelector("#productGrid");
 
-    if (!productGrid) return;
+    if (!productGrid) {
+      return;
+    }
 
-    if (productGrid.dataset.shopInitialized === "true") return;
+    if (productGrid.dataset.shopInitialized === "true") {
+      return;
+    }
 
     productGrid.dataset.shopInitialized = "true";
 
     initShopFilters();
 
-    fetch("products.json", { cache: "no-cache" })
+    fetch("products.json", {
+      cache: "no-cache"
+    })
       .then((response) => {
         if (!response.ok) {
           throw new Error("تعذر دریافت products.json");
@@ -571,30 +662,22 @@
       })
 
       .then((products) => {
-        if (!Array.isArray(products) || products.length === 0) {
-          productGrid.innerHTML =
-            "<p class='shop-message'>محصولی یافت نشد.</p>";
-
-          initShopFilters();
-          return;
+        if (!Array.isArray(products)) {
+          throw new Error("ساختار فایل محصولات معتبر نیست.");
         }
 
-        const fragment = document.createDocumentFragment();
-
-        products.forEach((product) => {
-          if (
-            !product ||
-            product.id === undefined ||
-            product.id === null ||
-            !product.name
-          ) {
-            return;
-          }
-
-          fragment.appendChild(createProductCard(product));
+        const validProducts = products.filter((product) => {
+          return (
+            product &&
+            product.id !== undefined &&
+            product.id !== null &&
+            Number.isFinite(Number(product.id)) &&
+            Number(product.id) > 0 &&
+            product.name
+          );
         });
 
-        if (!fragment.childNodes.length) {
+        if (!validProducts.length) {
           productGrid.innerHTML =
             "<p class='shop-message'>محصول معتبری برای نمایش یافت نشد.</p>";
 
@@ -602,12 +685,18 @@
           return;
         }
 
+        const fragment = document.createDocumentFragment();
+
+        validProducts.forEach((product) => {
+          fragment.appendChild(createProductCard(product));
+        });
+
         productGrid.replaceChildren(fragment);
 
         initShopFilters();
 
         if (typeof window.addShopSchema === "function") {
-          window.addShopSchema(products);
+          window.addShopSchema(validProducts);
         }
 
         loadIcons();
@@ -616,8 +705,27 @@
       .catch((error) => {
         console.error("خطا در بارگذاری محصولات:", error);
 
-        productGrid.innerHTML =
-          "<p class='shop-error'>بارگذاری محصولات انجام نشد. وجود فایل products.json و معتبر بودن محتوای آن را بررسی کنید.</p>";
+        /*
+          اگر کارت ثابت در HTML وجود داشته باشد،
+          در صورت خطای JSON آن‌ها را حذف نمی‌کنیم.
+        */
+
+        const existingCards =
+          productGrid.querySelectorAll(".product-card");
+
+        if (existingCards.length > 0) {
+          const message = document.createElement("p");
+
+          message.className = "shop-error";
+          message.textContent =
+            "بارگذاری فهرست جدید محصولات انجام نشد؛ محصولات موجود نمایش داده می‌شوند.";
+
+          productGrid.prepend(message);
+
+        } else {
+          productGrid.innerHTML =
+            "<p class='shop-error'>بارگذاری محصولات انجام نشد. وجود فایل products.json و معتبر بودن محتوای آن را بررسی کنید.</p>";
+        }
 
         initShopFilters();
       });
@@ -637,11 +745,15 @@
     document.addEventListener("click", (event) => {
       const target = event.target;
 
-      if (!(target instanceof Element)) return;
+      if (!(target instanceof Element)) {
+        return;
+      }
 
       const button = target.closest(".add-cart-btn");
 
-      if (!button) return;
+      if (!button) {
+        return;
+      }
 
       addToCart({
         id: button.dataset.id,
@@ -657,7 +769,9 @@
   function renderCartPage() {
     const box = document.getElementById("cartItems");
 
-    if (!box) return;
+    if (!box) {
+      return;
+    }
 
     const cart = getCart();
 
@@ -682,41 +796,46 @@
         hasQuoteItem = true;
       }
 
-      return (
-        '<div class="cart-row" data-id="' +
-          esc(item.id) +
-          '">' +
+      return `
+        <div class="cart-row" data-id="${esc(item.id)}">
 
-          '<img class="cart-product-image" src="' +
-            esc(safeImagePath(item.image)) +
-            '" alt="' +
-            esc(item.name) +
-            '" width="64" height="64" loading="lazy" decoding="async">' +
+          <img
+            class="cart-product-image"
+            src="${esc(safeImagePath(item.image))}"
+            alt="${esc(item.name)}"
+            width="64"
+            height="64"
+            loading="lazy"
+            decoding="async"
+          >
 
-          '<div class="cart-product-info">' +
-            "<strong>" +
-              esc(item.name) +
-            "</strong>" +
+          <div class="cart-product-info">
+            <strong>${esc(item.name)}</strong>
 
-            '<span class="cart-product-quantity">تعداد: ' +
-              quantity.toLocaleString("fa-IR") +
-            "</span>" +
-          "</div>" +
+            <span class="cart-product-quantity">
+              تعداد: ${quantity.toLocaleString("fa-IR")}
+            </span>
+          </div>
 
-          '<div class="cart-product-price">' +
-            (
+          <div class="cart-product-price">
+            ${
               lineTotal > 0
-                ? formatPrice(lineTotal)
+                ? esc(formatPrice(lineTotal))
                 : "استعلام قیمت"
-            ) +
-          "</div>" +
+            }
+          </div>
 
-          '<button type="button" class="cart-remove" data-id="' +
-            esc(item.id) +
-            '" aria-label="حذف محصول از سبد">حذف</button>' +
+          <button
+            type="button"
+            class="cart-remove"
+            data-id="${esc(item.id)}"
+            aria-label="حذف محصول از سبد"
+          >
+            حذف
+          </button>
 
-        "</div>"
-      );
+        </div>
+      `;
     }).join("");
 
     const quoteNote = hasQuoteItem
@@ -725,18 +844,25 @@
 
     box.innerHTML =
       rows +
-      '<div class="cart-total">جمع محصولات دارای قیمت: ' +
-      (total > 0 ? formatPrice(total) : "استعلام قیمت") +
-      "</div>" +
+      `
+        <div class="cart-total">
+          جمع محصولات دارای قیمت:
+          ${total > 0 ? esc(formatPrice(total)) : "استعلام قیمت"}
+        </div>
+      ` +
       quoteNote;
 
-    box.querySelectorAll(".cart-product-image").forEach(setImageFallback);
+    box.querySelectorAll(".cart-product-image").forEach(
+      setImageFallback
+    );
   }
 
   function initCartPage() {
     const box = document.getElementById("cartItems");
 
-    if (!box) return;
+    if (!box) {
+      return;
+    }
 
     if (box.dataset.cartPageInitialized === "true") {
       renderCartPage();
@@ -748,11 +874,15 @@
     box.addEventListener("click", (event) => {
       const target = event.target;
 
-      if (!(target instanceof Element)) return;
+      if (!(target instanceof Element)) {
+        return;
+      }
 
       const button = target.closest(".cart-remove");
 
-      if (!button) return;
+      if (!button) {
+        return;
+      }
 
       const id = Number(button.dataset.id);
 
