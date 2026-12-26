@@ -1,9 +1,9 @@
 
 /* ==================================================
    CHADOOOR J.A.T
-   نسخه یکپارچه اصلاح‌شده
+   نسخه یکپارچه و بهینه‌شده
    منوی موبایل، سبد خرید، واتساپ، محصولات،
-   جست‌وجو، فیلتر و قیمت استعلامی
+   جست‌وجو، فیلتر، تصاویر و قیمت استعلامی
 ================================================== */
 
 (function () {
@@ -11,7 +11,7 @@
 
   const CART_KEY = "chadoor_cart";
   const WA_NUMBER = "989118031241";
-  const FALLBACK_IMAGE = "images/hero-chadoor.webp";
+  const FALLBACK_IMAGE = "images/hero-main.webp";
 
   /* ---------- ابزارهای عمومی ---------- */
 
@@ -58,27 +58,52 @@
     return path;
   }
 
+  function setImageFallback(img) {
+    if (!img) return;
+
+    img.addEventListener("error", function () {
+      if (this.dataset.fallbackApplied === "true") {
+        this.style.visibility = "hidden";
+        return;
+      }
+
+      this.dataset.fallbackApplied = "true";
+      this.src = FALLBACK_IMAGE;
+    });
+  }
+
   /* ---------- دسته‌بندی محصولات ---------- */
 
   function getFilterCategory(category) {
+    const value = normalizeText(category);
+
     const categoryMap = {
       "چادر برزنتی": "tarpaulin",
       "برزنتی": "tarpaulin",
+      "tarpaulin": "tarpaulin",
 
       "چادر مسافرتی": "travel",
+      "مسافرتی": "travel",
       "چادر کوهنوردی": "travel",
+      "travel": "travel",
 
       "چادر کودک": "kids",
+      "کودک": "kids",
+      "kids": "kids",
 
-      "پشه‌بند": "accessories",
       "پشه بند": "accessories",
+      "پشه‌بند": "accessories",
       "تجهیزات کمپینگ": "accessories",
       "روکش خودرو": "accessories",
+      "گونی جامبو": "accessories",
+      "accessories": "accessories",
 
-      "خدمات": "services"
+      "خدمات": "services",
+      "تعمیرات": "services",
+      "services": "services"
     };
 
-    return categoryMap[String(category || "").trim()] || "all";
+    return categoryMap[value] || "all";
   }
 
   /* ---------- سبد خرید ---------- */
@@ -99,7 +124,7 @@
           Number(item.id) > 0
         )
         .map((item) => ({
-          id: item.id,
+          id: Number(item.id),
           name: String(item.name || "محصول"),
           price: Math.max(0, Number(item.price) || 0),
           image: String(item.image || ""),
@@ -132,7 +157,9 @@
     } catch (error) {
       console.error("خطا در ذخیره سبد خرید:", error);
 
-      alert("ذخیره سبد خرید امکان‌پذیر نیست. تنظیمات مرورگر را بررسی کنید.");
+      alert(
+        "ذخیره سبد خرید امکان‌پذیر نیست. تنظیمات مرورگر را بررسی کنید."
+      );
 
       return false;
     }
@@ -171,8 +198,10 @@
     }
 
     if (saveCart(cart)) {
-      alert("«" + String(product.name || "محصول") +
-        "» به سبد خرید اضافه شد.");
+      alert(
+        "«" + String(product.name || "محصول") +
+        "» به سبد خرید اضافه شد."
+      );
 
       renderCartPage();
     }
@@ -338,7 +367,9 @@
     btn.href =
       "https://wa.me/" + WA_NUMBER +
       "?text=" +
-      encodeURIComponent("سلام، درباره سفارش چادر مشاوره می‌خواهم.");
+      encodeURIComponent(
+        "سلام، درباره سفارش چادر مشاوره می‌خواهم."
+      );
 
     btn.target = "_blank";
     btn.rel = "noopener noreferrer";
@@ -372,7 +403,6 @@
 
     function applyFilters() {
       const activeFilter = grid.dataset.activeFilter || "all";
-
       const query = normalizeText(search?.value || "");
 
       const cards = grid.querySelectorAll(".product-card");
@@ -422,7 +452,10 @@
         grid.dataset.activeFilter = filter;
 
         buttons.forEach((item) => {
-          item.classList.toggle("active", item === button);
+          const active = item === button;
+
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-pressed", String(active));
         });
 
         applyFilters();
@@ -460,7 +493,6 @@
     const article = document.createElement("article");
 
     article.className = "shop-card product-card";
-
     article.dataset.category = category;
 
     article.dataset.search = normalizeText(
@@ -476,48 +508,42 @@
         '" loading="lazy" decoding="async" width="400" height="300">' +
       "</a>" +
 
-      '<div class="product-body" style="padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;flex:1;">' +
+      '<div class="product-body">' +
 
-        '<h3 style="font-size:1.05rem;margin:0 0 0.5rem;line-height:1.5;">' +
-          '<a href="product.html?id=' + id +
-          '" style="color:inherit;text-decoration:none;">' +
+        '<h3 class="product-title">' +
+          '<a href="product.html?id=' + id + '">' +
             esc(name) +
           "</a>" +
         "</h3>" +
 
-        '<p style="font-size:0.88rem;color:#68736f;line-height:1.8;margin:0 0 1rem;flex:1;">' +
+        '<p class="product-description">' +
           esc(product.description || "") +
         "</p>" +
 
-        '<div class="product-price" style="font-weight:800;font-size:1.05rem;color:#d32f2f;margin-bottom:0.9rem;">' +
+        '<div class="product-price">' +
           esc(formatPrice(price)) +
         "</div>" +
 
-        '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">' +
+        '<div class="product-actions">' +
 
           '<a href="product.html?id=' + id +
-          '" style="display:flex;align-items:center;justify-content:center;background:#155e55;color:#fff;text-decoration:none;border-radius:10px;padding:0.65rem 0.3rem;font-size:0.8rem;font-weight:700;">جزئیات</a>' +
+          '" class="product-details-btn">جزئیات</a>' +
 
           '<button type="button" class="add-cart-btn" data-id="' +
           esc(product.id) +
           '" data-name="' + esc(name) +
           '" data-price="' + price +
           '" data-image="' + esc(image) +
-          '" style="background:#f0f7f5;color:#155e55;border:1px solid #155e55;border-radius:10px;padding:0.65rem 0.3rem;font-size:0.8rem;font-weight:700;cursor:pointer;font-family:inherit;">+ سبد</button>' +
+          '">+ سبد</button>' +
 
           '<a href="' + esc(whatsappUrl) +
           '" target="_blank" rel="noopener noreferrer" ' +
-          'style="display:flex;align-items:center;justify-content:center;background:#20b95a;color:#fff;text-decoration:none;border-radius:10px;padding:0.65rem 0.3rem;font-size:0.8rem;font-weight:700;">واتساپ</a>' +
+          'class="product-whatsapp-btn">واتساپ</a>' +
 
         "</div>" +
       "</div>";
 
-    const img = article.querySelector("img");
-
-    img.addEventListener("error", function () {
-      this.onerror = null;
-      this.src = FALLBACK_IMAGE;
-    });
+    setImageFallback(article.querySelector("img"));
 
     return article;
   }
@@ -533,7 +559,6 @@
 
     productGrid.dataset.shopInitialized = "true";
 
-    // فیلترها از ابتدا فعال باشند
     initShopFilters();
 
     fetch("products.json", { cache: "no-cache" })
@@ -548,7 +573,7 @@
       .then((products) => {
         if (!Array.isArray(products) || products.length === 0) {
           productGrid.innerHTML =
-            "<p style='text-align:center;padding:2rem;color:#68736f;'>محصولی یافت نشد.</p>";
+            "<p class='shop-message'>محصولی یافت نشد.</p>";
 
           initShopFilters();
           return;
@@ -571,17 +596,16 @@
 
         if (!fragment.childNodes.length) {
           productGrid.innerHTML =
-            "<p style='text-align:center;padding:2rem;color:#68736f;'>محصول معتبری برای نمایش یافت نشد.</p>";
+            "<p class='shop-message'>محصول معتبری برای نمایش یافت نشد.</p>";
 
+          initShopFilters();
           return;
         }
 
         productGrid.replaceChildren(fragment);
 
-        // اجرای دوباره فیلترها پس از بارگذاری محصولات
         initShopFilters();
 
-        // فعال‌سازی اسکیما در صورت تعریف آن در shop.html
         if (typeof window.addShopSchema === "function") {
           window.addShopSchema(products);
         }
@@ -593,7 +617,7 @@
         console.error("خطا در بارگذاری محصولات:", error);
 
         productGrid.innerHTML =
-          "<p style='text-align:center;padding:2rem;color:#b42318;line-height:2;'>بارگذاری محصولات انجام نشد. وجود فایل products.json و معتبر بودن محتوای آن را بررسی کنید.</p>";
+          "<p class='shop-error'>بارگذاری محصولات انجام نشد. وجود فایل products.json و معتبر بودن محتوای آن را بررسی کنید.</p>";
 
         initShopFilters();
       });
@@ -611,7 +635,11 @@
     document.documentElement.dataset.cartButtonsInitialized = "true";
 
     document.addEventListener("click", (event) => {
-      const button = event.target.closest(".add-cart-btn");
+      const target = event.target;
+
+      if (!(target instanceof Element)) return;
+
+      const button = target.closest(".add-cart-btn");
 
       if (!button) return;
 
@@ -635,7 +663,7 @@
 
     if (!cart.length) {
       box.innerHTML =
-        '<p style="text-align:center;padding:2rem;color:#68736f;">سبد خرید خالی است.</p>';
+        '<p class="cart-empty">سبد خرید خالی است.</p>';
 
       return;
     }
@@ -657,25 +685,25 @@
       return (
         '<div class="cart-row" data-id="' +
           esc(item.id) +
-          '" style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #e5e8e5;">' +
+          '">' +
 
-          '<img src="' +
+          '<img class="cart-product-image" src="' +
             esc(safeImagePath(item.image)) +
             '" alt="' +
             esc(item.name) +
-            '" width="64" height="64" style="object-fit:cover;border-radius:8px;" loading="lazy" decoding="async">' +
+            '" width="64" height="64" loading="lazy" decoding="async">' +
 
-          '<div style="flex:1;min-width:0;">' +
+          '<div class="cart-product-info">' +
             "<strong>" +
               esc(item.name) +
-            "</strong><br>" +
+            "</strong>" +
 
-            '<span style="color:#68736f;font-size:0.9rem;">تعداد: ' +
+            '<span class="cart-product-quantity">تعداد: ' +
               quantity.toLocaleString("fa-IR") +
             "</span>" +
           "</div>" +
 
-          '<div style="font-weight:700;white-space:nowrap;">' +
+          '<div class="cart-product-price">' +
             (
               lineTotal > 0
                 ? formatPrice(lineTotal)
@@ -685,22 +713,24 @@
 
           '<button type="button" class="cart-remove" data-id="' +
             esc(item.id) +
-            '" aria-label="حذف محصول از سبد" style="border:0;background:#fee;color:#b42318;border-radius:8px;padding:6px 10px;cursor:pointer;">حذف</button>' +
+            '" aria-label="حذف محصول از سبد">حذف</button>' +
 
         "</div>"
       );
     }).join("");
 
     const quoteNote = hasQuoteItem
-      ? '<p style="color:#68736f;font-size:0.9rem;line-height:1.8;">مبلغ نهایی محصولاتی که قیمت مشخص ندارند، پس از استعلام اعلام می‌شود.</p>'
+      ? '<p class="cart-quote-note">مبلغ نهایی محصولاتی که قیمت مشخص ندارند، پس از استعلام اعلام می‌شود.</p>'
       : "";
 
     box.innerHTML =
       rows +
-      '<div style="text-align:left;padding:1rem 0;font-weight:800;font-size:1.15rem;">جمع محصولات دارای قیمت: ' +
+      '<div class="cart-total">جمع محصولات دارای قیمت: ' +
       (total > 0 ? formatPrice(total) : "استعلام قیمت") +
       "</div>" +
       quoteNote;
+
+    box.querySelectorAll(".cart-product-image").forEach(setImageFallback);
   }
 
   function initCartPage() {
@@ -716,7 +746,11 @@
     box.dataset.cartPageInitialized = "true";
 
     box.addEventListener("click", (event) => {
-      const button = event.target.closest(".cart-remove");
+      const target = event.target;
+
+      if (!(target instanceof Element)) return;
+
+      const button = target.closest(".cart-remove");
 
       if (!button) return;
 
@@ -732,6 +766,17 @@
     });
 
     renderCartPage();
+  }
+
+  /* ---------- هماهنگی سبد خرید بین تب‌ها ---------- */
+
+  function initCartStorageSync() {
+    window.addEventListener("storage", (event) => {
+      if (event.key === CART_KEY) {
+        updateCartCount();
+        renderCartPage();
+      }
+    });
   }
 
   /* ---------- تنظیم راست‌چین جست‌وجوی گوگل ---------- */
@@ -760,12 +805,17 @@
 
   function boot() {
     updateCartCount();
+
     initMenu();
     initContactForms();
     initFloatingWhatsApp();
+
     initShopCartButtons();
     initShop();
     initCartPage();
+
+    initCartStorageSync();
+
     loadIcons();
     fixGoogleSearchDir();
 
