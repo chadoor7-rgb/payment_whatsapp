@@ -1431,3 +1431,164 @@ a:hover {
   background: #107c73;
   color: #fff;
 }
+/* =================================
+   کارت محصولات ساخته‌شده با JavaScript
+================================= */
+
+.product-body {
+  padding: 1.1rem 1.2rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product-title {
+  font-size: 1.05rem;
+  margin: 0 0 .5rem;
+  line-height: 1.5;
+}
+
+.product-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.product-description {
+  font-size: .88rem;
+  color: #68736f;
+  line-height: 1.8;
+  margin: 0 0 1rem;
+  flex: 1;
+}
+
+.product-price {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #d32f2f;
+  margin-bottom: .9rem;
+}
+
+.product-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.product-actions a,
+.product-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 10px;
+  padding: .65rem .3rem;
+  font-size: .8rem;
+  font-weight: 700;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.product-details-btn {
+  background: #155e55;
+  color: #fff;
+}
+
+.product-actions .add-cart-btn {
+  background: #f0f7f5;
+  color: #155e55;
+  border: 1px solid #155e55;
+}
+
+.product-whatsapp-btn {
+  background: #20b95a;
+  color: #fff;
+}
+
+.shop-message,
+.shop-error,
+.cart-empty {
+  text-align: center;
+  padding: 2rem;
+  line-height: 2;
+  color: #68736f;
+}
+
+.shop-error {
+  color: #b42318;
+}
+
+.cart-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #e5e8e5;
+}
+
+.cart-product-image {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.cart-product-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-product-quantity {
+  display: block;
+  color: #68736f;
+  font-size: .9rem;
+  margin-top: 5px;
+}
+
+.cart-product-price {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cart-remove {
+  border: 0;
+  background: #fee;
+  color: #b42318;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.cart-total {
+  text-align: left;
+  padding: 1rem 0;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.cart-quote-note {
+  color: #68736f;
+  font-size: .9rem;
+  line-height: 1.8;
+}
+
+@media (max-width: 480px) {
+  .product-actions {
+    gap: 4px;
+  }
+
+  .product-actions a,
+  .product-actions button {
+    font-size: .72rem;
+    padding: .6rem .15rem;
+  }
+
+  .cart-row {
+    flex-wrap: wrap;
+  }
+
+  .cart-product-price {
+    font-size: .85rem;
+  }
+}
