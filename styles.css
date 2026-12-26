@@ -1381,3 +1381,53 @@ ul {
     height: 145px;
   }
 }
+/* رنگ لینک‌ها - هویت بصری J.A.T */
+
+:root {
+  --jat-green: #159b8e;
+  --jat-green-dark: #107c73;
+}
+
+a {
+  color: #159b8e;
+}
+
+a:hover {
+  color: #107c73;
+}
+
+/* لینک‌های دسته‌بندی */
+.category-card .btn-link {
+  color: #159b8e;
+}
+
+/* لینک‌های مرتبط */
+.related-links a {
+  color: #159b8e;
+  border-color: #b9ded9;
+}
+
+.related-links a:hover {
+  color: #107c73;
+  background: #e8f7f5;
+}
+
+/* لینک‌های فوتر */
+.site-footer a {
+  color: #42c9b9;
+}
+
+.site-footer a:hover {
+  color: #8ae6dc;
+}
+
+/* دکمه‌ها */
+.jat-btn {
+  background: #159b8e;
+  color: #fff;
+}
+
+.jat-btn:hover {
+  background: #107c73;
+  color: #fff;
+}
