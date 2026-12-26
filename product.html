@@ -1,16 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <meta name="description" content="مشاهده مشخصات، قیمت و تصاویر محصولات چادردوزی جزیره J.A.T؛ تولید و عرضه انواع چادر مسافرتی، برزنتی و تجهیزات کمپینگ.">
   <meta name="theme-color" content="#155e55">
   <meta name="robots" content="index, follow">
-
   <title>جزئیات محصول | چادردوزی جزیره J.A.T</title>
-
   <link rel="canonical" href="https://chadooor.ir/product.html">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,11 +16,11 @@
 
   <script>
     (function () {
-      const id = new URLSearchParams(location.search).get("id");
-
-      if (id && /^\d+$/.test(id)) {
-        document.querySelector('link[rel="canonical"]').href =
-          "https://chadooor.ir/product.html?id=" + id;
+      var params = new URLSearchParams(window.location.search);
+      var id = params.get("id");
+      var canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical && id && /^\d+$/.test(id)) {
+        canonical.href = "https://chadooor.ir/product.html?id=" + id;
       }
     })();
   </script>
@@ -41,55 +37,38 @@
       --pd-shadow: 0 14px 45px rgba(21,40,34,.08);
     }
 
-    .product-page,
-    .product-page * {
-      box-sizing: border-box;
-    }
-
+    .product-page, .product-page * { box-sizing: border-box; }
     .product-page {
       max-width: 1240px;
       margin: 24px auto 70px;
       padding: 0 18px;
       color: var(--pd-ink);
-      font-family: 'Estedad', Tahoma, sans-serif;
+      font-family: Estedad, Tahoma, sans-serif;
     }
-
     .product-breadcrumb {
       margin: 12px 0 20px;
       color: var(--pd-muted);
       font-size: 13px;
       line-height: 2;
     }
-
-    .product-breadcrumb a {
-      color: var(--pd-green);
-      text-decoration: none;
-    }
-
-    .product-breadcrumb a:hover {
-      text-decoration: underline;
-    }
-
+    .product-breadcrumb a { color: var(--pd-green); text-decoration: none; }
+    .product-breadcrumb a:hover { text-decoration: underline; }
     .product-main {
       display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr);
+      grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr);
       background: #fff;
       border: 1px solid var(--pd-line);
       border-radius: 22px;
       overflow: hidden;
       box-shadow: var(--pd-shadow);
     }
-
-    .product-gallery {
-      padding: 22px;
-      min-width: 0;
-    }
-
+    .product-gallery { padding: 22px; min-width: 0; }
     .gallery-stage {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
+      min-height: 360px;
       height: 510px;
       overflow: hidden;
       background: var(--pd-soft);
@@ -97,7 +76,6 @@
       border-radius: 18px;
       cursor: zoom-in;
     }
-
     .gallery-stage img {
       width: 100%;
       height: 100%;
@@ -107,11 +85,10 @@
       border-radius: 0;
       transition: transform .25s;
     }
-
-    .gallery-stage:hover img {
-      transform: scale(1.025);
-    }
-
+    .gallery-stage:hover img { transform: scale(1.025); }
+    .gallery-stage.image-unavailable { cursor: default; }
+    .gallery-stage.image-unavailable img,
+    .gallery-stage.image-unavailable .gallery-zoom { display: none; }
     .gallery-zoom {
       position: absolute;
       top: 14px;
@@ -123,14 +100,8 @@
       background: #fff;
       color: var(--pd-ink);
       font-size: 12px;
+      pointer-events: none;
     }
-
-    .gallery-caption {
-      margin: 12px 2px 0;
-      color: var(--pd-muted);
-      font-size: 12px;
-    }
-
     .image-error {
       display: none;
       padding: 30px;
@@ -138,7 +109,7 @@
       text-align: center;
       line-height: 2;
     }
-
+    .gallery-caption { margin: 12px 2px 0; color: var(--pd-muted); font-size: 12px; }
     .product-summary {
       display: flex;
       flex-direction: column;
@@ -146,7 +117,6 @@
       border-right: 1px solid var(--pd-line);
       min-width: 0;
     }
-
     .product-category {
       display: inline-flex;
       align-self: flex-start;
@@ -158,45 +128,12 @@
       font-size: 12px;
       font-weight: 700;
     }
-
-    .product-summary h1 {
-      margin: 0 0 12px;
-      font-size: 28px;
-      line-height: 1.7;
-      font-weight: 800;
-    }
-
-    .product-code {
-      margin-bottom: 18px;
-      color: var(--pd-muted);
-      font-size: 12px;
-    }
-
-    .product-price-box {
-      padding: 20px 0;
-      border-top: 1px solid var(--pd-line);
-      border-bottom: 1px solid var(--pd-line);
-    }
-
-    .product-price {
-      color: var(--pd-red);
-      font-size: 29px;
-      font-weight: 800;
-    }
-
-    .product-price-contact {
-      color: var(--pd-green);
-      font-size: 19px;
-      font-weight: 800;
-    }
-
-    .product-price-note {
-      margin-top: 6px;
-      color: var(--pd-muted);
-      font-size: 12px;
-      line-height: 1.9;
-    }
-
+    .product-summary h1 { margin: 0 0 12px; font-size: 28px; line-height: 1.7; font-weight: 800; }
+    .product-code { margin-bottom: 18px; color: var(--pd-muted); font-size: 12px; }
+    .product-price-box { padding: 20px 0; border-top: 1px solid var(--pd-line); border-bottom: 1px solid var(--pd-line); }
+    .product-price { color: var(--pd-red); font-size: 29px; font-weight: 800; }
+    .product-price-contact { color: var(--pd-green); font-size: 19px; font-weight: 800; }
+    .product-price-note { margin-top: 6px; color: var(--pd-muted); font-size: 12px; line-height: 1.9; }
     .product-quick-specs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -205,61 +142,15 @@
       border: 1px solid var(--pd-line);
       border-radius: 14px;
     }
-
-    .quick-spec {
-      padding: 13px;
-      border-left: 1px solid var(--pd-line);
-      border-bottom: 1px solid var(--pd-line);
-      min-width: 0;
-    }
-
-    .quick-spec:nth-child(even) {
-      border-left: 0;
-    }
-
-    .quick-spec:nth-last-child(-n+2) {
-      border-bottom: 0;
-    }
-
-    .quick-spec small {
-      display: block;
-      margin-bottom: 5px;
-      color: var(--pd-muted);
-      font-size: 11px;
-    }
-
-    .quick-spec strong {
-      display: block;
-      font-size: 13px;
-      overflow-wrap: anywhere;
-    }
-
-    .product-order-box {
-      margin-top: auto;
-      padding: 17px;
-      border: 1px solid var(--pd-line);
-      border-radius: 15px;
-      background: #f6f8f6;
-    }
-
-    .product-order-title {
-      margin-bottom: 7px;
-      font-weight: 800;
-    }
-
-    .product-order-text {
-      color: var(--pd-muted);
-      font-size: 13px;
-      line-height: 2;
-    }
-
-    .product-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
+    .quick-spec { padding: 13px; border-left: 1px solid var(--pd-line); border-bottom: 1px solid var(--pd-line); min-width: 0; }
+    .quick-spec:nth-child(even) { border-left: 0; }
+    .quick-spec:nth-last-child(-n+2) { border-bottom: 0; }
+    .quick-spec small { display: block; margin-bottom: 5px; color: var(--pd-muted); font-size: 11px; }
+    .quick-spec strong { display: block; font-size: 13px; overflow-wrap: anywhere; }
+    .product-order-box { margin-top: auto; padding: 17px; border: 1px solid var(--pd-line); border-radius: 15px; background: #f6f8f6; }
+    .product-order-title { margin-bottom: 7px; font-weight: 800; }
+    .product-order-text { color: var(--pd-muted); font-size: 13px; line-height: 2; }
+    .product-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
     .product-action {
       display: flex;
       align-items: center;
@@ -276,38 +167,12 @@
       cursor: pointer;
       transition: .2s;
     }
-
-    .product-action-primary {
-      background: var(--pd-green);
-      color: #fff;
-    }
-
-    .product-action-primary:hover {
-      background: var(--pd-green-dark);
-      color: #fff;
-    }
-
-    .product-action-whatsapp {
-      background: #20b95a;
-      color: #fff;
-    }
-
-    .product-action-whatsapp:hover {
-      background: #159447;
-      color: #fff;
-    }
-
-    .product-action-outline {
-      background: #fff;
-      border-color: var(--pd-line);
-      color: var(--pd-ink);
-    }
-
-    .product-action-outline:hover {
-      border-color: var(--pd-green);
-      color: var(--pd-green);
-    }
-
+    .product-action-primary { background: var(--pd-green); color: #fff; }
+    .product-action-primary:hover { background: var(--pd-green-dark); color: #fff; }
+    .product-action-whatsapp { background: #20b95a; color: #fff; }
+    .product-action-whatsapp:hover { background: #159447; color: #fff; }
+    .product-action-outline { background: #fff; border-color: var(--pd-line); color: var(--pd-ink); }
+    .product-action-outline:hover { border-color: var(--pd-green); color: var(--pd-green); }
     .product-tabs {
       position: sticky;
       top: 64px;
@@ -322,7 +187,6 @@
       background: rgba(255,255,255,.96);
       backdrop-filter: blur(10px);
     }
-
     .product-tab {
       flex: 0 0 auto;
       padding: 11px 17px;
@@ -335,13 +199,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-
-    .product-tab:hover,
-    .product-tab.active {
-      background: #eaf3f0;
-      color: var(--pd-green);
-    }
-
+    .product-tab:hover, .product-tab.active { background: #eaf3f0; color: var(--pd-green); }
     .product-section {
       margin-bottom: 18px;
       padding: 27px;
@@ -350,55 +208,15 @@
       background: #fff;
       scroll-margin-top: 130px;
     }
-
-    .product-section h2 {
-      margin: 0 0 16px;
-      font-size: 21px;
-      line-height: 1.8;
-    }
-
-    .product-section p {
-      margin: 0;
-      color: var(--pd-muted);
-      font-size: 15px;
-      line-height: 2.2;
-    }
-
-    .product-specs-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    .product-specs-table tr {
-      border-bottom: 1px solid var(--pd-line);
-    }
-
-    .product-specs-table tr:last-child {
-      border-bottom: 0;
-    }
-
-    .product-specs-table th,
-    .product-specs-table td {
-      padding: 13px 10px;
-      font-size: 14px;
-      text-align: right;
-      line-height: 1.9;
-    }
-
-    .product-specs-table th {
-      width: 35%;
-      background: #fafbfa;
-      color: var(--pd-muted);
-      font-weight: 600;
-    }
-
-    .product-specs-table td {
-      font-weight: 600;
-      overflow-wrap: anywhere;
-    }
-
-    .product-loading,
-    .product-error {
+    .product-section h2 { margin: 0 0 16px; font-size: 21px; line-height: 1.8; }
+    .product-section p { margin: 0; color: var(--pd-muted); font-size: 15px; line-height: 2.2; }
+    .product-specs-table { width: 100%; border-collapse: collapse; }
+    .product-specs-table tr { border-bottom: 1px solid var(--pd-line); }
+    .product-specs-table tr:last-child { border-bottom: 0; }
+    .product-specs-table th, .product-specs-table td { padding: 13px 10px; font-size: 14px; text-align: right; line-height: 1.9; }
+    .product-specs-table th { width: 35%; background: #fafbfa; color: var(--pd-muted); font-weight: 600; }
+    .product-specs-table td { font-weight: 600; overflow-wrap: anywhere; }
+    .product-loading, .product-error {
       padding: 100px 20px;
       border: 1px solid var(--pd-line);
       border-radius: 18px;
@@ -407,11 +225,7 @@
       text-align: center;
       line-height: 2.2;
     }
-
-    .product-error {
-      color: #b42318;
-    }
-
+    .product-error { color: #b42318; }
     .product-error a {
       display: inline-flex;
       margin-top: 15px;
@@ -421,7 +235,6 @@
       color: #fff;
       text-decoration: none;
     }
-
     .product-lightbox {
       position: fixed;
       inset: 0;
@@ -432,20 +245,8 @@
       padding: 25px;
       background: rgba(7,14,12,.92);
     }
-
-    .product-lightbox.open {
-      display: flex;
-    }
-
-    .product-lightbox img {
-      max-width: 94vw;
-      max-height: 90vh;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      border-radius: 12px;
-    }
-
+    .product-lightbox.open { display: flex; }
+    .product-lightbox img { max-width: 94vw; max-height: 90vh; width: auto; height: auto; object-fit: contain; border-radius: 12px; }
     .lightbox-close {
       position: absolute;
       top: 18px;
@@ -459,104 +260,36 @@
       font-size: 25px;
       cursor: pointer;
     }
-
-    @media(max-width: 980px) {
-      .product-main {
-        grid-template-columns: 1fr;
-      }
-
-      .product-summary {
-        border-right: 0;
-        border-top: 1px solid var(--pd-line);
-      }
-
-      .gallery-stage {
-        height: 450px;
-      }
+    @media (max-width: 980px) {
+      .product-main { grid-template-columns: 1fr; }
+      .product-summary { border-right: 0; border-top: 1px solid var(--pd-line); }
+      .gallery-stage { height: 450px; }
     }
-
-    @media(max-width: 650px) {
-      .product-page {
-        margin-top: 12px;
-        padding: 0 10px;
-      }
-
-      .product-gallery {
-        padding: 10px;
-      }
-
-      .gallery-stage {
-        height: 320px;
-      }
-
-      .gallery-stage img {
-        padding: 10px;
-      }
-
-      .product-summary {
-        padding: 22px 16px;
-      }
-
-      .product-summary h1 {
-        font-size: 21px;
-      }
-
-      .product-price {
-        font-size: 25px;
-      }
-
-      .product-section {
-        padding: 20px 15px;
-      }
-
-      .product-section h2 {
-        font-size: 19px;
-      }
-
-      .product-tabs {
-        top: 55px;
-      }
-
-      .product-tab {
-        padding: 10px 12px;
-      }
-
-      .product-actions {
-        grid-template-columns: 1fr;
-      }
-
-      .product-quick-specs {
-        grid-template-columns: 1fr;
-      }
-
-      .quick-spec {
-        border-left: 0;
-        border-bottom: 1px solid var(--pd-line) !important;
-      }
-
-      .quick-spec:last-child {
-        border-bottom: 0 !important;
-      }
-
-      .product-specs-table th,
-      .product-specs-table td {
-        padding: 10px 7px;
-        font-size: 12px;
-      }
+    @media (max-width: 650px) {
+      .product-page { margin-top: 12px; padding: 0 10px; }
+      .product-gallery { padding: 10px; }
+      .gallery-stage { height: 320px; min-height: 260px; }
+      .gallery-stage img { padding: 10px; }
+      .product-summary { padding: 22px 16px; }
+      .product-summary h1 { font-size: 21px; }
+      .product-price { font-size: 25px; }
+      .product-section { padding: 20px 15px; }
+      .product-section h2 { font-size: 19px; }
+      .product-tabs { top: 55px; }
+      .product-tab { padding: 10px 12px; }
+      .product-actions { grid-template-columns: 1fr; }
+      .product-quick-specs { grid-template-columns: 1fr; }
+      .quick-spec { border-left: 0; border-bottom: 1px solid var(--pd-line) !important; }
+      .quick-spec:last-child { border-bottom: 0 !important; }
+      .product-specs-table th, .product-specs-table td { padding: 10px 7px; font-size: 12px; }
     }
   </style>
 </head>
 
 <body>
-
 <header class="site-header sticky-header">
   <a href="index.html" class="brand">
-    <img
-      src="images/favicon.svg"
-      alt="لوگو چادردوزی جزیره"
-      class="brand-logo"
-      width="44"
-      height="44">
+    <img src="images/favicon.svg" alt="لوگو چادردوزی جزیره" class="brand-logo" width="44" height="44">
     <span>چادردوزی جزیره J.A.T</span>
   </a>
 
@@ -572,57 +305,37 @@
   </nav>
 
   <div class="header-actions">
-    <a class="cart-link" href="cart.html" aria-label="سبد خرید">
-      🛒 <span id="cartCount">0</span>
-    </a>
+    <a class="cart-link" href="cart.html" aria-label="سبد خرید">🛒 <span id="cartCount">0</span></a>
     <a href="contact.html" class="btn btn-primary btn-sm">ثبت سفارش</a>
   </div>
 
-  <button
-    class="menu-toggle"
-    type="button"
-    aria-label="باز کردن منو"
-    aria-expanded="false">
-    ☰
-  </button>
+  <button class="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false">☰</button>
 </header>
 
 <main>
   <div class="product-page">
-
     <nav class="product-breadcrumb" aria-label="مسیر صفحه">
-      <a href="index.html">خانه</a>
-      ←
-      <a href="shop.html">فروشگاه</a>
-      ←
+      <a href="index.html">خانه</a> ←
+      <a href="shop.html">فروشگاه</a> ←
       <span id="breadcrumbProduct">جزئیات محصول</span>
     </nav>
-
     <div id="content" aria-live="polite">
       <div class="product-loading">در حال بارگذاری اطلاعات محصول...</div>
     </div>
-
   </div>
 </main>
 
 <footer class="site-footer">
   <div class="footer-inner">
-
     <div class="footer-top">
       <a href="index.html" class="footer-brand">
-        <img
-          src="images/favicon.svg"
-          alt="لوگوی چادردوزی جزیره"
-          width="48"
-          height="48">
+        <img src="images/favicon.svg" alt="لوگوی چادردوزی جزیره" width="48" height="48">
         <span>چادردوزی جزیره J.A.T</span>
       </a>
-
       <p class="footer-slogan">برای هر مسیر، یک پناه مطمئن.</p>
     </div>
 
     <div class="footer-columns">
-
       <div class="footer-column">
         <h3>دسترسی سریع</h3>
         <a href="index.html">صفحه اصلی</a>
@@ -653,14 +366,12 @@
           <a href="https://facebook.com/travel0tent" target="_blank" rel="noopener noreferrer">فیسبوک</a>
         </div>
       </div>
-
     </div>
 
     <div class="footer-bottom">
       <div>© ۲۰۲۶ چادردوزی جزیره J.A.T</div>
       <div>کلیه حقوق این وب‌سایت محفوظ است.</div>
     </div>
-
   </div>
 </footer>
 
@@ -674,20 +385,12 @@
   <span>تیم پشتیبانی</span>
 </a>
 
-<div
-  class="product-lightbox"
-  id="lightbox"
-  aria-hidden="true">
-  <button
-    class="lightbox-close"
-    id="lbClose"
-    type="button"
-    aria-label="بستن تصویر">×</button>
+<div class="product-lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="نمایش بزرگ تصویر محصول">
+  <button class="lightbox-close" id="lbClose" type="button" aria-label="بستن تصویر">×</button>
   <img id="lbImage" src="" alt="">
 </div>
 
 <script src="script.js" defer></script>
-
 <script>
 (function () {
   "use strict";
@@ -703,9 +406,10 @@
   const closeButton = document.getElementById("lbClose");
 
   let currentProduct = null;
+  let previousBodyOverflow = "";
 
   function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, function (char) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (char) {
       return {
         "&": "&amp;",
         "<": "&lt;",
@@ -720,100 +424,54 @@
     return Number(value).toLocaleString("fa-IR");
   }
 
+  function getDescription(product) {
+    return String(product.description || "برای دریافت اطلاعات بیشتر درباره این محصول با چادردوزی جزیره J.A.T تماس بگیرید.").trim();
+  }
+
   function getPriceHTML(product) {
     const price = Number(product.price) || 0;
 
     if (price > 0) {
       return `
-        <div class="product-price">
-          ${formatPrice(price)} تومان
-        </div>
-        <div class="product-price-note">
-          قیمت ثبت‌شده در فهرست محصولات؛ برای تأیید قیمت روز و موجودی تماس بگیرید.
-        </div>
+        <div class="product-price">${formatPrice(price)} تومان</div>
+        <div class="product-price-note">قیمت ثبت‌شده در فهرست محصولات است؛ برای تأیید قیمت روز و موجودی تماس بگیرید.</div>
       `;
     }
 
     return `
-      <div class="product-price-contact">
-        استعلام قیمت
-      </div>
-      <div class="product-price-note">
-        قیمت این محصول بر اساس مشخصات و جزئیات سفارش اعلام می‌شود.
-      </div>
+      <div class="product-price-contact">استعلام قیمت</div>
+      <div class="product-price-note">قیمت این محصول بر اساس مشخصات و جزئیات سفارش اعلام می‌شود.</div>
     `;
   }
 
   function getWhatsAppLink(product) {
-    const message =
-      "درود، درباره محصول «" + product.name +
-      "» با کد " + product.id +
-      " اطلاعات و قیمت می‌خواهم.";
-
-    return "https://wa.me/" + WA_NUMBER +
-      "?text=" + encodeURIComponent(message);
+    const message = "درود، درباره محصول «" + product.name + "» با کد " + product.id + " اطلاعات و قیمت می‌خواهم.";
+    return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(message);
   }
 
   function getImageHTML(product) {
     const image = String(product.image || "").trim();
 
     if (!image) {
-      return `
-        <div class="image-error" style="display:block">
-          تصویر این محصول ثبت نشده است.
-        </div>
-      `;
+      return '<div class="image-error" style="display:block">تصویر این محصول ثبت نشده است.</div>';
     }
 
     return `
-      <img
-        id="mainProductImage"
+      <img id="mainProductImage"
         src="${escapeHTML(image)}"
         alt="${escapeHTML(product.name)}"
         loading="eager"
         decoding="async">
-      <div id="imageError" class="image-error">
-        تصویر این محصول در دسترس نیست.
-      </div>
+      <div id="imageError" class="image-error">تصویر این محصول در دسترس نیست.</div>
     `;
   }
 
   function getQuickSpecs(product) {
-    const category = product.category || "محصولات";
-
-    let type = category;
-    let capacity = "در اطلاعات محصول ثبت نشده";
-    let material = "در اطلاعات محصول ثبت نشده";
-
-    const name = String(product.name || "");
-
-    const capacityMatch = name.match(/(\d+\s*(?:تا\s*\d+\s*)?نفره)/);
-
-    if (capacityMatch) {
-      capacity = capacityMatch[1];
-    }
-
-    if (/برزنت/.test(name + " " + category)) {
-      material = "برزنت";
-    } else if (/توری|پشه‌بند/.test(name + " " + category)) {
-      material = "توری";
-    }
-
-    if (/تعمیر/.test(name)) {
-      type = "خدمات تعمیر";
-    } else if (/سایبان/.test(name)) {
-      type = "سایبان";
-    } else if (/روکش خودرو/.test(name)) {
-      type = "روکش خودرو";
-    } else if (/میز|صندلی/.test(name)) {
-      type = "تجهیزات کمپینگ";
-    }
-
     return [
-      ["ظرفیت", capacity],
-      ["نوع محصول", type],
-      ["جنس", material],
-      ["کد محصول", String(product.id)]
+      ["دسته‌بندی", product.category || "ثبت نشده"],
+      ["کد محصول", String(product.id)],
+      ["وضعیت قیمت", Number(product.price) > 0 ? "قیمت درج‌شده" : "نیازمند استعلام"],
+      ["برند", /J\.A\.T/i.test(product.name || "") ? "J.A.T" : "طبق نام محصول"]
     ];
   }
 
@@ -822,103 +480,82 @@
       ["نام محصول", product.name || "—"],
       ["دسته‌بندی", product.category || "—"],
       ["کد محصول", String(product.id)],
-      [
-        "قیمت",
-        Number(product.price) > 0
-          ? formatPrice(product.price) + " تومان"
-          : "استعلام قیمت"
-      ]
+      ["قیمت", Number(product.price) > 0 ? formatPrice(product.price) + " تومان" : "استعلام قیمت"]
     ];
 
     return rows.map(function (row) {
-      return `
-        <tr>
-          <th>${escapeHTML(row[0])}</th>
-          <td>${escapeHTML(row[1])}</td>
-        </tr>
-      `;
+      return "<tr><th>" + escapeHTML(row[0]) + "</th><td>" + escapeHTML(row[1]) + "</td></tr>";
     }).join("");
   }
 
-  function getDescription(product) {
-    return product.description ||
-      "برای دریافت اطلاعات بیشتر درباره این محصول با چادردوزی جزیره J.A.T تماس بگیرید.";
-  }
+  function addProductSchema(product) {
+    document.querySelectorAll('script[data-product-schema="true"]').forEach(function (element) {
+      element.remove();
+    });
 
-  function getSchema(product) {
     const schema = {
       "@context": "https://schema.org",
       "@type": "Product",
       "name": product.name,
       "description": getDescription(product),
       "sku": String(product.id),
-      "image": new URL(product.image, "https://chadooor.ir/").href
+      "image": product.image ? new URL(product.image, "https://chadooor.ir/").href : undefined,
+      "brand": {
+        "@type": "Brand",
+        "name": "چادردوزی جزیره J.A.T"
+      }
     };
 
     const price = Number(product.price) || 0;
-
     if (price > 0) {
       schema.offers = {
         "@type": "Offer",
         "url": "https://chadooor.ir/product.html?id=" + product.id,
         "priceCurrency": "IRR",
-        "price": String(price * 10)
+        "price": String(Math.round(price * 10))
       };
     }
 
-    return schema;
-  }
-
-  function addProductSchema(product) {
-    document.querySelectorAll('script[data-product-schema="true"]')
-      .forEach(function (element) {
-        element.remove();
-      });
-
-    const schema = getSchema(product);
     const script = document.createElement("script");
-
     script.type = "application/ld+json";
     script.dataset.productSchema = "true";
     script.textContent = JSON.stringify(schema);
-
     document.head.appendChild(script);
   }
 
   function updatePageMetadata(product) {
     document.title = product.name + " | چادردوزی جزیره J.A.T";
 
-    const description = document.querySelector(
-      'meta[name="description"]'
-    );
-
+    const description = document.querySelector('meta[name="description"]');
     if (description) {
-      description.content = (
-        product.name + " | " + getDescription(product)
-      ).replace(/\s+/g, " ").slice(0, 155);
+      description.content = (product.name + " | " + getDescription(product))
+        .replace(/\s+/g, " ")
+        .slice(0, 155);
     }
 
     const breadcrumb = document.getElementById("breadcrumbProduct");
+    if (breadcrumb) breadcrumb.textContent = product.name;
 
-    if (breadcrumb) {
-      breadcrumb.textContent = product.name;
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.href = "https://chadooor.ir/product.html?id=" + encodeURIComponent(product.id);
     }
   }
 
   function updateCartCount() {
-    try {
-      const cart = JSON.parse(
-        localStorage.getItem("chadoor_cart") || "[]"
-      );
+    if (typeof window.chadoorUpdateCartCount === "function") {
+      window.chadoorUpdateCartCount();
+      return;
+    }
 
-      const total = Array.isArray(cart)
-        ? cart.reduce(function (sum, item) {
-            return sum + (Number(item.qty) || 0);
-          }, 0)
-        : 0;
+    try {
+      const cart = JSON.parse(localStorage.getItem("chadoor_cart") || "[]");
+      const total = Array.isArray(cart) ? cart.reduce(function (sum, item) {
+        return sum + (Number(item.qty) || 0);
+      }, 0) : 0;
 
       document.querySelectorAll("#cartCount").forEach(function (element) {
-        element.textContent = total;
+        element.textContent = String(total);
       });
     } catch (error) {
       document.querySelectorAll("#cartCount").forEach(function (element) {
@@ -928,14 +565,15 @@
   }
 
   function addProductToCart(product) {
-    if (typeof window.chadoorAddToCart === "function") {
-      window.chadoorAddToCart({
-        id: product.id,
-        name: product.name,
-        price: Number(product.price) || 0,
-        image: product.image || ""
-      });
+    const cartProduct = {
+      id: Number(product.id),
+      name: String(product.name || ""),
+      price: Number(product.price) || 0,
+      image: String(product.image || "")
+    };
 
+    if (typeof window.chadoorAddToCart === "function") {
+      window.chadoorAddToCart(cartProduct);
       updateCartCount();
       return;
     }
@@ -945,98 +583,120 @@
 
     try {
       cart = JSON.parse(localStorage.getItem(key) || "[]");
-
-      if (!Array.isArray(cart)) {
-        cart = [];
-      }
+      if (!Array.isArray(cart)) cart = [];
     } catch (error) {
       cart = [];
     }
 
     const existing = cart.find(function (item) {
-      return Number(item.id) === Number(product.id);
+      return Number(item.id) === cartProduct.id;
     });
 
     if (existing) {
       existing.qty = (Number(existing.qty) || 1) + 1;
     } else {
       cart.push({
-        id: product.id,
-        name: product.name,
-        price: Number(product.price) || 0,
-        image: product.image || "",
+        id: cartProduct.id,
+        name: cartProduct.name,
+        price: cartProduct.price,
+        image: cartProduct.image,
         qty: 1
       });
     }
 
-    localStorage.setItem(key, JSON.stringify(cart));
-    updateCartCount();
-
-    alert("محصول به سبد خرید اضافه شد.");
+    try {
+      localStorage.setItem(key, JSON.stringify(cart));
+      updateCartCount();
+      alert("محصول به سبد خرید اضافه شد.");
+    } catch (error) {
+      alert("ذخیره سبد خرید انجام نشد. لطفاً فضای ذخیره‌سازی مرورگر را بررسی کنید.");
+    }
   }
 
   function openLightbox() {
-    if (!currentProduct || !currentProduct.image) {
+    const mainImage = document.getElementById("mainProductImage");
+    if (!currentProduct || !mainImage || !mainImage.getAttribute("src") || mainImage.style.display === "none") {
       return;
     }
 
-    lightboxImage.src = currentProduct.image;
-    lightboxImage.alt = currentProduct.name;
-
+    lightboxImage.src = mainImage.src;
+    lightboxImage.alt = currentProduct.name || "تصویر محصول";
+    previousBodyOverflow = document.body.style.overflow;
     lightbox.classList.add("open");
     lightbox.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    closeButton.focus();
   }
 
   function closeLightbox() {
     lightbox.classList.remove("open");
     lightbox.setAttribute("aria-hidden", "true");
     lightboxImage.src = "";
-    document.body.style.overflow = "";
+    document.body.style.overflow = previousBodyOverflow;
+  }
+
+  function bindProductEvents(product) {
+    const mainImage = document.getElementById("mainProductImage");
+    const galleryStage = document.getElementById("galleryStage");
+
+    if (mainImage) {
+      mainImage.addEventListener("error", function () {
+        mainImage.style.display = "none";
+        if (galleryStage) galleryStage.classList.add("image-unavailable");
+        const error = document.getElementById("imageError");
+        if (error) error.style.display = "block";
+      }, { once: true });
+
+      if (mainImage.complete && mainImage.naturalWidth === 0) {
+        mainImage.dispatchEvent(new Event("error"));
+      }
+    }
+
+    if (galleryStage) galleryStage.addEventListener("click", openLightbox);
+
+    const addButton = document.getElementById("addToCartBtn");
+    if (addButton) {
+      addButton.addEventListener("click", function () {
+        addProductToCart(product);
+      });
+    }
+
+    document.querySelectorAll(".product-tab").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        document.querySelectorAll(".product-tab").forEach(function (item) {
+          item.classList.remove("active");
+        });
+        tab.classList.add("active");
+
+        const target = document.getElementById(tab.dataset.target);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
   }
 
   function renderProduct(product) {
     currentProduct = product;
-
-    const quickSpecs = getQuickSpecs(product);
     const whatsapp = getWhatsAppLink(product);
+    const quickSpecs = getQuickSpecs(product);
 
     content.innerHTML = `
       <section class="product-main">
-
         <div class="product-gallery">
-          <div
-            class="gallery-stage"
-            id="galleryStage"
-            title="برای بزرگ‌نمایی کلیک کنید">
-
+          <div class="gallery-stage" id="galleryStage" title="برای بزرگ‌نمایی کلیک کنید">
             ${getImageHTML(product)}
-
-            <span class="gallery-zoom">
-              🔍 بزرگ‌نمایی تصویر
-            </span>
+            <span class="gallery-zoom">🔍 بزرگ‌نمایی تصویر</span>
           </div>
-
-          <div class="gallery-caption">
-            تصویر محصول
-          </div>
+          <div class="gallery-caption">تصویر محصول</div>
         </div>
 
         <div class="product-summary">
-
-          <span class="product-category">
-            ${escapeHTML(product.category || "محصولات")}
-          </span>
-
+          <span class="product-category">${escapeHTML(product.category || "محصولات")}</span>
           <h1>${escapeHTML(product.name)}</h1>
+          <div class="product-code">کد محصول: ${escapeHTML(product.id)}</div>
 
-          <div class="product-code">
-            کد محصول: ${escapeHTML(product.id)}
-          </div>
-
-          <div class="product-price-box">
-            ${getPriceHTML(product)}
-          </div>
+          <div class="product-price-box">${getPriceHTML(product)}</div>
 
           <div class="product-quick-specs">
             ${quickSpecs.map(function (spec) {
@@ -1050,63 +710,26 @@
           </div>
 
           <div class="product-order-box">
-
-            <div class="product-order-title">
-              سفارش یا دریافت اطلاعات بیشتر
-            </div>
-
+            <div class="product-order-title">سفارش یا دریافت اطلاعات بیشتر</div>
             <div class="product-order-text">
-              برای تأیید موجودی، قیمت روز و دریافت اطلاعات تکمیلی
-              درباره این محصول با ما در ارتباط باشید.
+              برای تأیید موجودی، قیمت روز و دریافت اطلاعات تکمیلی درباره این محصول با ما در ارتباط باشید.
             </div>
-
             <div class="product-actions">
-              <a
-                class="product-action product-action-whatsapp"
-                href="${whatsapp}"
-                target="_blank"
-                rel="noopener noreferrer">
-                سفارش در واتساپ
-              </a>
-
-              <button
-                type="button"
-                class="product-action product-action-primary"
-                id="addToCartBtn">
-                افزودن به سبد خرید
-              </button>
+              <a class="product-action product-action-whatsapp" href="${whatsapp}" target="_blank" rel="noopener noreferrer">سفارش در واتساپ</a>
+              <button type="button" class="product-action product-action-primary" id="addToCartBtn">افزودن به سبد خرید</button>
             </div>
-
             <div class="product-actions">
-              <a
-                class="product-action product-action-outline"
-                href="contact.html">
-                ثبت سفارش
-              </a>
-
-              <a
-                class="product-action product-action-outline"
-                href="shop.html">
-                بازگشت به فروشگاه
-              </a>
+              <a class="product-action product-action-outline" href="contact.html">ثبت سفارش</a>
+              <a class="product-action product-action-outline" href="shop.html">بازگشت به فروشگاه</a>
             </div>
-
           </div>
         </div>
       </section>
 
       <nav class="product-tabs" aria-label="بخش‌های محصول">
-        <button class="product-tab active" data-target="description">
-          توضیحات
-        </button>
-
-        <button class="product-tab" data-target="specifications">
-          مشخصات
-        </button>
-
-        <button class="product-tab" data-target="ordering">
-          راهنمای سفارش
-        </button>
+        <button type="button" class="product-tab active" data-target="description">توضیحات</button>
+        <button type="button" class="product-tab" data-target="specifications">مشخصات</button>
+        <button type="button" class="product-tab" data-target="ordering">راهنمای سفارش</button>
       </nav>
 
       <section class="product-section" id="description">
@@ -1116,96 +739,42 @@
 
       <section class="product-section" id="specifications">
         <h2>مشخصات محصول</h2>
-
         <table class="product-specs-table">
-          <tbody>
-            ${getSpecsHTML(product)}
-          </tbody>
+          <tbody>${getSpecsHTML(product)}</tbody>
         </table>
-
         <p style="margin-top:14px;font-size:12px">
-          برای دریافت ابعاد، جنس، رنگ و سایر مشخصات تکمیلی
-          با واحد فروش هماهنگ کنید.
+          برای دریافت ابعاد، جنس، رنگ و سایر مشخصات تکمیلی با واحد فروش هماهنگ کنید.
         </p>
       </section>
 
       <section class="product-section" id="ordering">
         <h2>راهنمای سفارش</h2>
-
         <p>
-          برای سفارش این محصول، ابتدا موجودی و قیمت روز را از
-          چادردوزی جزیره J.A.T استعلام بگیرید.
-          در صورت نیاز به اندازه یا مشخصات سفارشی،
-          جزئیات درخواست خود را هنگام تماس اعلام کنید.
+          برای سفارش این محصول، ابتدا موجودی و قیمت روز را از چادردوزی جزیره J.A.T استعلام بگیرید.
+          در صورت نیاز به اندازه یا مشخصات سفارشی، جزئیات درخواست خود را هنگام تماس اعلام کنید.
         </p>
-
         <div class="product-actions">
-          <a
-            class="product-action product-action-whatsapp"
-            href="${whatsapp}"
-            target="_blank"
-            rel="noopener noreferrer">
-            مشاوره در واتساپ
-          </a>
-
-          <a
-            class="product-action product-action-outline"
-            href="shop.html">
-            مشاهده سایر محصولات
-          </a>
+          <a class="product-action product-action-whatsapp" href="${whatsapp}" target="_blank" rel="noopener noreferrer">مشاوره در واتساپ</a>
+          <a class="product-action product-action-outline" href="shop.html">مشاهده سایر محصولات</a>
         </div>
       </section>
     `;
 
-    const mainImage = document.getElementById("mainProductImage");
-
-    if (mainImage) {
-      mainImage.addEventListener("error", function () {
-        mainImage.style.display = "none";
-
-        const error = document.getElementById("imageError");
-
-        if (error) {
-          error.style.display = "block";
-        }
-      }, { once: true });
-    }
-
-    document.getElementById("addToCartBtn")
-      .addEventListener("click", function () {
-        addProductToCart(product);
-      });
-
-    document.getElementById("galleryStage")
-      .addEventListener("click", openLightbox);
-
-    document.querySelectorAll(".product-tab")
-      .forEach(function (tab) {
-        tab.addEventListener("click", function () {
-          document.querySelectorAll(".product-tab")
-            .forEach(function (item) {
-              item.classList.remove("active");
-            });
-
-          tab.classList.add("active");
-
-          const target = document.getElementById(tab.dataset.target);
-
-          if (target) {
-            target.scrollIntoView({
-              behavior: "smooth",
-              block: "start"
-            });
-          }
-        });
-      });
-
+    bindProductEvents(product);
     updatePageMetadata(product);
     addProductSchema(product);
     updateCartCount();
   }
 
   function showError(message) {
+    document.title = "محصول پیدا نشد | چادردوزی جزیره J.A.T";
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) metaDescription.content = "محصول موردنظر پیدا نشد. برای مشاهده محصولات به فروشگاه چادردوزی جزیره مراجعه کنید.";
+
+    document.querySelectorAll('script[data-product-schema="true"]').forEach(function (element) {
+      element.remove();
+    });
+
     content.innerHTML = `
       <div class="product-error">
         ${escapeHTML(message)}
@@ -1218,13 +787,11 @@
   closeButton.addEventListener("click", closeLightbox);
 
   lightbox.addEventListener("click", function (event) {
-    if (event.target === lightbox) {
-      closeLightbox();
-    }
+    if (event.target === lightbox) closeLightbox();
   });
 
   document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") {
+    if (event.key === "Escape" && lightbox.classList.contains("open")) {
       closeLightbox();
     }
   });
@@ -1232,29 +799,24 @@
   updateCartCount();
 
   if (!productId) {
-    showError("شناسه محصول معتبر نیست.");
+    showError("شناسه محصول معتبر نیست. لطفاً محصول را از فروشگاه انتخاب کنید.");
     return;
   }
 
   fetch("products.json", { cache: "no-cache" })
     .then(function (response) {
-      if (!response.ok) {
-        throw new Error("دریافت فهرست محصولات ناموفق بود.");
-      }
-
+      if (!response.ok) throw new Error("دریافت فهرست محصولات ناموفق بود.");
       return response.json();
     })
     .then(function (products) {
-      if (!Array.isArray(products)) {
-        throw new Error("ساختار فایل محصولات معتبر نیست.");
-      }
+      if (!Array.isArray(products)) throw new Error("ساختار فایل محصولات معتبر نیست.");
 
       const product = products.find(function (item) {
         return Number(item.id) === productId;
       });
 
       if (!product) {
-        showError("محصول موردنظر پیدا نشد.");
+        showError("محصول موردنظر پیدا نشد یا از فهرست فروشگاه حذف شده است.");
         return;
       }
 
@@ -1262,14 +824,9 @@
     })
     .catch(function (error) {
       console.error("Product page error:", error);
-
-      showError(
-        "بارگذاری اطلاعات محصول انجام نشد. لطفاً دوباره تلاش کنید."
-      );
+      showError("بارگذاری اطلاعات محصول انجام نشد. لطفاً چند لحظه بعد دوباره تلاش کنید.");
     });
-
 })();
 </script>
-
 </body>
 </html>
