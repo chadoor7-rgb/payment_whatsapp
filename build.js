@@ -1,4 +1,3 @@
-
 const fs = require('fs');
 const path = require('path');
 
@@ -8,12 +7,29 @@ const PARTIALS = path.join(ROOT, 'partials');
 const SITE_URL = 'https://chadooor.ir';
 const WA_NUMBER = '989118031241';
 
+/*
+  فایل‌هایی که جزو صفحات عمومی سایت نیستند:
+  - قالب‌ها و partialها: نباید مستقل ایندکس شوند
+  - صفحات ادمین/حساب کاربری: عمومی نیستند
+*/
 const SKIP = new Set([
   'header.html',
   'footer.html',
   'layout.html',
-  'card.html'
+  'card.html',
+  'product.html',
+  'admin-reviews.html',
+  'login.html',
+  'reset-password.html',
+  '404.html'
 ]);
+
+/*
+  فرض قیمت: اعداد products.json بر حسب «تومان» هستند.
+  اسکیمای Product واحد IRR می‌گیرد؛ پس ×۱۰ می‌شود.
+  اگر روزی اعداد ریال شدند، PRICE_TOMAN را false کنید.
+*/
+const PRICE_TOMAN = true;
 
 function escapeHTML(value) {
   return String(value == null ? '' : value).replace(/[&<>"']/g, char => ({
@@ -25,8 +41,22 @@ function escapeHTML(value) {
   })[char]);
 }
 
+/*
+  متن را برای درج امن داخل <script> آماده می‌کند.
+  JSON.stringify ممکن است </script> تولید کند که تگ را
+  می‌بندد؛ با \\u003c خنثی می‌شود.
+*/
+function safeJSON(value) {
+  return JSON.stringify(value == null ? '' : value)
+    .replace(/</g, '\\u003c');
+}
+
 function formatPrice(value) {
   return Number(value).toLocaleString('fa-IR');
+}
+
+function priceToRial(value) {
+  return PRICE_TOMAN ? Math.round(value * 10) : Math.round(value);
 }
 
 function getHtmlFiles(dir) {
@@ -34,7 +64,8 @@ function getHtmlFiles(dir) {
     .filter(file =>
       file.endsWith('.html') &&
       !SKIP.has(file) &&
-      !/^product-\d+\.html$/i.test(file)
+      !/^product-\d+\.html$/i.test(file) &&
+      !/[\u0600-\u06FF]/.test(file)
     )
     .map(file => path.join(dir, file));
 }
@@ -45,11 +76,18 @@ function inject(filePath, headerInner, footerInner) {
   let html = fs.readFileSync(filePath, 'utf8');
   const fileName = path.basename(filePath);
 
+  /*
+    علامت‌گذاری لینک فعال: نقطه در نام فایل باید escape شود
+    وگرنه «contact.html» مثل «contact.htmlAnything» هم
+    match می‌شود.
+  */
+  const escapedFile = fileName.replace(/\./g, '\\.');
+
   const header = headerInner.replace(
     /(<nav class="main-nav"[\s\S]*?<\/nav>)/i,
     navBlock =>
       navBlock.replace(
-        new RegExp(`(<a href="${fileName}")`, 'i'),
+        new RegExp(`(<a href="${escapedFile}")`, 'i'),
         '$1 class="active"'
       )
   );
@@ -89,7 +127,7 @@ function inject(filePath, headerInner, footerInner) {
   console.log('✓ Header/Footer:', fileName);
 }
 
-/* ---------- جایگزینی محتوای اصلی ---------- */
+/* ---------- جایگزینی محتوای اصلی قالب محصول ---------- */
 
 function replaceMainContent(html, productContent) {
   const contentStart = html.search(
@@ -168,7 +206,7 @@ function createProductSchema(product, canonical, imageURL, price) {
       '@type': 'Offer',
       url: canonical,
       priceCurrency: 'IRR',
-      price: String(Math.round(price * 10)),
+      price: String(priceToRial(price)),
       availability: 'https://schema.org/InStock'
     };
   }
@@ -414,6 +452,11 @@ function createProductContent(product) {
 
 /* ---------- اسکریپت تعاملات محصول ---------- */
 
+/*
+  نام و تصویر محصول با safeJSON درج می‌شوند تا
+  «</script>» در داده، تگ اسکریپت را نبندد.
+*/
+
 function createInteractionScript(product) {
   const id = Number(product.id);
   const price = Number(product.price) || 0;
@@ -425,9 +468,9 @@ function createInteractionScript(product) {
 
   const product = {
     id: ${id},
-    name: ${JSON.stringify(product.name)},
+    name: ${safeJSON(product.name)},
     price: ${price},
-    image: ${JSON.stringify(product.image || '')}
+    image: ${safeJSON(product.image || '')}
   };
 
   const galleryStage =
@@ -803,22 +846,23 @@ function buildStaticProductPages() {
       productContent
     );
 
-    // جایگزینی اسکریپت محصول
-    const interactionScript =
-      createInteractionScript(product);
-
-    const scriptRegex =
-      /(<script\s+src=["']script\.js["']\s+defer><\/script>)\s*<script>[\s\S]*?<\/script>(\s*<\/body>)/i;
-
-    if (!scriptRegex.test(html)) {
+    /*
+      جایگزینی اسکریپت محصول با نشانگر اختصاصی
+      به‌جای regex تگ script.js — پایدارتر است.
+      اگر نشانگر نبود، خطای واضح می‌دهد.
+    */
+    if (!html.includes('<!-- PRODUCT_SCRIPT_SLOT -->')) {
       throw new Error(
-        `ساختار اسکریپت انتهایی در product.html برای محصول ${id} پیدا نشد.`
+        `نشانگر <!-- PRODUCT_SCRIPT_SLOT --> در product.html پیدا نشد. آن را بعد از تگ script.js در قالب بگذارید.`
       );
     }
 
+    const interactionScript =
+      createInteractionScript(product);
+
     html = html.replace(
-      scriptRegex,
-      `$1\n${interactionScript}\n$2`
+      '<!-- PRODUCT_SCRIPT_SLOT -->',
+      interactionScript
     );
 
     const outputPath = path.join(
@@ -842,45 +886,24 @@ function buildStaticProductPages() {
 
 /* ---------- به‌روزرسانی خودکار نقشه سایت ---------- */
 
+/*
+  نقشه سایت از خود فایل‌های مخزن ساخته می‌شود، نه از
+  نسخه قبلی sitemap — پس هیچ صفحه‌ای از قلم نمی‌افتد و
+  صفحه حذف‌شده از sitemap هم حذف می‌شود.
+*/
+
 function updateSitemap() {
   const sitemapPath = path.join(ROOT, 'sitemap.xml');
 
-  if (!fs.existsSync(sitemapPath)) {
-    throw new Error('فایل sitemap.xml پیدا نشد.');
-  }
-
-  let sitemap = fs.readFileSync(sitemapPath, 'utf8');
-
-  if (!/<urlset\b/i.test(sitemap)) {
-    throw new Error('ساختار sitemap.xml معتبر نیست.');
-  }
-
-  const existingUrls =
-    sitemap.match(/<url\b[\s\S]*?<\/url>/gi) || [];
-
-  const preservedUrls = existingUrls.filter(block => {
-    const locMatch = block.match(
-      /<loc>\s*([\s\S]*?)\s*<\/loc>/i
-    );
-
-    if (!locMatch) {
-      return true;
-    }
-
-    const loc = locMatch[1].trim();
-
-    // حذف آدرس قدیمی محصولات پارامتردار
-    if (/\/product\.html\?/i.test(loc)) {
-      return false;
-    }
-
-    // حذف صفحات مستقل قبلی برای جلوگیری از تکرار
-    if (/\/product-\d+\.html(?:[?#].*)?$/i.test(loc)) {
-      return false;
-    }
-
-    return true;
-  });
+  const pageFiles = fs.readdirSync(ROOT)
+    .filter(file =>
+      file.endsWith('.html') &&
+      !SKIP.has(file) &&
+      !/^product-\d+\.html$/i.test(file) &&
+      !/[\u0600-\u06FF]/.test(file)
+    )
+    .sort()
+    .map(file => `${SITE_URL}/${file}`);
 
   const products = JSON.parse(
     fs.readFileSync(
@@ -895,7 +918,7 @@ function updateSitemap() {
     );
   }
 
-  const productIds = new Set();
+  const seenIds = new Set();
 
   const productUrls = products.map(product => {
     const id = Number(product.id);
@@ -906,32 +929,28 @@ function updateSitemap() {
       );
     }
 
-    if (productIds.has(id)) {
+    if (seenIds.has(id)) {
       throw new Error(
         `شناسه تکراری در نقشه سایت: ${id}`
       );
     }
 
-    productIds.add(id);
+    seenIds.add(id);
 
-    return `
-  <url>
-    <loc>${SITE_URL}/product-${id}.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>`;
+    return `${SITE_URL}/product-${id}.html`;
   });
 
-  const allUrls = [
-    ...preservedUrls,
-    ...productUrls
-  ];
+  const urls = [...pageFiles, ...productUrls]
+    .map(loc =>
+      `  <url>\n    <loc>${loc}</loc>\n    <changefreq>monthly</changefreq>\n  </url>`
+    )
+    .join('\n');
 
-  const output = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${allUrls.join('\n')}
-</urlset>
-`;
+  const output =
+    '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    urls +
+    '\n</urlset>\n';
 
   fs.writeFileSync(
     sitemapPath,
@@ -940,7 +959,7 @@ ${allUrls.join('\n')}
   );
 
   console.log(
-    `✓ Sitemap updated: ${preservedUrls.length} existing pages + ${productUrls.length} products`
+    `✓ Sitemap: ${pageFiles.length} صفحه عمومی + ${productUrls.length} محصول`
   );
 }
 
