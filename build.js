@@ -4,8 +4,10 @@ const path = require('path');
 
 const ROOT = __dirname;
 const PARTIALS = path.join(ROOT, 'partials');
+
 const PRODUCT_ID = 17;
 const SITE_URL = 'https://chadooor.ir';
+const WA_NUMBER = '989118031241';
 
 const SKIP = new Set([
   'header.html',
@@ -43,11 +45,11 @@ function inject(filePath, headerInner, footerInner) {
   const footerBlock =
     `<footer class="site-footer">\n${footerInner}\n</footer>`;
 
-  if (/<header[\s\S]*?class=["'][^"']*site-header[\s\S]*?<\/header>/i.test(html)) {
-    html = html.replace(
-      /<header[\s\S]*?class=["'][^"']*site-header[\s\S]*?<\/header>/i,
-      headerBlock
-    );
+  const headerRegex =
+    /<header\b[^>]*class=["'][^"']*site-header[^"']*["'][^>]*>[\s\S]*?<\/header>/i;
+
+  if (headerRegex.test(html)) {
+    html = html.replace(headerRegex, headerBlock);
   } else {
     html = html.replace(
       /<body[^>]*>/i,
@@ -55,11 +57,11 @@ function inject(filePath, headerInner, footerInner) {
     );
   }
 
-  if (/<footer[\s\S]*?class=["'][^"']*site-footer[\s\S]*?<\/footer>/i.test(html)) {
-    html = html.replace(
-      /<footer[\s\S]*?class=["'][^"']*site-footer[\s\S]*?<\/footer>/i,
-      footerBlock
-    );
+  const footerRegex =
+    /<footer\b[^>]*class=["'][^"']*site-footer[^"']*["'][^>]*>[\s\S]*?<\/footer>/i;
+
+  if (footerRegex.test(html)) {
+    html = html.replace(footerRegex, footerBlock);
   } else {
     html = html.replace(
       /<\/body>/i,
@@ -85,10 +87,65 @@ function formatPrice(value) {
   return Number(value).toLocaleString('fa-IR');
 }
 
+function replaceMainContent(html, productContent) {
+  const contentStart = html.search(
+    /<div\b(?=[^>]*\bid=["']content["'])(?=[^>]*\baria-live=["']polite["'])[^>]*>/i
+  );
+
+  if (contentStart === -1) {
+    throw new Error(
+      'شروع محتوای اصلی در product.html پیدا نشد.'
+    );
+  }
+
+  const openingEnd = html.indexOf('>', contentStart);
+
+  if (openingEnd === -1) {
+    throw new Error('تگ آغازین محتوای اصلی ناقص است.');
+  }
+
+  const contentOpenEnd = openingEnd + 1;
+
+  const divTags = /<\/?div\b[^>]*>/gi;
+  divTags.lastIndex = contentOpenEnd;
+
+  let depth = 1;
+  let match;
+  let contentEnd = -1;
+
+  while ((match = divTags.exec(html)) !== null) {
+    if (/^<\//.test(match[0])) {
+      depth--;
+    } else if (!/\/>$/.test(match[0])) {
+      depth++;
+    }
+
+    if (depth === 0) {
+      contentEnd = match.index;
+      break;
+    }
+  }
+
+  if (contentEnd === -1) {
+    throw new Error(
+      'پایان div محتوای اصلی پیدا نشد.'
+    );
+  }
+
+  return (
+    html.slice(0, contentOpenEnd) +
+    '\n' + productContent + '\n' +
+    html.slice(contentEnd)
+  );
+}
+
 function buildStaticProductPage() {
   const productsPath = path.join(ROOT, 'products.json');
   const templatePath = path.join(ROOT, 'product.html');
-  const outputPath = path.join(ROOT, `product-${PRODUCT_ID}.html`);
+  const outputPath = path.join(
+    ROOT,
+    `product-${PRODUCT_ID}.html`
+  );
 
   if (!fs.existsSync(productsPath)) {
     throw new Error('فایل products.json پیدا نشد.');
@@ -103,7 +160,9 @@ function buildStaticProductPage() {
   );
 
   if (!Array.isArray(products)) {
-    throw new Error('ساختار products.json معتبر نیست.');
+    throw new Error(
+      'ساختار products.json معتبر نیست.'
+    );
   }
 
   const product = products.find(
@@ -111,13 +170,18 @@ function buildStaticProductPage() {
   );
 
   if (!product) {
-    throw new Error(`محصول شماره ${PRODUCT_ID} در products.json پیدا نشد.`);
+    throw new Error(
+      `محصول شماره ${PRODUCT_ID} در products.json پیدا نشد.`
+    );
   }
 
   let html = fs.readFileSync(templatePath, 'utf8');
 
   const name = escapeHTML(product.name);
-  const category = escapeHTML(product.category || 'محصولات');
+  const category = escapeHTML(
+    product.category || 'محصولات'
+  );
+
   const description = escapeHTML(
     product.description ||
     'برای دریافت اطلاعات بیشتر درباره این محصول با چادردوزی جزیره J.A.T تماس بگیرید.'
@@ -126,10 +190,14 @@ function buildStaticProductPage() {
   const image = escapeHTML(product.image || '');
   const price = Number(product.price) || 0;
 
-  const canonical = `${SITE_URL}/product-${PRODUCT_ID}.html`;
+  const canonical =
+    `${SITE_URL}/product-${PRODUCT_ID}.html`;
 
   const metaDescription = escapeHTML(
-    `${product.name} | ${product.description || 'مشاهده مشخصات و قیمت محصول در چادردوزی جزیره J.A.T.'}`
+    `${product.name} | ${
+      product.description ||
+      'مشاهده مشخصات و قیمت محصول در چادردوزی جزیره J.A.T.'
+    }`
       .replace(/\s+/g, ' ')
       .slice(0, 155)
   );
@@ -139,30 +207,44 @@ function buildStaticProductPage() {
   );
 
   const whatsappLink =
-    `https://wa.me/989118031241?text=${whatsappMessage}`;
+    `https://wa.me/${WA_NUMBER}?text=${whatsappMessage}`;
 
   const imageURL = product.image
     ? new URL(product.image, `${SITE_URL}/`).href
     : '';
 
-  // عنوان و توضیحات اختصاصی صفحه
+  // عنوان اختصاصی
   html = html.replace(
     /<title>[\s\S]*?<\/title>/i,
     `<title>${name} | چادردوزی جزیره J.A.T</title>`
   );
 
+  // توضیحات اختصاصی
+  if (/<meta\s+name=["']description["']/i.test(html)) {
+    html = html.replace(
+      /<meta\s+name=["']description["'][^>]*>/i,
+      `<meta name="description" content="${metaDescription}">`
+    );
+  } else {
+    html = html.replace(
+      '</head>',
+      `<meta name="description" content="${metaDescription}">\n</head>`
+    );
+  }
+
+  // حذف canonicalهای قبلی
   html = html.replace(
-    /<meta name="description" content="[^"]*">/i,
-    `<meta name="description" content="${metaDescription}">`
+    /<link\b[^>]*rel=["']canonical["'][^>]*>\s*/gi,
+    ''
   );
 
-  // canonical مستقل
+  // درج canonical مستقل
   html = html.replace(
-    /<link rel="canonical" href="[^"]*">/i,
-    `<link rel="canonical" href="${canonical}">`
+    '</head>',
+    `<link rel="canonical" href="${canonical}">\n</head>`
   );
 
-  // حذف اسکریپت تغییر canonical وابسته به query string
+  // حذف اسکریپت قدیمی تغییر canonical براساس query
   html = html.replace(
     /<script>\s*\(function\s*\(\)\s*\{\s*var params = new URLSearchParams\(window\.location\.search\);[\s\S]*?<\/script>/i,
     ''
@@ -204,13 +286,17 @@ function buildStaticProductPage() {
   // قیمت محصول
   const priceHTML = price > 0
     ? `
-      <div class="product-price">${formatPrice(price)} تومان</div>
+      <div class="product-price">
+        ${formatPrice(price)} تومان
+      </div>
       <div class="product-price-note">
         قیمت ثبت‌شده در فهرست محصولات است؛ برای تأیید قیمت روز و موجودی تماس بگیرید.
       </div>
     `
     : `
-      <div class="product-price-contact">استعلام قیمت</div>
+      <div class="product-price-contact">
+        استعلام قیمت
+      </div>
       <div class="product-price-note">
         قیمت این محصول بر اساس مشخصات و جزئیات سفارش اعلام می‌شود.
       </div>
@@ -234,11 +320,20 @@ function buildStaticProductPage() {
       </div>
     `;
 
+  // مشخصات سریع
   const quickSpecs = [
     ['دسته‌بندی', category],
     ['کد محصول', String(PRODUCT_ID)],
-    ['وضعیت قیمت', price > 0 ? 'قیمت درج‌شده' : 'نیازمند استعلام'],
-    ['برند', /J\.A\.T/i.test(product.name || '') ? 'J.A.T' : 'طبق نام محصول']
+    [
+      'وضعیت قیمت',
+      price > 0 ? 'قیمت درج‌شده' : 'نیازمند استعلام'
+    ],
+    [
+      'برند',
+      /J\.A\.T/i.test(product.name || '')
+        ? 'J.A.T'
+        : 'طبق نام محصول'
+    ]
   ];
 
   const quickSpecsHTML = quickSpecs.map(spec => `
@@ -248,11 +343,17 @@ function buildStaticProductPage() {
     </div>
   `).join('');
 
+  // جدول مشخصات
   const specificationRows = [
     ['نام محصول', product.name],
     ['دسته‌بندی', product.category || '—'],
     ['کد محصول', String(PRODUCT_ID)],
-    ['قیمت', price > 0 ? `${formatPrice(price)} تومان` : 'استعلام قیمت']
+    [
+      'قیمت',
+      price > 0
+        ? `${formatPrice(price)} تومان`
+        : 'استعلام قیمت'
+    ]
   ];
 
   const specificationsHTML = specificationRows.map(row => `
@@ -262,21 +363,31 @@ function buildStaticProductPage() {
     </tr>
   `).join('');
 
-  // محتوای اصلی از ابتدا داخل HTML قرار می‌گیرد
+  // محتوای مستقل محصول
   const productContent = `
     <section class="product-main">
       <div class="product-gallery">
-        <div class="gallery-stage" id="galleryStage" title="برای بزرگ‌نمایی کلیک کنید">
+        <div class="gallery-stage"
+             id="galleryStage"
+             title="برای بزرگ‌نمایی کلیک کنید">
           ${imageHTML}
-          <span class="gallery-zoom">🔍 بزرگ‌نمایی تصویر</span>
+          <span class="gallery-zoom">
+            🔍 بزرگ‌نمایی تصویر
+          </span>
         </div>
-        <div class="gallery-caption">تصویر محصول</div>
+        <div class="gallery-caption">
+          تصویر محصول
+        </div>
       </div>
 
       <div class="product-summary">
         <span class="product-category">${category}</span>
+
         <h1>${name}</h1>
-        <div class="product-code">کد محصول: ${PRODUCT_ID}</div>
+
+        <div class="product-code">
+          کد محصول: ${PRODUCT_ID}
+        </div>
 
         <div class="product-price-box">
           ${priceHTML}
@@ -290,6 +401,7 @@ function buildStaticProductPage() {
           <div class="product-order-title">
             سفارش یا دریافت اطلاعات بیشتر
           </div>
+
           <div class="product-order-text">
             برای تأیید موجودی، قیمت روز و دریافت اطلاعات تکمیلی
             درباره این محصول با ما در ارتباط باشید.
@@ -326,13 +438,21 @@ function buildStaticProductPage() {
     </section>
 
     <nav class="product-tabs" aria-label="بخش‌های محصول">
-      <button type="button" class="product-tab active" data-target="description">
+      <button type="button"
+              class="product-tab active"
+              data-target="description">
         توضیحات
       </button>
-      <button type="button" class="product-tab" data-target="specifications">
+
+      <button type="button"
+              class="product-tab"
+              data-target="specifications">
         مشخصات
       </button>
-      <button type="button" class="product-tab" data-target="ordering">
+
+      <button type="button"
+              class="product-tab"
+              data-target="ordering">
         راهنمای سفارش
       </button>
     </nav>
@@ -344,11 +464,13 @@ function buildStaticProductPage() {
 
     <section class="product-section" id="specifications">
       <h2>مشخصات محصول</h2>
+
       <table class="product-specs-table">
         <tbody>
           ${specificationsHTML}
         </tbody>
       </table>
+
       <p style="margin-top:14px;font-size:12px">
         برای دریافت ابعاد، جنس، رنگ و سایر مشخصات تکمیلی با واحد فروش هماهنگ کنید.
       </p>
@@ -356,6 +478,7 @@ function buildStaticProductPage() {
 
     <section class="product-section" id="ordering">
       <h2>راهنمای سفارش</h2>
+
       <p>
         برای سفارش این محصول، ابتدا موجودی و قیمت روز را از چادردوزی جزیره J.A.T
         استعلام بگیرید. در صورت نیاز به اندازه یا مشخصات سفارشی،
@@ -369,26 +492,18 @@ function buildStaticProductPage() {
            rel="noopener noreferrer">
           مشاوره در واتساپ
         </a>
-        <a class="product-action product-action-outline" href="shop.html">
+
+        <a class="product-action product-action-outline"
+           href="shop.html">
           مشاهده سایر محصولات
         </a>
       </div>
     </section>
   `;
 
-  const contentRegex =
-    /(<div id="content" aria-live="polite">)[\s\S]*?(<\/div>)/i;
+  html = replaceMainContent(html, productContent);
 
-  if (!contentRegex.test(html)) {
-    throw new Error('محل محتوای محصول در product.html پیدا نشد.');
-  }
-
-  html = html.replace(
-    contentRegex,
-    `$1\n${productContent}\n$2`
-  );
-
-  // اسکریپت تعاملی؛ محتوای اصلی دیگر به JavaScript وابسته نیست
+  // اسکریپت تعاملات صفحه
   const interactionScript = `
 <script>
 (function () {
@@ -401,25 +516,45 @@ function buildStaticProductPage() {
     image: ${JSON.stringify(product.image || '')}
   };
 
-  const galleryStage = document.getElementById("galleryStage");
-  const mainImage = document.getElementById("mainProductImage");
-  const lightbox = document.getElementById("lightbox");
-  const lightboxImage = document.getElementById("lbImage");
-  const closeButton = document.getElementById("lbClose");
-  const addButton = document.getElementById("addToCartBtn");
+  const galleryStage =
+    document.getElementById("galleryStage");
+
+  const mainImage =
+    document.getElementById("mainProductImage");
+
+  const lightbox =
+    document.getElementById("lightbox");
+
+  const lightboxImage =
+    document.getElementById("lbImage");
+
+  const closeButton =
+    document.getElementById("lbClose");
+
+  const addButton =
+    document.getElementById("addToCartBtn");
 
   let previousBodyOverflow = "";
 
   function updateCartCount() {
-    if (typeof window.chadoorUpdateCartCount === "function") {
+    if (
+      typeof window.chadoorUpdateCartCount === "function"
+    ) {
       window.chadoorUpdateCartCount();
       return;
     }
 
     try {
-      const cart = JSON.parse(localStorage.getItem("chadoor_cart") || "[]");
+      const cart = JSON.parse(
+        localStorage.getItem("chadoor_cart") || "[]"
+      );
+
       const total = Array.isArray(cart)
-        ? cart.reduce((sum, item) => sum + (Number(item.qty) || 0), 0)
+        ? cart.reduce(
+            (sum, item) =>
+              sum + (Number(item.qty) || 0),
+            0
+          )
         : 0;
 
       document.querySelectorAll("#cartCount").forEach(element => {
@@ -433,7 +568,9 @@ function buildStaticProductPage() {
   }
 
   function addProductToCart() {
-    if (typeof window.chadoorAddToCart === "function") {
+    if (
+      typeof window.chadoorAddToCart === "function"
+    ) {
       window.chadoorAddToCart(product);
       updateCartCount();
       return;
@@ -442,16 +579,24 @@ function buildStaticProductPage() {
     let cart = [];
 
     try {
-      cart = JSON.parse(localStorage.getItem("chadoor_cart") || "[]");
-      if (!Array.isArray(cart)) cart = [];
+      cart = JSON.parse(
+        localStorage.getItem("chadoor_cart") || "[]"
+      );
+
+      if (!Array.isArray(cart)) {
+        cart = [];
+      }
     } catch (error) {
       cart = [];
     }
 
-    const existing = cart.find(item => Number(item.id) === product.id);
+    const existing = cart.find(
+      item => Number(item.id) === product.id
+    );
 
     if (existing) {
-      existing.qty = (Number(existing.qty) || 1) + 1;
+      existing.qty =
+        (Number(existing.qty) || 1) + 1;
     } else {
       cart.push({
         ...product,
@@ -460,7 +605,11 @@ function buildStaticProductPage() {
     }
 
     try {
-      localStorage.setItem("chadoor_cart", JSON.stringify(cart));
+      localStorage.setItem(
+        "chadoor_cart",
+        JSON.stringify(cart)
+      );
+
       updateCartCount();
       alert("محصول به سبد خرید اضافه شد.");
     } catch (error) {
@@ -469,28 +618,43 @@ function buildStaticProductPage() {
   }
 
   function openLightbox() {
-    if (!mainImage || !mainImage.getAttribute("src") ||
-        mainImage.style.display === "none") {
+    if (
+      !mainImage ||
+      !lightbox ||
+      !lightboxImage ||
+      !closeButton ||
+      !mainImage.getAttribute("src") ||
+      mainImage.style.display === "none"
+    ) {
       return;
     }
 
     lightboxImage.src = mainImage.src;
     lightboxImage.alt = product.name;
 
-    previousBodyOverflow = document.body.style.overflow;
+    previousBodyOverflow =
+      document.body.style.overflow;
 
     lightbox.classList.add("open");
     lightbox.setAttribute("aria-hidden", "false");
+
     document.body.style.overflow = "hidden";
 
     closeButton.focus();
   }
 
   function closeLightbox() {
+    if (!lightbox || !lightboxImage) {
+      return;
+    }
+
     lightbox.classList.remove("open");
     lightbox.setAttribute("aria-hidden", "true");
+
     lightboxImage.src = "";
-    document.body.style.overflow = previousBodyOverflow;
+
+    document.body.style.overflow =
+      previousBodyOverflow;
   }
 
   if (mainImage) {
@@ -498,40 +662,72 @@ function buildStaticProductPage() {
       mainImage.style.display = "none";
 
       if (galleryStage) {
-        galleryStage.classList.add("image-unavailable");
+        galleryStage.classList.add(
+          "image-unavailable"
+        );
       }
 
-      const error = document.getElementById("imageError");
-      if (error) error.style.display = "block";
+      const error =
+        document.getElementById("imageError");
+
+      if (error) {
+        error.style.display = "block";
+      }
     }, { once: true });
 
-    if (mainImage.complete && mainImage.naturalWidth === 0) {
-      mainImage.dispatchEvent(new Event("error"));
+    if (
+      mainImage.complete &&
+      mainImage.naturalWidth === 0
+    ) {
+      mainImage.dispatchEvent(
+        new Event("error")
+      );
     }
   }
 
   if (galleryStage) {
-    galleryStage.addEventListener("click", openLightbox);
+    galleryStage.addEventListener(
+      "click",
+      openLightbox
+    );
   }
 
   if (closeButton) {
-    closeButton.addEventListener("click", closeLightbox);
+    closeButton.addEventListener(
+      "click",
+      closeLightbox
+    );
   }
 
   if (lightbox) {
-    lightbox.addEventListener("click", function (event) {
-      if (event.target === lightbox) closeLightbox();
-    });
+    lightbox.addEventListener(
+      "click",
+      function (event) {
+        if (event.target === lightbox) {
+          closeLightbox();
+        }
+      }
+    );
   }
 
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && lightbox.classList.contains("open")) {
-      closeLightbox();
+  document.addEventListener(
+    "keydown",
+    function (event) {
+      if (
+        event.key === "Escape" &&
+        lightbox &&
+        lightbox.classList.contains("open")
+      ) {
+        closeLightbox();
+      }
     }
-  });
+  );
 
   if (addButton) {
-    addButton.addEventListener("click", addProductToCart);
+    addButton.addEventListener(
+      "click",
+      addProductToCart
+    );
   }
 
   document.querySelectorAll(".product-tab").forEach(tab => {
@@ -542,7 +738,9 @@ function buildStaticProductPage() {
 
       tab.classList.add("active");
 
-      const target = document.getElementById(tab.dataset.target);
+      const target = document.getElementById(
+        tab.dataset.target
+      );
 
       if (target) {
         target.scrollIntoView({
@@ -557,11 +755,14 @@ function buildStaticProductPage() {
 })();
 </script>`;
 
+  // جایگزینی اسکریپت قدیمی محصول
   const scriptRegex =
-    /(<script src="script\.js" defer><\/script>)\s*<script>[\s\S]*?<\/script>(\s*<\/body>)/i;
+    /(<script\s+src=["']script\.js["']\s+defer><\/script>)\s*<script>[\s\S]*?<\/script>(\s*<\/body>)/i;
 
   if (!scriptRegex.test(html)) {
-    throw new Error('اسکریپت انتهایی product.html پیدا نشد.');
+    throw new Error(
+      'اسکریپت انتهایی product.html پیدا نشد. ساختار script.js و اسکریپت بعد از آن را بررسی کنید.'
+    );
   }
 
   html = html.replace(
@@ -569,26 +770,44 @@ function buildStaticProductPage() {
     `$1\n${interactionScript}\n$2`
   );
 
-  fs.writeFileSync(outputPath, html, 'utf8');
+  fs.writeFileSync(
+    outputPath,
+    html,
+    'utf8'
+  );
 
-  console.log(`✓ صفحه مستقل محصول ساخته شد: product-${PRODUCT_ID}.html`);
+  console.log(
+    `✓ صفحه مستقل محصول ساخته شد: product-${PRODUCT_ID}.html`
+  );
 }
 
 // اجرای اصلی
 console.log('Building headers & footers...\n');
 
-const layoutPath = path.join(PARTIALS, 'layout.html');
+const layoutPath = path.join(
+  PARTIALS,
+  'layout.html'
+);
 
 if (!fs.existsSync(layoutPath)) {
-  throw new Error('فایل partials/layout.html پیدا نشد.');
+  throw new Error(
+    'فایل partials/layout.html پیدا نشد.'
+  );
 }
 
-const layout = fs.readFileSync(layoutPath, 'utf8');
+const layout = fs.readFileSync(
+  layoutPath,
+  'utf8'
+);
 
-const layoutParts = layout.split('<!-- ===== FOOTER ===== -->');
+const layoutParts = layout.split(
+  '<!-- ===== FOOTER ===== -->'
+);
 
 if (layoutParts.length < 2) {
-  throw new Error('ساختار فایل partials/layout.html معتبر نیست.');
+  throw new Error(
+    'ساختار فایل partials/layout.html معتبر نیست.'
+  );
 }
 
 const headerInner = layoutParts[0]
@@ -598,7 +817,11 @@ const headerInner = layoutParts[0]
 const footerInner = layoutParts[1].trim();
 
 getHtmlFiles(ROOT).forEach(filePath => {
-  inject(filePath, headerInner, footerInner);
+  inject(
+    filePath,
+    headerInner,
+    footerInner
+  );
 });
 
 console.log('\nBuilding independent product page...\n');
