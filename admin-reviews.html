@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -9,9 +8,15 @@
   <title>مدیریت نظرات مشتریان | چادردوزی جزیره</title>
 
   <link rel="icon" href="images/favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+  <!-- فونت محلی هماهنگ با بقیه سایت (وزیرمتن) -->
   <style>
+    @font-face{font-family:Vazirmatn;src:url("fonts/Vazirmatn-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+    @font-face{font-family:Vazirmatn;src:url("fonts/Vazirmatn-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+    @font-face{font-family:Vazirmatn;src:url("fonts/Vazirmatn-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+    @font-face{font-family:Vazirmatn;src:url("fonts/Vazirmatn-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+    @font-face{font-family:Vazirmatn;src:url("fonts/Vazirmatn-ExtraBold.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+
     * { box-sizing: border-box; }
 
     body {
@@ -19,7 +24,7 @@
       padding: 24px 14px;
       background: #f2f5f3;
       color: #18332e;
-      font-family: Estedad, Tahoma, sans-serif;
+      font-family: Vazirmatn, Tahoma, sans-serif;
     }
 
     .container {
@@ -80,6 +85,12 @@
       font-size: 14px;
       direction: ltr;
       text-align: left;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #155e55;
+      box-shadow: 0 0 0 3px rgba(21, 94, 85, .15);
     }
 
     button {
@@ -243,7 +254,6 @@
       <input
         id="email"
         type="email"
-        value="chadoor7@gmail.com"
         autocomplete="username"
         required
       >
@@ -362,7 +372,7 @@
       return;
     }
 
-    if (session.user.email !== ADMIN_EMAIL) {
+    if ((session.user.email || "").toLowerCase() !== ADMIN_EMAIL) {
       await client.auth.signOut();
       showLogin();
 
@@ -404,13 +414,13 @@
     loginButton.textContent = "در حال ورود...";
 
     const email =
-      document.getElementById("email").value.trim();
+      document.getElementById("email").value.trim().toLowerCase();
 
     const password =
       document.getElementById("password").value;
 
     try {
-      if (email.toLowerCase() !== ADMIN_EMAIL) {
+      if (email !== ADMIN_EMAIL) {
         showMessage(
           loginMessage,
           "فقط ایمیل مدیر اصلی مجاز به ورود است.",
