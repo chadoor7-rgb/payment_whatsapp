@@ -125,7 +125,49 @@ function loadLayoutParts() {
   );
 }
 
-/* ---------- درج هدر و فوتر ---------- */
+/* ---------- جایگزینی هدر و فوتر در یک صفحه ---------- */
+
+/*
+  این تابع هسته مشترک است؛ هم inject() و هم ساخت صفحات
+  محصول از آن استفاده می‌کنند تا هدر/فوتر همه صفحات
+  «یک منبع» داشته باشند و فوتر قدیمی قالب محصول
+  دیگر هرگز در خروجی نماند.
+*/
+function replaceHeaderFooter(html, headerInner, footerInner) {
+  const headerBlock =
+    `<header class="site-header sticky-header">\n${headerInner}\n</header>`;
+
+  const footerBlock =
+    `<footer class="site-footer">\n${footerInner}\n</footer>`;
+
+  const headerRegex =
+    /<header\b[^>]*class=["'][^"']*site-header[^"']*["'][^>]*>[\s\S]*?<\/header>/i;
+
+  if (headerRegex.test(html)) {
+    html = html.replace(headerRegex, headerBlock);
+  } else {
+    html = html.replace(
+      /<body[^>]*>/i,
+      match => `${match}\n${headerBlock}\n`
+    );
+  }
+
+  const footerRegex =
+    /<footer\b[^>]*class=["'][^"']*site-footer[^"']*["'][^>]*>[\s\S]*?<\/footer>/i;
+
+  if (footerRegex.test(html)) {
+    html = html.replace(footerRegex, footerBlock);
+  } else {
+    html = html.replace(
+      /<\/body>/i,
+      `${footerBlock}\n</body>`
+    );
+  }
+
+  return html;
+}
+
+/* ---------- درج هدر و فوتر + لینک فعال ---------- */
 
 function inject(filePath, headerInner, footerInner) {
   let html = fs.readFileSync(filePath, 'utf8');
@@ -161,35 +203,7 @@ function inject(filePath, headerInner, footerInner) {
       )
   );
 
-  const headerBlock =
-    `<header class="site-header sticky-header">\n${header}\n</header>`;
-
-  const footerBlock =
-    `<footer class="site-footer">\n${footerInner}\n</footer>`;
-
-  const headerRegex =
-    /<header\b[^>]*class=["'][^"']*site-header[^"']*["'][^>]*>[\s\S]*?<\/header>/i;
-
-  if (headerRegex.test(html)) {
-    html = html.replace(headerRegex, headerBlock);
-  } else {
-    html = html.replace(
-      /<body[^>]*>/i,
-      match => `${match}\n${headerBlock}\n`
-    );
-  }
-
-  const footerRegex =
-    /<footer\b[^>]*class=["'][^"']*site-footer[^"']*["'][^>]*>[\s\S]*?<\/footer>/i;
-
-  if (footerRegex.test(html)) {
-    html = html.replace(footerRegex, footerBlock);
-  } else {
-    html = html.replace(
-      /<\/body>/i,
-      `${footerBlock}\n</body>`
-    );
-  }
+  html = replaceHeaderFooter(html, header, footerInner);
 
   fs.writeFileSync(filePath, html, 'utf8');
 
@@ -346,8 +360,7 @@ function createProductContent(product) {
 
   /*
     مقدارها خام نگه داشته می‌شوند و فقط یک بار
-    هنگام ساخت HTML در quickSpecsHTML escape می‌شوند
-    (قبلاً دوبار escape می‌شدند).
+    هنگام ساخت HTML در quickSpecsHTML escape می‌شوند.
   */
   const quickSpecs = [
     ['دسته‌بندی', product.category || 'محصولات'],
@@ -800,7 +813,7 @@ function createInteractionScript(product) {
 
 /* ---------- ساخت صفحات مستقل محصولات ---------- */
 
-function buildStaticProductPages() {
+function buildStaticProductPages(layoutParts) {
   const productsPath = path.join(ROOT, 'products.json');
   const templatePath = path.join(ROOT, 'product.html');
 
@@ -936,6 +949,17 @@ function buildStaticProductPages() {
     );
 
     /*
+      هدر و فوتر استاندارد از layout تزریق می‌شود تا
+      هدر/فوتر قدیمی داخل قالب (با کلاس‌های بدون استایل)
+      هرگز در صفحات محصول نماند.
+    */
+    html = replaceHeaderFooter(
+      html,
+      layoutParts.headerInner,
+      layoutParts.footerInner
+    );
+
+    /*
       جایگزینی اسکریپت محصول با نشانگر اختصاصی
       به‌جای regex تگ script.js — پایدارتر است.
       اگر نشانگر نبود، خطای واضح می‌دهد.
@@ -1068,7 +1092,7 @@ getHtmlFiles(ROOT).forEach(filePath => {
 
 console.log('\nBuilding independent product pages...\n');
 
-buildStaticProductPages();
+buildStaticProductPages(layoutParts);
 
 console.log('\nUpdating sitemap...\n');
 
