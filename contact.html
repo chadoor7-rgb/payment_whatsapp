@@ -130,6 +130,17 @@
       text-decoration: underline;
     }
 
+    /* وضعیت باز/بسته بودن */
+    .open-status {
+      display: inline-block;
+      margin-top: .4rem;
+      font-size: .9rem;
+      font-weight: 600;
+      color: #64748b;
+    }
+    .open-status.is-open { color: #15803d; }
+    .open-status.is-closed { color: #b45309; }
+
     .social-buttons {
       display: flex;
       flex-direction: column;
@@ -261,6 +272,55 @@
       display: block;
     }
 
+    /* پرسش‌های پرتکرار */
+    .faq-section {
+      margin-top: 3.5rem;
+    }
+
+    .faq-section h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+    }
+
+    .faq-item {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      margin-bottom: .9rem;
+      padding: 0 1.2rem;
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      padding: 1.1rem 0;
+      font-weight: 700;
+      color: #1a3c34;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.4rem;
+      color: #0d9488;
+      line-height: 1;
+    }
+
+    .faq-item[open] summary::after { content: "−"; }
+
+    .faq-item .faq-answer {
+      padding: 0 0 1.1rem;
+      color: #475569;
+      line-height: 2;
+      margin: 0;
+    }
+
     .map-section {
       margin-top: 3.5rem;
     }
@@ -310,6 +370,8 @@
       padding: 70px 20px;
       background: #f7f5f0;
       direction: rtl;
+      margin-top: 3.5rem;
+      border-radius: 16px;
     }
 
     .testimonials-inner {
@@ -570,6 +632,8 @@
         <div>
           <strong>ساعات پاسخگویی</strong>
           <span>همه‌روزه از ۸ صبح تا ۱۰ شب</span>
+          <br>
+          <span class="open-status" id="openStatus" aria-live="polite">در حال بررسی وضعیت پاسخگویی…</span>
         </div>
       </div>
 
@@ -586,10 +650,11 @@
     <div class="contact-form-box">
       <h2>فرم ثبت سفارش / پیام</h2>
 
-      <form id="contactForm">
+      <form id="contactForm" novalidate>
         <div class="form-group">
           <label for="name">نام و نام خانوادگی *</label>
           <input type="text" id="name" name="name"
+            autocomplete="name"
             placeholder="نام خود را وارد کنید" required>
           <div class="error-text">لطفاً نام خود را وارد کنید (حداقل ۳ حرف)</div>
         </div>
@@ -597,6 +662,7 @@
         <div class="form-group">
           <label for="phone">شماره موبایل *</label>
           <input type="tel" id="phone" name="phone"
+            inputmode="tel" autocomplete="tel"
             placeholder="۰۹۱۱۸۰۳۱۲۴۱" required>
           <div class="error-text">شماره موبایل معتبر وارد کنید (مثال: ۰۹۱۱۸۰۳۱۲۴۱)</div>
         </div>
@@ -626,18 +692,64 @@
         </button>
       </form>
 
-      <div class="form-success" id="formSuccess">
+      <div class="form-success" id="formSuccess" role="status" aria-live="polite">
         <h3>پیام شما آماده ارسال است!</h3>
-        <p>در حال انتقال به واتساپ...</p>
+        <p>در حال انتقال به واتساپ…</p>
       </div>
     </div>
 
   </div>
 
+  <!-- پرسش‌های پرتکرار -->
+  <section class="faq-section" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">پرسش‌های پرتکرار</h2>
+
+    <details class="faq-item">
+      <summary>چطور سفارش ثبت کنم؟</summary>
+      <p class="faq-answer">
+        کافی است از فرم همین صفحه پیام بفرستید، در واتساپ با ما گفتگو کنید یا تلفنی تماس بگیرید.
+        بعد از مشخص‌شدن مدل، ابعاد و تعداد، سفارش شما در کارگاه آمل دوخته و به سراسر ایران ارسال می‌شود.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>چادرها ضدآب هستند؟</summary>
+      <p class="faq-answer">
+        چادرهای مسافرتی دوجداره با پارچه آکسفورد ضدآب و کف ضدآب تولید می‌شوند.
+        چادرهای برزنتی هم برای استفاده در باغ و حیاط و دوام بالا در برابر باران و آفتاب دوخته می‌شوند.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>می‌شود ابعاد یا مدل را سفارشی سفارش داد؟</summary>
+      <p class="faq-answer">
+        بله. دوخت سفارشی بخش اصلی کار ما است؛ ابعاد، تعداد ورودی‌ها، نوع پارچه و مدل
+        را طبق نیاز شما در کارگاه آمل تولید می‌کنیم. برای سفارش‌های خاص با ما تماس بگیرید.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>چادر پاره یا زیپ‌شکسته را تعمیر می‌کنید؟</summary>
+      <p class="faq-answer">
+        بله. ترمیم پارگی، تعویض زیپ، تعمیر فنر و بازسازی کامل چادر در کارگاه انجام می‌شود.
+        برای ارسال چادر جهت تعمیر، اول در واتساپ با ما هماهنگ کنید.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>هزینه و زمان ارسال به شهر ما چقدر است؟</summary>
+      <p class="faq-answer">
+        ارسال به سراسر ایران انجام می‌شود. زمان تحویل و هزینه ارسال به شهر و روش ارسال
+        بستگی دارد؛ برای اعلام دقیق آن، شهر خود را در واتساپ یا تلفن به ما بگویید.
+      </p>
+    </details>
+  </section>
+
   <section class="map-section">
     <h2>موقعیت کارگاه روی نقشه</h2>
 
     <div class="map-container">
+      <!-- اگر نقشه نمایش داده نشد، کد embed را دوباره از گوگل‌مپ کپی کنید -->
       <iframe
         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2852.833919279709!2d52.357197924653825!3d36.37106137237263!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8fbf0008b25807%3A0x6723df08267da926!2z2obYp9iv2LHYr9mI2LLbjCDYrN21Ys24zNix2YHZhIU!5e1!3m2!1sfa!2sus!4v1788615803329!5m2!1sfa!2sus"
         width="600" height="450"
@@ -728,6 +840,7 @@
           <div class="form-group">
             <label for="reviewCustomerName">نام شما *</label>
             <input id="reviewCustomerName" type="text"
+              autocomplete="name"
               maxlength="80" placeholder="نام خود را وارد کنید" required>
           </div>
 
@@ -863,231 +976,284 @@
   <span>تیم پشتیبانی</span>
 </a>
 
-<!-- فایل اصلی سایت؛ فقط یک بار -->
-<script src="script.js" defer></script>
+<!-- ===== اسکریپت‌های صفحه ===== -->
 
-<!-- سال کپی‌رایت خودکار -->
+<!-- ۱) سال کپی‌رایت + وضعیت باز/بسته -->
 <script>
-  (function () {
-    var el = document.getElementById('copyright-year');
-    if (el) el.textContent = new Date().getFullYear().toLocaleString('fa-IR', { useGrouping: false });
-  })();
+(function () {
+  var el = document.getElementById('copyright-year');
+  if (el) el.textContent = new Date().getFullYear().toLocaleString('fa-IR', { useGrouping: false });
+
+  var badge = document.getElementById('openStatus');
+  if (!badge) return;
+  function updateStatus() {
+    var now = new Date();
+    var h = now.getHours();
+    var open = h >= 8 && h < 22;
+    badge.classList.toggle('is-open', open);
+    badge.classList.toggle('is-closed', !open);
+    badge.textContent = open
+      ? '● الان پاسخگو هستیم'
+      : '● خارج از ساعت کاری — پیام بگذارید، صبح پاسخ می‌دهیم';
+  }
+  updateStatus();
+  setInterval(updateStatus, 60000);
+})();
 </script>
 
-<!-- کتابخانه Supabase -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- ۲) فرم تماس: اعتبارسنجی + ساخت پیام واتساپ با موضوع و نام -->
+<script>
+(function () {
+  var form = document.getElementById('contactForm');
+  if (!form) return;
 
+  var successBox = document.getElementById('formSuccess');
+
+  function setError(group, on) {
+    if (group) group.classList.toggle('error', !!on);
+  }
+
+  /* اعتبارسنجی فارسی‌پسند برای شماره */
+  function normalizePhone(v) {
+    return String(v || '')
+      .replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); })
+      .replace(/[\s\-()]/g, '')
+      .replace(/^\+98/, '0');
+  }
+  function isValidPhone(v) {
+    var p = normalizePhone(v);
+    return /^09\d{9}$/.test(p) || /^9\d{9}$/.test(p);
+  }
+
+  /* در فاز capture اجرا می‌شود تا با هندلر قدیمی script.js تداخل نکند */
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    var nameEl = document.getElementById('name');
+    var phoneEl = document.getElementById('phone');
+    var subjectEl = document.getElementById('subject');
+    var messageEl = document.getElementById('message');
+
+    var name = nameEl.value.trim();
+    var phone = phoneEl.value.trim();
+    var subject = subjectEl ? subjectEl.value : '';
+    var message = messageEl.value.trim();
+
+    var ok = true;
+
+    var nameGroup = nameEl.closest('.form-group');
+    if (name.length < 3) { setError(nameGroup, true); ok = false; } else { setError(nameGroup, false); }
+
+    var phoneGroup = phoneEl.closest('.form-group');
+    if (!isValidPhone(phone)) { setError(phoneGroup, true); ok = false; } else { setError(phoneGroup, false); }
+
+    var messageGroup = messageEl.closest('.form-group');
+    if (message.length < 10) { setError(messageGroup, true); ok = false; } else { setError(messageGroup, false); }
+
+    if (!ok) {
+      var firstError = form.querySelector('.form-group.error');
+      if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    var text =
+      'سلام، من ' + name + ' هستم.\n' +
+      'موضوع: ' + subject + '\n' +
+      'شماره تماس: ' + phone + '\n' +
+      'پیام: ' + message;
+
+    var url = 'https://wa.me/989118031241?text=' + encodeURIComponent(text);
+
+    if (successBox) successBox.classList.add('show');
+    form.style.display = 'none';
+
+    window.open(url, '_blank', 'noopener');
+  }, true);
+})();
+</script>
+
+<!-- ۳) نظرات: بارگذاری تنبل Supabase + ثبت نظر -->
 <script>
 (function () {
   "use strict";
 
-  /* اتصال به پروژه Supabase */
-  const REVIEW_SUPABASE_URL =
-    "https://mvvatgwuqhmujgvhwxbt.supabase.co";
+  const REVIEW_SUPABASE_URL = "https://mvvatgwuqhmujgvhwxbt.supabase.co";
+  const REVIEW_SUPABASE_KEY = "sb_publishable_N3ZsOvSj6MioK-rxNNxh0w_w9Fd6FEC";
 
-  const REVIEW_SUPABASE_KEY =
-    "sb_publishable_N3ZsOvSj6MioK-rxNNxh0w_w9Fd6FEC";
+  const approvedReviews = document.getElementById('approvedReviews');
+  const reviewForm = document.getElementById('customerReviewForm');
+  const reviewResult = document.getElementById('reviewResult');
+  const reviewButton = document.getElementById('reviewSubmitBtn');
 
-  if (!window.supabase) {
-    console.error("Supabase library was not loaded.");
-    return;
+  function loadSupabase(cb) {
+    if (window.supabase) { cb(); return; }
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+    s.onload = cb;
+    s.onerror = function () {
+      if (approvedReviews) {
+        approvedReviews.replaceChildren();
+        const p = document.createElement('p');
+        p.className = 'review-error';
+        p.textContent = 'دریافت نظرات در حال حاضر امکان‌پذیر نیست.';
+        approvedReviews.appendChild(p);
+      }
+    };
+    document.head.appendChild(s);
   }
 
-  const reviewClient = window.supabase.createClient(
-    REVIEW_SUPABASE_URL,
-    REVIEW_SUPABASE_KEY
-  );
+  function initReviews() {
+    if (!window.supabase) return;
+    const client = window.supabase.createClient(REVIEW_SUPABASE_URL, REVIEW_SUPABASE_KEY);
 
-  const reviewForm = document.getElementById("customerReviewForm");
-  const reviewResult = document.getElementById("reviewResult");
-  const reviewButton = document.getElementById("reviewSubmitBtn");
-  const approvedReviews = document.getElementById("approvedReviews");
+    /* نمایش نظرات تأییدشده */
+    async function loadApproved() {
+      if (!approvedReviews) return;
+      const { data, error } = await client
+        .from('customer_reviews')
+        .select('customer_name, city, product_name, rating, review_text, created_at')
+        .eq('status', 'approved')
+        .order('created_at', { ascending: false });
 
-  /* نمایش نظراتی که مدیر تأیید کرده است */
-  async function loadApprovedReviews() {
-    if (!approvedReviews) return;
-
-    approvedReviews.replaceChildren();
-
-    const loading = document.createElement("p");
-    loading.className = "review-loading";
-    loading.textContent = "در حال دریافت نظرات مشتریان...";
-    approvedReviews.appendChild(loading);
-
-    const { data, error } = await reviewClient
-      .from("customer_reviews")
-      .select("customer_name, city, product_name, rating, review_text, created_at")
-      .eq("status", "approved")
-      .order("created_at", { ascending: false });
-
-    if (error) {
-      console.error("Loading reviews error:", error);
       approvedReviews.replaceChildren();
 
-      const errorMessage = document.createElement("p");
-      errorMessage.className = "review-error";
-      errorMessage.textContent =
-        "دریافت نظرات در حال حاضر امکان‌پذیر نیست.";
-      approvedReviews.appendChild(errorMessage);
-      return;
-    }
+      if (error) {
+        console.error('Loading reviews error:', error);
+        const p = document.createElement('p');
+        p.className = 'review-error';
+        p.textContent = 'دریافت نظرات در حال حاضر امکان‌پذیر نیست.';
+        approvedReviews.appendChild(p);
+        return;
+      }
 
-    approvedReviews.replaceChildren();
+      if (!data || data.length === 0) {
+        const p = document.createElement('p');
+        p.className = 'review-empty';
+        p.textContent = 'هنوز نظری برای نمایش تأیید نشده است.';
+        approvedReviews.appendChild(p);
+        return;
+      }
 
-    if (!data || data.length === 0) {
-      const emptyMessage = document.createElement("p");
-      emptyMessage.className = "review-empty";
-      emptyMessage.textContent =
-        "هنوز نظری برای نمایش تأیید نشده است.";
-      approvedReviews.appendChild(emptyMessage);
-      return;
-    }
+      data.forEach(function (review) {
+        const card = document.createElement('article');
+        card.className = 'review-card';
 
-    data.forEach(function (review) {
-      const card = document.createElement("article");
-      card.className = "review-card";
+        const stars = document.createElement('div');
+        stars.className = 'review-stars';
+        const rating = Math.max(1, Math.min(5, Math.round(Number(review.rating) || 5)));
+        stars.textContent = '★'.repeat(rating) + '☆'.repeat(5 - rating);
 
-      const stars = document.createElement("div");
-      stars.className = "review-stars";
+        const text = document.createElement('p');
+        text.className = 'review-card-text';
+        text.textContent = review.review_text || '';
 
-      const rating = Math.max(
-        1,
-        Math.min(5, Math.round(Number(review.rating) || 5))
-      );
+        const name = document.createElement('strong');
+        name.className = 'review-card-name';
+        name.textContent = review.customer_name || 'مشتری';
 
-      stars.textContent =
-        "★".repeat(rating) + "☆".repeat(5 - rating);
+        const details = document.createElement('div');
+        details.className = 'review-card-details';
 
-      const text = document.createElement("p");
-      text.className = "review-card-text";
-      text.textContent = review.review_text || "";
-
-      const name = document.createElement("strong");
-      name.className = "review-card-name";
-      name.textContent = review.customer_name || "مشتری";
-
-      const details = document.createElement("div");
-      details.className = "review-card-details";
-
-      let dateText = "";
-      if (review.created_at) {
-        const date = new Date(review.created_at);
-        if (!Number.isNaN(date.getTime())) {
-          dateText = date.toLocaleDateString("fa-IR");
+        let dateText = '';
+        if (review.created_at) {
+          const d = new Date(review.created_at);
+          if (!Number.isNaN(d.getTime())) dateText = d.toLocaleDateString('fa-IR');
         }
-      }
+        const parts = [];
+        if (review.city) parts.push('شهر: ' + review.city);
+        if (review.product_name) parts.push('محصول یا خدمت: ' + review.product_name);
+        if (dateText) parts.push('تاریخ: ' + dateText);
+        details.textContent = parts.join(' | ');
 
-      const detailParts = [];
+        card.append(stars, text, name, details);
+        approvedReviews.appendChild(card);
+      });
+    }
 
-      if (review.city) {
-        detailParts.push("شهر: " + review.city);
-      }
+    /* ثبت نظر جدید */
+    if (reviewForm) {
+      reviewForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
 
-      if (review.product_name) {
-        detailParts.push("محصول یا خدمت: " + review.product_name);
-      }
+        const honeypot = document.getElementById('reviewWebsite');
+        if (honeypot && honeypot.value.trim() !== '') {
+          reviewResult.style.color = '#15803d';
+          reviewResult.textContent = 'نظر شما با موفقیت ثبت شد و پس از تأیید مدیریت در سایت نمایش داده می‌شود.';
+          reviewForm.reset();
+          return;
+        }
 
-      if (dateText) {
-        detailParts.push("تاریخ: " + dateText);
-      }
+        const customerName = document.getElementById('reviewCustomerName').value.trim();
+        const city = document.getElementById('reviewCity').value.trim();
+        const productName = document.getElementById('reviewProduct').value.trim();
+        const rating = Number(document.getElementById('reviewRating').value);
+        const reviewText = document.getElementById('reviewText').value.trim();
 
-      details.textContent = detailParts.join(" | ");
+        if (customerName.length < 2 || reviewText.length < 5) {
+          reviewResult.style.color = '#dc2626';
+          reviewResult.textContent = 'لطفاً نام و متن نظر را کامل وارد کنید.';
+          return;
+        }
+        if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+          reviewResult.style.color = '#dc2626';
+          reviewResult.textContent = 'لطفاً امتیاز معتبر انتخاب کنید.';
+          return;
+        }
 
-      card.append(stars, text, name, details);
-      approvedReviews.appendChild(card);
-    });
+        reviewButton.disabled = true;
+        reviewButton.textContent = 'در حال ثبت نظر...';
+        reviewResult.textContent = '';
+
+        const reviewData = {
+          customer_name: customerName,
+          review_text: reviewText,
+          rating: rating,
+          status: 'pending'
+        };
+        if (city) reviewData.city = city;
+        if (productName) reviewData.product_name = productName;
+
+        try {
+          const { error } = await client.from('customer_reviews').insert([reviewData]);
+          if (error) throw error;
+
+          reviewResult.style.color = '#15803d';
+          reviewResult.textContent = 'نظر شما با موفقیت ثبت شد و پس از تأیید مدیریت در سایت نمایش داده می‌شود.';
+          reviewForm.reset();
+        } catch (err) {
+          console.error('Review submission error:', err);
+          reviewResult.style.color = '#dc2626';
+          reviewResult.textContent = 'ثبت نظر انجام نشد. لطفاً چند دقیقه دیگر دوباره تلاش کنید.';
+        } finally {
+          reviewButton.disabled = false;
+          reviewButton.textContent = 'ثبت نظر برای بررسی';
+        }
+      });
+    }
+
+    loadApproved();
   }
 
-  /* ثبت نظر مشتری با وضعیت انتظار تأیید */
-  if (reviewForm) {
-    reviewForm.addEventListener("submit", async function (event) {
-      event.preventDefault();
-
-      /* honeypot: اگر پر شده باشد، ربات است */
-      const honeypot = document.getElementById("reviewWebsite");
-      if (honeypot && honeypot.value.trim() !== "") {
-        reviewResult.style.color = "#15803d";
-        reviewResult.textContent =
-          "نظر شما با موفقیت ثبت شد و پس از تأیید مدیریت در سایت نمایش داده می‌شود.";
-        reviewForm.reset();
-        return;
+  /* بارگذاری Supabase فقط وقتی کاربر به بخش نظرات نزدیک شد */
+  if ('IntersectionObserver' in window && approvedReviews) {
+    const io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) {
+        io.disconnect();
+        loadSupabase(initReviews);
       }
-
-      const customerName =
-        document.getElementById("reviewCustomerName").value.trim();
-
-      const city =
-        document.getElementById("reviewCity").value.trim();
-
-      const productName =
-        document.getElementById("reviewProduct").value.trim();
-
-      const rating =
-        Number(document.getElementById("reviewRating").value);
-
-      const reviewText =
-        document.getElementById("reviewText").value.trim();
-
-      if (customerName.length < 2 || reviewText.length < 5) {
-        reviewResult.style.color = "#dc2626";
-        reviewResult.textContent =
-          "لطفاً نام و متن نظر را کامل وارد کنید.";
-        return;
-      }
-
-      if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
-        reviewResult.style.color = "#dc2626";
-        reviewResult.textContent = "لطفاً امتیاز معتبر انتخاب کنید.";
-        return;
-      }
-
-      reviewButton.disabled = true;
-      reviewButton.textContent = "در حال ثبت نظر...";
-      reviewResult.textContent = "";
-
-      const reviewData = {
-        customer_name: customerName,
-        review_text: reviewText,
-        rating: rating,
-        status: "pending"
-      };
-
-      if (city) reviewData.city = city;
-      if (productName) reviewData.product_name = productName;
-
-      try {
-        const { error } = await reviewClient
-          .from("customer_reviews")
-          .insert([reviewData]);
-
-        if (error) throw error;
-
-        reviewResult.style.color = "#15803d";
-        reviewResult.textContent =
-          "نظر شما با موفقیت ثبت شد و پس از تأیید مدیریت در سایت نمایش داده می‌شود.";
-
-        reviewForm.reset();
-
-      } catch (error) {
-        console.error("Review submission error:", error);
-
-        reviewResult.style.color = "#dc2626";
-        reviewResult.textContent =
-          "ثبت نظر انجام نشد. لطفاً چند دقیقه دیگر دوباره تلاش کنید.";
-      } finally {
-        reviewButton.disabled = false;
-        reviewButton.textContent = "ثبت نظر برای بررسی";
-      }
-    });
+    }, { rootMargin: '400px 0px' });
+    io.observe(approvedReviews);
+  } else {
+    loadSupabase(initReviews);
   }
-
-  /* دریافت نظرات هنگام باز شدن صفحه */
-  loadApprovedReviews();
-
 })();
 </script>
 
-<!-- اطلاعات کسب‌وکار برای موتورهای جست‌وجو -->
+<!-- فایل اصلی سایت؛ فقط یک بار (در انتهای صفحه تا رندر را بلاک نکند) -->
+<script src="script.js" defer></script>
+
+<!-- اطلاعات ساختاریافته -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1107,6 +1273,52 @@
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "صفحه اصلی", "item": "https://chadooor.ir/" },
         { "@type": "ListItem", "position": 2, "name": "تماس", "item": "https://chadooor.ir/contact.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://chadooor.ir/contact.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "چطور سفارش ثبت کنم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "کافی است از فرم صفحه تماس پیام بفرستید، در واتساپ گفتگو کنید یا تلفنی تماس بگیرید. بعد از مشخص‌شدن مدل، ابعاد و تعداد، سفارش در کارگاه آمل دوخته و به سراسر ایران ارسال می‌شود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چادرها ضدآب هستند؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "چادرهای مسافرتی دوجداره با پارچه آکسفورد ضدآب و کف ضدآب تولید می‌شوند. چادرهای برزنتی نیز برای باغ و حیاط و دوام بالا در برابر باران و آفتاب دوخته می‌شوند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "می‌شود ابعاد یا مدل را سفارشی سفارش داد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله. ابعاد، تعداد ورودی‌ها، نوع پارچه و مدل را طبق نیاز شما در کارگاه آمل تولید می‌کنیم. برای سفارش‌های خاص تماس بگیرید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چادر پاره یا زیپ‌شکسته را تعمیر می‌کنید؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله. ترمیم پارگی، تعویض زیپ، تعمیر فنر و بازسازی کامل چادر در کارگاه انجام می‌شود. برای ارسال چادر جهت تعمیر، ابتدا در واتساپ هماهنگ کنید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هزینه و زمان ارسال به شهر ما چقدر است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ارسال به سراسر ایران انجام می‌شود. زمان تحویل و هزینه ارسال به شهر و روش ارسال بستگی دارد؛ شهر خود را در واتساپ یا تلفن اعلام کنید تا دقیق اعلام شود."
+          }
+        }
       ]
     }
   ]
