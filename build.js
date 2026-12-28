@@ -39,6 +39,8 @@ function getHtmlFiles(dir) {
     .map(file => path.join(dir, file));
 }
 
+/* ---------- درج هدر و فوتر ---------- */
+
 function inject(filePath, headerInner, footerInner) {
   let html = fs.readFileSync(filePath, 'utf8');
   const fileName = path.basename(filePath);
@@ -83,8 +85,11 @@ function inject(filePath, headerInner, footerInner) {
   }
 
   fs.writeFileSync(filePath, html, 'utf8');
+
   console.log('✓ Header/Footer:', fileName);
 }
+
+/* ---------- جایگزینی محتوای اصلی ---------- */
 
 function replaceMainContent(html, productContent) {
   const contentStart = html.search(
@@ -138,6 +143,8 @@ function replaceMainContent(html, productContent) {
   );
 }
 
+/* ---------- اسکیما محصول ---------- */
+
 function createProductSchema(product, canonical, imageURL, price) {
   const schema = {
     '@context': 'https://schema.org',
@@ -168,6 +175,8 @@ function createProductSchema(product, canonical, imageURL, price) {
 
   return `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`;
 }
+
+/* ---------- محتوای صفحه محصول ---------- */
 
 function createProductContent(product) {
   const id = Number(product.id);
@@ -402,6 +411,8 @@ function createProductContent(product) {
     </section>
   `;
 }
+
+/* ---------- اسکریپت تعاملات محصول ---------- */
 
 function createInteractionScript(product) {
   const id = Number(product.id);
@@ -655,6 +666,8 @@ function createInteractionScript(product) {
 </script>`;
 }
 
+/* ---------- ساخت صفحات مستقل محصولات ---------- */
+
 function buildStaticProductPages() {
   const productsPath = path.join(ROOT, 'products.json');
   const templatePath = path.join(ROOT, 'product.html');
@@ -827,7 +840,112 @@ function buildStaticProductPages() {
   );
 }
 
-// اجرای اصلی
+/* ---------- به‌روزرسانی خودکار نقشه سایت ---------- */
+
+function updateSitemap() {
+  const sitemapPath = path.join(ROOT, 'sitemap.xml');
+
+  if (!fs.existsSync(sitemapPath)) {
+    throw new Error('فایل sitemap.xml پیدا نشد.');
+  }
+
+  let sitemap = fs.readFileSync(sitemapPath, 'utf8');
+
+  if (!/<urlset\b/i.test(sitemap)) {
+    throw new Error('ساختار sitemap.xml معتبر نیست.');
+  }
+
+  const existingUrls =
+    sitemap.match(/<url\b[\s\S]*?<\/url>/gi) || [];
+
+  const preservedUrls = existingUrls.filter(block => {
+    const locMatch = block.match(
+      /<loc>\s*([\s\S]*?)\s*<\/loc>/i
+    );
+
+    if (!locMatch) {
+      return true;
+    }
+
+    const loc = locMatch[1].trim();
+
+    // حذف آدرس قدیمی محصولات پارامتردار
+    if (/\/product\.html\?/i.test(loc)) {
+      return false;
+    }
+
+    // حذف صفحات مستقل قبلی برای جلوگیری از تکرار
+    if (/\/product-\d+\.html(?:[?#].*)?$/i.test(loc)) {
+      return false;
+    }
+
+    return true;
+  });
+
+  const products = JSON.parse(
+    fs.readFileSync(
+      path.join(ROOT, 'products.json'),
+      'utf8'
+    )
+  );
+
+  if (!Array.isArray(products)) {
+    throw new Error(
+      'فایل products.json برای ساخت نقشه سایت معتبر نیست.'
+    );
+  }
+
+  const productIds = new Set();
+
+  const productUrls = products.map(product => {
+    const id = Number(product.id);
+
+    if (!Number.isInteger(id) || id <= 0) {
+      throw new Error(
+        `شناسه نامعتبر در نقشه سایت: ${product.id}`
+      );
+    }
+
+    if (productIds.has(id)) {
+      throw new Error(
+        `شناسه تکراری در نقشه سایت: ${id}`
+      );
+    }
+
+    productIds.add(id);
+
+    return `
+  <url>
+    <loc>${SITE_URL}/product-${id}.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>`;
+  });
+
+  const allUrls = [
+    ...preservedUrls,
+    ...productUrls
+  ];
+
+  const output = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${allUrls.join('\n')}
+</urlset>
+`;
+
+  fs.writeFileSync(
+    sitemapPath,
+    output,
+    'utf8'
+  );
+
+  console.log(
+    `✓ Sitemap updated: ${preservedUrls.length} existing pages + ${productUrls.length} products`
+  );
+}
+
+/* ---------- اجرای اصلی ---------- */
+
 console.log('Building headers & footers...\n');
 
 const layoutPath = path.join(
@@ -873,5 +991,9 @@ getHtmlFiles(ROOT).forEach(filePath => {
 console.log('\nBuilding independent product pages...\n');
 
 buildStaticProductPages();
+
+console.log('\nUpdating sitemap...\n');
+
+updateSitemap();
 
 console.log('\nBuild completed successfully.');
