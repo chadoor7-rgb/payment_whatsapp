@@ -70,6 +70,61 @@ function getHtmlFiles(dir) {
     .map(file => path.join(dir, file));
 }
 
+/* ---------- خواندن هدر و فوتر ---------- */
+
+/*
+  دو حالت پشتیبانی می‌شود تا build هرگز به‌خاطر
+  ساختار partialها ن-death نکند:
+  1) partials/layout.html با نشانگرهای HEADER/FOOTER
+  2) partials/header.html + partials/footer.html جدا
+*/
+function loadLayoutParts() {
+  const layoutPath = path.join(PARTIALS, 'layout.html');
+  const headerPath = path.join(PARTIALS, 'header.html');
+  const footerPath = path.join(PARTIALS, 'footer.html');
+
+  if (fs.existsSync(layoutPath)) {
+    const layout = fs.readFileSync(layoutPath, 'utf8');
+
+    const headerMarker = /<!--\s*=+\s*HEADER\s*=+\s*-->/i;
+    const footerMarker = /<!--\s*=+\s*FOOTER\s*=+\s*-->/i;
+
+    const headerMatch = headerMarker.exec(layout);
+    const footerMatch = footerMarker.exec(layout);
+
+    if (headerMatch && footerMatch && footerMatch.index > headerMatch.index) {
+      const headerInner = layout
+        .slice(headerMatch.index + headerMatch[0].length, footerMatch.index)
+        .trim();
+
+      const footerInner = layout
+        .slice(footerMatch.index + footerMatch[0].length)
+        .trim();
+
+      if (headerInner && footerInner) {
+        console.log('✓ Partial source: partials/layout.html');
+        return { headerInner, footerInner };
+      }
+    }
+
+    console.log(
+      '! partials/layout.html نشانگرهای HEADER/FOOTER را ندارد؛ از header.html/footer.html استفاده می‌شود.'
+    );
+  }
+
+  if (fs.existsSync(headerPath) && fs.existsSync(footerPath)) {
+    console.log('✓ Partial source: partials/header.html + footer.html');
+    return {
+      headerInner: fs.readFileSync(headerPath, 'utf8').trim(),
+      footerInner: fs.readFileSync(footerPath, 'utf8').trim()
+    };
+  }
+
+  throw new Error(
+    'نه layout.html کامل پیدا شد نه header.html/footer.html. پوشه partials را بررسی کنید.'
+  );
+}
+
 /* ---------- درج هدر و فوتر ---------- */
 
 function inject(filePath, headerInner, footerInner) {
@@ -77,9 +132,8 @@ function inject(filePath, headerInner, footerInner) {
   const fileName = path.basename(filePath);
 
   /*
-    علامت‌گذاری لینک فعال: نقطه در نام فایل باید escape شود
-    وگرنه «contact.html» مثل «contact.htmlAnything» هم
-    match می‌شود.
+    علامت‌گذاری لینک فعال: نقطه در نام فایل escape می‌شود
+    و کلاس active بدون تکرار attribute اضافه می‌شود.
   */
   const escapedFile = fileName.replace(/\./g, '\\.');
 
@@ -87,8 +141,23 @@ function inject(filePath, headerInner, footerInner) {
     /(<nav class="main-nav"[\s\S]*?<\/nav>)/i,
     navBlock =>
       navBlock.replace(
-        new RegExp(`(<a href="${escapedFile}")`, 'i'),
-        '$1 class="active"'
+        new RegExp(`<a href="${escapedFile}"([^>]*)>`, 'i'),
+        (match, rest) => {
+          const classMatch = /class=["']([^"']*)["']/i.exec(rest);
+
+          if (classMatch) {
+            if (/(^|\s)active(\s|$)/.test(classMatch[1])) {
+              return match;
+            }
+
+            return match.replace(
+              classMatch[0],
+              `class="${classMatch[1]} active"`
+            );
+          }
+
+          return `<a href="${fileName}"${rest} class="active">`;
+        }
       )
   );
 
@@ -130,13 +199,17 @@ function inject(filePath, headerInner, footerInner) {
 /* ---------- جایگزینی محتوای اصلی قالب محصول ---------- */
 
 function replaceMainContent(html, productContent) {
+  /*
+    فقط id="content" لازم است؛ aria-live اختیاری شد تا
+    اگر در قالب نبود، build نشکند.
+  */
   const contentStart = html.search(
-    /<div\b(?=[^>]*\bid=["']content["'])(?=[^>]*\baria-live=["']polite["'])[^>]*>/i
+    /<div\b(?=[^>]*\bid=["']content["'])[^>]*>/i
   );
 
   if (contentStart === -1) {
     throw new Error(
-      'شروع محتوای اصلی در product.html پیدا نشد.'
+      'شروع محتوای اصلی در product.html پیدا نشد. یک <div id="content"> دور محتوای اصلی بگذارید.'
     );
   }
 
@@ -271,8 +344,13 @@ function createProductContent(product) {
       </div>
     `;
 
+  /*
+    مقدارها خام نگه داشته می‌شوند و فقط یک بار
+    هنگام ساخت HTML در quickSpecsHTML escape می‌شوند
+    (قبلاً دوبار escape می‌شدند).
+  */
   const quickSpecs = [
-    ['دسته‌بندی', category],
+    ['دسته‌بندی', product.category || 'محصولات'],
     ['کد محصول', String(id)],
     [
       'وضعیت قیمت',
@@ -493,6 +571,17 @@ function createInteractionScript(product) {
 
   let previousBodyOverflow = "";
 
+  function notify(message) {
+    if (
+      typeof window.chadoorShowToast === "function"
+    ) {
+      window.chadoorShowToast(message);
+      return;
+    }
+
+    alert(message);
+  }
+
   function updateCartCount() {
     if (
       typeof window.chadoorUpdateCartCount === "function"
@@ -566,9 +655,9 @@ function createInteractionScript(product) {
       );
 
       updateCartCount();
-      alert("محصول به سبد خرید اضافه شد.");
+      notify("محصول به سبد خرید اضافه شد.");
     } catch (error) {
-      alert("ذخیره سبد خرید انجام نشد.");
+      notify("ذخیره سبد خرید انجام نشد.");
     }
   }
 
@@ -967,43 +1056,13 @@ function updateSitemap() {
 
 console.log('Building headers & footers...\n');
 
-const layoutPath = path.join(
-  PARTIALS,
-  'layout.html'
-);
-
-if (!fs.existsSync(layoutPath)) {
-  throw new Error(
-    'فایل partials/layout.html پیدا نشد.'
-  );
-}
-
-const layout = fs.readFileSync(
-  layoutPath,
-  'utf8'
-);
-
-const layoutParts = layout.split(
-  '<!-- ===== FOOTER ===== -->'
-);
-
-if (layoutParts.length < 2) {
-  throw new Error(
-    'ساختار فایل partials/layout.html معتبر نیست.'
-  );
-}
-
-const headerInner = layoutParts[0]
-  .replace('<!-- ===== HEADER ===== -->', '')
-  .trim();
-
-const footerInner = layoutParts[1].trim();
+const layoutParts = loadLayoutParts();
 
 getHtmlFiles(ROOT).forEach(filePath => {
   inject(
     filePath,
-    headerInner,
-    footerInner
+    layoutParts.headerInner,
+    layoutParts.footerInner
   );
 });
 
