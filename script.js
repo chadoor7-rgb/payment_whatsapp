@@ -541,7 +541,7 @@
       "https://wa.me/" + WA_NUMBER +
       "?text=" +
       encodeURIComponent(
-        "سلام، درباره محصول «" + name +
+        "درود، درباره محصول «" + name +
         "» با شناسه " + numericId +
         " اطلاعات می‌خواستم."
       );
@@ -560,7 +560,7 @@
 
     article.innerHTML = `
       <a
-        href="product.html?id=${id}"
+       href="product-${id}.html"
         class="product-image-link"
         aria-label="مشاهده ${esc(name)}"
       >
@@ -582,7 +582,7 @@
 
         <h3>
           <a
-            href="product.html?id=${id}"
+            href="product-${id}.html"
             class="product-title-link"
           >
             ${esc(name)}
@@ -598,7 +598,7 @@
         <div class="product-actions">
 
           <a
-            href="product.html?id=${id}"
+            href="product-${id}.html"
             class="product-details-btn"
           >
             جزئیات محصول
