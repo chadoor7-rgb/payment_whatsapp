@@ -5,7 +5,6 @@ const path = require('path');
 const ROOT = __dirname;
 const PARTIALS = path.join(ROOT, 'partials');
 
-const PRODUCT_ID = 17;
 const SITE_URL = 'https://chadooor.ir';
 const WA_NUMBER = '989118031241';
 
@@ -15,6 +14,20 @@ const SKIP = new Set([
   'layout.html',
   'card.html'
 ]);
+
+function escapeHTML(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  })[char]);
+}
+
+function formatPrice(value) {
+  return Number(value).toLocaleString('fa-IR');
+}
 
 function getHtmlFiles(dir) {
   return fs.readdirSync(dir)
@@ -73,20 +86,6 @@ function inject(filePath, headerInner, footerInner) {
   console.log('✓ Header/Footer:', fileName);
 }
 
-function escapeHTML(value) {
-  return String(value == null ? '' : value).replace(/[&<>"']/g, char => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#039;'
-  })[char]);
-}
-
-function formatPrice(value) {
-  return Number(value).toLocaleString('fa-IR');
-}
-
 function replaceMainContent(html, productContent) {
   const contentStart = html.search(
     /<div\b(?=[^>]*\bid=["']content["'])(?=[^>]*\baria-live=["']polite["'])[^>]*>/i
@@ -139,131 +138,23 @@ function replaceMainContent(html, productContent) {
   );
 }
 
-function buildStaticProductPage() {
-  const productsPath = path.join(ROOT, 'products.json');
-  const templatePath = path.join(ROOT, 'product.html');
-  const outputPath = path.join(
-    ROOT,
-    `product-${PRODUCT_ID}.html`
-  );
-
-  if (!fs.existsSync(productsPath)) {
-    throw new Error('فایل products.json پیدا نشد.');
-  }
-
-  if (!fs.existsSync(templatePath)) {
-    throw new Error('فایل product.html پیدا نشد.');
-  }
-
-  const products = JSON.parse(
-    fs.readFileSync(productsPath, 'utf8')
-  );
-
-  if (!Array.isArray(products)) {
-    throw new Error(
-      'ساختار products.json معتبر نیست.'
-    );
-  }
-
-  const product = products.find(
-    item => Number(item.id) === PRODUCT_ID
-  );
-
-  if (!product) {
-    throw new Error(
-      `محصول شماره ${PRODUCT_ID} در products.json پیدا نشد.`
-    );
-  }
-
-  let html = fs.readFileSync(templatePath, 'utf8');
-
-  const name = escapeHTML(product.name);
-  const category = escapeHTML(
-    product.category || 'محصولات'
-  );
-
-  const description = escapeHTML(
-    product.description ||
-    'برای دریافت اطلاعات بیشتر درباره این محصول با چادردوزی جزیره J.A.T تماس بگیرید.'
-  );
-
-  const image = escapeHTML(product.image || '');
-  const price = Number(product.price) || 0;
-
-  const canonical =
-    `${SITE_URL}/product-${PRODUCT_ID}.html`;
-
-  const metaDescription = escapeHTML(
-    `${product.name} | ${
-      product.description ||
-      'مشاهده مشخصات و قیمت محصول در چادردوزی جزیره J.A.T.'
-    }`
-      .replace(/\s+/g, ' ')
-      .slice(0, 155)
-  );
-
-  const whatsappMessage = encodeURIComponent(
-    `درود، درباره محصول «${product.name}» با کد ${PRODUCT_ID} اطلاعات و قیمت می‌خواهم.`
-  );
-
-  const whatsappLink =
-    `https://wa.me/${WA_NUMBER}?text=${whatsappMessage}`;
-
-  const imageURL = product.image
-    ? new URL(product.image, `${SITE_URL}/`).href
-    : '';
-
-  // عنوان اختصاصی
-  html = html.replace(
-    /<title>[\s\S]*?<\/title>/i,
-    `<title>${name} | چادردوزی جزیره J.A.T</title>`
-  );
-
-  // توضیحات اختصاصی
-  if (/<meta\s+name=["']description["']/i.test(html)) {
-    html = html.replace(
-      /<meta\s+name=["']description["'][^>]*>/i,
-      `<meta name="description" content="${metaDescription}">`
-    );
-  } else {
-    html = html.replace(
-      '</head>',
-      `<meta name="description" content="${metaDescription}">\n</head>`
-    );
-  }
-
-  // حذف canonicalهای قبلی
-  html = html.replace(
-    /<link\b[^>]*rel=["']canonical["'][^>]*>\s*/gi,
-    ''
-  );
-
-  // درج canonical مستقل
-  html = html.replace(
-    '</head>',
-    `<link rel="canonical" href="${canonical}">\n</head>`
-  );
-
-  // حذف اسکریپت قدیمی تغییر canonical براساس query
-  html = html.replace(
-    /<script>\s*\(function\s*\(\)\s*\{\s*var params = new URLSearchParams\(window\.location\.search\);[\s\S]*?<\/script>/i,
-    ''
-  );
-
-  // اطلاعات ساختاریافته محصول
+function createProductSchema(product, canonical, imageURL, price) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
     description: product.description || '',
-    sku: String(PRODUCT_ID),
-    image: imageURL || undefined,
+    sku: String(product.id),
     brand: {
       '@type': 'Brand',
       name: 'چادردوزی جزیره J.A.T'
     },
     url: canonical
   };
+
+  if (imageURL) {
+    schema.image = imageURL;
+  }
 
   if (price > 0) {
     schema.offers = {
@@ -275,15 +166,29 @@ function buildStaticProductPage() {
     };
   }
 
-  const schemaHTML =
-    `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`;
+  return `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`;
+}
 
-  html = html.replace(
-    '</head>',
-    `${schemaHTML}\n</head>`
+function createProductContent(product) {
+  const id = Number(product.id);
+  const name = escapeHTML(product.name);
+  const category = escapeHTML(product.category || 'محصولات');
+
+  const description = escapeHTML(
+    product.description ||
+    'برای دریافت اطلاعات بیشتر درباره این محصول با چادردوزی جزیره J.A.T تماس بگیرید.'
   );
 
-  // قیمت محصول
+  const image = escapeHTML(product.image || '');
+  const price = Number(product.price) || 0;
+
+  const whatsappMessage = encodeURIComponent(
+    `درود، درباره محصول «${product.name}» با کد ${id} اطلاعات و قیمت می‌خواهم.`
+  );
+
+  const whatsappLink =
+    `https://wa.me/${WA_NUMBER}?text=${whatsappMessage}`;
+
   const priceHTML = price > 0
     ? `
       <div class="product-price">
@@ -302,7 +207,6 @@ function buildStaticProductPage() {
       </div>
     `;
 
-  // تصویر محصول
   const imageHTML = image
     ? `
       <img id="mainProductImage"
@@ -320,10 +224,9 @@ function buildStaticProductPage() {
       </div>
     `;
 
-  // مشخصات سریع
   const quickSpecs = [
     ['دسته‌بندی', category],
-    ['کد محصول', String(PRODUCT_ID)],
+    ['کد محصول', String(id)],
     [
       'وضعیت قیمت',
       price > 0 ? 'قیمت درج‌شده' : 'نیازمند استعلام'
@@ -343,11 +246,10 @@ function buildStaticProductPage() {
     </div>
   `).join('');
 
-  // جدول مشخصات
   const specificationRows = [
     ['نام محصول', product.name],
     ['دسته‌بندی', product.category || '—'],
-    ['کد محصول', String(PRODUCT_ID)],
+    ['کد محصول', String(id)],
     [
       'قیمت',
       price > 0
@@ -363,8 +265,7 @@ function buildStaticProductPage() {
     </tr>
   `).join('');
 
-  // محتوای مستقل محصول
-  const productContent = `
+  return `
     <section class="product-main">
       <div class="product-gallery">
         <div class="gallery-stage"
@@ -386,7 +287,7 @@ function buildStaticProductPage() {
         <h1>${name}</h1>
 
         <div class="product-code">
-          کد محصول: ${PRODUCT_ID}
+          کد محصول: ${id}
         </div>
 
         <div class="product-price-box">
@@ -500,17 +401,19 @@ function buildStaticProductPage() {
       </div>
     </section>
   `;
+}
 
-  html = replaceMainContent(html, productContent);
+function createInteractionScript(product) {
+  const id = Number(product.id);
+  const price = Number(product.price) || 0;
 
-  // اسکریپت تعاملات صفحه
-  const interactionScript = `
+  return `
 <script>
 (function () {
   "use strict";
 
   const product = {
-    id: ${PRODUCT_ID},
+    id: ${id},
     name: ${JSON.stringify(product.name)},
     price: ${price},
     image: ${JSON.stringify(product.image || '')}
@@ -583,9 +486,7 @@ function buildStaticProductPage() {
         localStorage.getItem("chadoor_cart") || "[]"
       );
 
-      if (!Array.isArray(cart)) {
-        cart = [];
-      }
+      if (!Array.isArray(cart)) cart = [];
     } catch (error) {
       cart = [];
     }
@@ -644,9 +545,7 @@ function buildStaticProductPage() {
   }
 
   function closeLightbox() {
-    if (!lightbox || !lightboxImage) {
-      return;
-    }
+    if (!lightbox || !lightboxImage) return;
 
     lightbox.classList.remove("open");
     lightbox.setAttribute("aria-hidden", "true");
@@ -754,30 +653,177 @@ function buildStaticProductPage() {
   updateCartCount();
 })();
 </script>`;
+}
 
-  // جایگزینی اسکریپت قدیمی محصول
-  const scriptRegex =
-    /(<script\s+src=["']script\.js["']\s+defer><\/script>)\s*<script>[\s\S]*?<\/script>(\s*<\/body>)/i;
+function buildStaticProductPages() {
+  const productsPath = path.join(ROOT, 'products.json');
+  const templatePath = path.join(ROOT, 'product.html');
 
-  if (!scriptRegex.test(html)) {
+  if (!fs.existsSync(productsPath)) {
+    throw new Error('فایل products.json پیدا نشد.');
+  }
+
+  if (!fs.existsSync(templatePath)) {
+    throw new Error('فایل product.html پیدا نشد.');
+  }
+
+  const products = JSON.parse(
+    fs.readFileSync(productsPath, 'utf8')
+  );
+
+  if (!Array.isArray(products) || products.length === 0) {
     throw new Error(
-      'اسکریپت انتهایی product.html پیدا نشد. ساختار script.js و اسکریپت بعد از آن را بررسی کنید.'
+      'فهرست محصولات خالی یا نامعتبر است.'
     );
   }
 
-  html = html.replace(
-    scriptRegex,
-    `$1\n${interactionScript}\n$2`
-  );
-
-  fs.writeFileSync(
-    outputPath,
-    html,
+  const template = fs.readFileSync(
+    templatePath,
     'utf8'
   );
 
+  const builtIds = new Set();
+
+  console.log(`تعداد محصولات: ${products.length}\n`);
+
+  for (const product of products) {
+    const id = Number(product.id);
+
+    if (!Number.isInteger(id) || id <= 0) {
+      throw new Error(
+        `شناسه محصول معتبر نیست: ${JSON.stringify(product.id)}`
+      );
+    }
+
+    if (builtIds.has(id)) {
+      throw new Error(
+        `شناسه محصول تکراری است: ${id}`
+      );
+    }
+
+    if (!product.name) {
+      throw new Error(
+        `نام محصول شماره ${id} خالی است.`
+      );
+    }
+
+    builtIds.add(id);
+
+    let html = template;
+
+    const canonical =
+      `${SITE_URL}/product-${id}.html`;
+
+    const name = escapeHTML(product.name);
+
+    const metaDescription = escapeHTML(
+      `${product.name} | ${
+        product.description ||
+        'مشاهده مشخصات و قیمت محصول در چادردوزی جزیره J.A.T.'
+      }`
+        .replace(/\s+/g, ' ')
+        .slice(0, 155)
+    );
+
+    const imageURL = product.image
+      ? new URL(product.image, `${SITE_URL}/`).href
+      : '';
+
+    const price = Number(product.price) || 0;
+
+    // عنوان اختصاصی
+    html = html.replace(
+      /<title>[\s\S]*?<\/title>/i,
+      `<title>${name} | چادردوزی جزیره J.A.T</title>`
+    );
+
+    // توضیحات متا
+    if (/<meta\s+name=["']description["']/i.test(html)) {
+      html = html.replace(
+        /<meta\s+name=["']description["'][^>]*>/i,
+        `<meta name="description" content="${metaDescription}">`
+      );
+    } else {
+      html = html.replace(
+        '</head>',
+        `<meta name="description" content="${metaDescription}">\n</head>`
+      );
+    }
+
+    // حذف canonicalهای قبلی
+    html = html.replace(
+      /<link\b[^>]*rel=["']canonical["'][^>]*>\s*/gi,
+      ''
+    );
+
+    // حذف اسکریپت قدیمی query canonical
+    html = html.replace(
+      /<script>\s*\(function\s*\(\)\s*\{\s*var params = new URLSearchParams\(window\.location\.search\);[\s\S]*?<\/script>/i,
+      ''
+    );
+
+    // درج canonical اختصاصی
+    html = html.replace(
+      '</head>',
+      `<link rel="canonical" href="${canonical}">\n</head>`
+    );
+
+    // Schema محصول
+    const schemaHTML = createProductSchema(
+      product,
+      canonical,
+      imageURL,
+      price
+    );
+
+    html = html.replace(
+      '</head>',
+      `${schemaHTML}\n</head>`
+    );
+
+    // محتوای استاتیک
+    const productContent =
+      createProductContent(product);
+
+    html = replaceMainContent(
+      html,
+      productContent
+    );
+
+    // جایگزینی اسکریپت محصول
+    const interactionScript =
+      createInteractionScript(product);
+
+    const scriptRegex =
+      /(<script\s+src=["']script\.js["']\s+defer><\/script>)\s*<script>[\s\S]*?<\/script>(\s*<\/body>)/i;
+
+    if (!scriptRegex.test(html)) {
+      throw new Error(
+        `ساختار اسکریپت انتهایی در product.html برای محصول ${id} پیدا نشد.`
+      );
+    }
+
+    html = html.replace(
+      scriptRegex,
+      `$1\n${interactionScript}\n$2`
+    );
+
+    const outputPath = path.join(
+      ROOT,
+      `product-${id}.html`
+    );
+
+    fs.writeFileSync(
+      outputPath,
+      html,
+      'utf8'
+    );
+
+    console.log(`✓ product-${id}.html ساخته شد.`);
+  }
+
   console.log(
-    `✓ صفحه مستقل محصول ساخته شد: product-${PRODUCT_ID}.html`
+    `\nتعداد صفحات مستقل ساخته‌شده: ${builtIds.size}`
   );
 }
 
@@ -824,8 +870,8 @@ getHtmlFiles(ROOT).forEach(filePath => {
   );
 });
 
-console.log('\nBuilding independent product page...\n');
+console.log('\nBuilding independent product pages...\n');
 
-buildStaticProductPage();
+buildStaticProductPages();
 
 console.log('\nBuild completed successfully.');
