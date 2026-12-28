@@ -1,12 +1,10 @@
+
 User-agent: *
 Allow: /
 
-# صفحات و فایل‌های غیرضروری
+# صفحات غیرضروری برای ایندکس
 Disallow: /cart.html
 Disallow: /checkout.html
-Disallow: /*.json$
-Disallow: /script.js
-Disallow: /styles.css
 
 # نقشه سایت
 Sitemap: https://chadooor.ir/sitemap.xml
