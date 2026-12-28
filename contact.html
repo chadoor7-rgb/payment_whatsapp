@@ -51,8 +51,11 @@
       font-family: Vazirmatn, Tahoma, sans-serif;
     }
 
-    .skip-link{position:absolute;right:-9999px;top:0;background:#0284c7;color:#fff;padding:10px 16px;border-radius:0 0 8px 8px;z-index:9999}
-    .skip-link:focus{right:0}
+    /*
+      skip-link و availability-badge از styles.css سراسری می‌آیند؛
+      اینجا دیگر تعریف تکراری ندارند.
+    */
+
     .header-phone{display:inline-flex;align-items:center;gap:6px;font-weight:700;text-decoration:none;white-space:nowrap;color:inherit}
     @media (max-width:640px){.header-phone{display:none}}
 
@@ -62,17 +65,24 @@
       padding: 2rem 1rem 4rem;
     }
 
-    .page-hero {
+    /*
+      نام کلاس از page-hero به contact-hero تغییر کرد، چون
+      .page-hero در styles.css سراسری، hero گرادیانی تیره با
+      متن سفید است و با این صفحه تداخل داشت (p خاکستری روی
+      زمینه تیره).
+    */
+    .contact-hero {
       text-align: center;
       margin-bottom: 3rem;
     }
 
-    .page-hero h1 {
+    .contact-hero h1 {
       font-size: 2rem;
       margin-bottom: .8rem;
+      color: var(--primary, #0b3d2e);
     }
 
-    .page-hero p {
+    .contact-hero p {
       color: #64748b;
       font-size: 1.1rem;
     }
@@ -130,14 +140,8 @@
       text-decoration: underline;
     }
 
-    /* وضعیت باز/بسته بودن */
-    .open-status {
-      display: inline-block;
-      margin-top: .4rem;
-      font-size: .9rem;
-      font-weight: 600;
-      color: #64748b;
-    }
+    /* وضعیت باز/بسته بودن — فقط رنگ‌های وضعیت؛
+       استایل نشان (pill) از styles.css می‌آید */
     .open-status.is-open { color: #15803d; }
     .open-status.is-closed { color: #b45309; }
 
@@ -584,7 +588,7 @@
 
 <main class="contact-page" id="main">
 
-  <section class="page-hero">
+  <section class="contact-hero">
     <h1>ثبت سفارش و تماس با ما</h1>
     <p>تولید و توزیع انواع چادر مسافرتی، برزنت، سایبان، فایبر، آلاچیق و چادر کامیون</p>
   </section>
@@ -748,18 +752,27 @@
   <section class="map-section">
     <h2>موقعیت کارگاه روی نقشه</h2>
 
- <div class="map-container">
-  <iframe
-    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2840.284638769595!2d52.35719792481544!3d36.37106569177363!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8fbf0008b25807%3A0x6723df08267da926!2z2obYp9iv2LHYr9mI2LLbjCDYrNiy24zYsdmH!5e1!3m2!1sfa!2snl!4v1798470263765!5m2!1sfa!2snl"
-    width="600"
-    height="450"
-    style="border:0;"
-    allowfullscreen
-    loading="lazy"
-    referrerpolicy="strict-origin-when-cross-origin"
-    title="موقعیت کارگاه چادردوزی جزیره در آمل">
-  </iframe>
- </div>
+    <div class="map-container">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2840.284638769595!2d52.35719792481544!3d36.37106569177363!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8fbf0008b25807%3A0x6723df08267da926!2z2obYp9iv2LHYr9mI2LLbjCDYrNiy24zYsdmH!5e1!3m2!1sfa!2snl!4v1798470263765!5m2!1sfa!2snl"
+        width="600"
+        height="450"
+        style="border:0;"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        title="موقعیت کارگاه چادردوزی جزیره در آمل">
+      </iframe>
+    </div>
+
+    <div class="map-actions">
+      <a href="https://maps.app.goo.gl/tmTA6vygLnNnsPhe6" target="_blank" rel="noopener">
+        🧭 مسیریابی تا کارگاه
+      </a>
+      <a href="https://www.neshan.org/maps/search/%DA%86%D8%A7%D8%AF%D8%B1%D8%AF%D9%88%D8%B2%DB%8C%20%D8%AC%D8%B2%DB%8C%D8%B1%D9%87" target="_blank" rel="noopener">
+        نمایش در نشان
+      </a>
+    </div>
   </section>
 
   <!-- بخش نظرات مشتریان -->
@@ -834,26 +847,26 @@
         <form id="customerReviewForm">
           <div class="form-group">
             <label for="reviewCustomerName">نام شما *</label>
-            <input id="reviewCustomerName" type="text"
+            <input id="reviewCustomerName" type="text" name="name"
               autocomplete="name"
               maxlength="80" placeholder="نام خود را وارد کنید" required>
           </div>
 
           <div class="form-group">
             <label for="reviewCity">شهر</label>
-            <input id="reviewCity" type="text"
+            <input id="reviewCity" type="text" name="city"
               maxlength="60" placeholder="مثلاً آمل">
           </div>
 
           <div class="form-group">
             <label for="reviewProduct">محصول یا خدمت</label>
-            <input id="reviewProduct" type="text"
+            <input id="reviewProduct" type="text" name="product"
               maxlength="100" placeholder="مثلاً چادر مسافرتی یا تعمیر چادر">
           </div>
 
           <div class="form-group">
             <label for="reviewRating">امتیاز شما *</label>
-            <select id="reviewRating" required>
+            <select id="reviewRating" name="rating" required>
               <option value="5">★★★★★ عالی - ۵ ستاره</option>
               <option value="4">★★★★☆ خوب - ۴ ستاره</option>
               <option value="3">★★★☆☆ متوسط - ۳ ستاره</option>
@@ -864,7 +877,7 @@
 
           <div class="form-group">
             <label for="reviewText">متن نظر شما *</label>
-            <textarea id="reviewText" rows="5" maxlength="1500"
+            <textarea id="reviewText" name="review" rows="5" maxlength="1500"
               placeholder="تجربه خود از خرید یا خدمات ما را بنویسید..."
               required></textarea>
           </div>
@@ -902,8 +915,8 @@
 <footer class="site-footer">
   <div class="footer-top">
     <a href="index.html" class="brand" style="color:white;">
-      <img src="images/favicon.svg" alt="لوگوی چادردوزی جزیره" width="44" height="44"
-           loading="lazy" decoding="async">
+      <img src="images/favicon.svg" alt="لوگوی چادردوزی جزیره" class="brand-logo"
+           width="44" height="44" loading="lazy" decoding="async">
       <span>چادردوزی جزیره J.A.T</span>
     </a>
     <p class="footer-slogan">برای هر مسیر، یک پناه مطمئن.</p>
