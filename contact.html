@@ -4,18 +4,57 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>تماس و ثبت سفارش | چادردوزی جزیره آمل</title>
-<meta name="description" content="ثبت سفارش چادر مسافرتی و برزنتی، مشاوره رایگان و تماس با چادردوزی جزیره در آمل. واتساپ و تماس: ۰۹۱۱۸۰۳۱۲۴۱">
+  <title>تماس و ثبت سفارش | چادردوزی جزیره آمل</title>
+  <meta name="description" content="ثبت سفارش چادر مسافرتی و برزنتی، مشاوره رایگان و تماس با چادردوزی جزیره در آمل. واتساپ و تماس: ۰۹۱۱۸۰۳۱۲۴۱">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://chadooor.ir/contact.html">
-  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+  <!-- Favicon -->
+  <link rel="icon" href="images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="چادردوزی جزیره">
+  <meta property="og:title" content="تماس و ثبت سفارش | چادردوزی جزیره آمل">
+  <meta property="og:description" content="ثبت سفارش چادر مسافرتی و برزنتی، مشاوره رایگان و تماس با چادردوزی جزیره در آمل.">
+  <meta property="og:url" content="https://chadooor.ir/contact.html">
+  <meta property="og:image" content="https://chadooor.ir/images/hero-main.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="700">
+  <meta property="og:image:alt" content="چادر مسافرتی و برزنتی تولید چادردوزی جزیره آمل">
+  <meta property="og:locale" content="fa_IR">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="تماس و ثبت سفارش | چادردوزی جزیره آمل">
+  <meta name="twitter:description" content="ثبت سفارش چادر مسافرتی و برزنتی و مشاوره رایگان در آمل.">
+  <meta name="twitter:image" content="https://chadooor.ir/images/hero-main.webp">
+
+  <!-- فونت محلی (پیشنهادی). اگر فایل‌ها را در پوشه fonts نگذاشته‌اید، خط زیر را از حالت کامنت خارج کنید:
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  -->
+  <style>
+    @font-face{font-family:Vazirmatn;src:url("fonts/Vazirmatn-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+    @font-face{font-family:Vazirmatn;src:url("fonts/Vazirmatn-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+    @font-face{font-family:Vazirmatn;src:url("fonts/Vazirmatn-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+    @font-face{font-family:Vazirmatn;src:url("fonts/Vazirmatn-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+    @font-face{font-family:Vazirmatn;src:url("fonts/Vazirmatn-ExtraBold.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+  </style>
   <link rel="stylesheet" href="styles.css">
-  <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     body {
-      font-family: Estedad, Tahoma, sans-serif;
+      font-family: Vazirmatn, Tahoma, sans-serif;
     }
+
+    .skip-link{position:absolute;right:-9999px;top:0;background:#0284c7;color:#fff;padding:10px 16px;border-radius:0 0 8px 8px;z-index:9999}
+    .skip-link:focus{right:0}
+    .header-phone{display:inline-flex;align-items:center;gap:6px;font-weight:700;text-decoration:none;white-space:nowrap;color:inherit}
+    @media (max-width:640px){.header-phone{display:none}}
 
     .contact-page {
       max-width: 1000px;
@@ -85,7 +124,6 @@
       color: #0d9488;
       text-decoration: none;
       display: inline-block;
-      margin-left: 8px;
     }
 
     .info-item a:hover {
@@ -443,19 +481,28 @@
       text-decoration: none;
       font-weight: 500;
     }
+
+    /* فیلد ضداسپم (honeypot) — از دید کاربر پنهان است */
+    .hp-field {
+      position: absolute;
+      right: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
   </style>
-  <link rel="canonical" href="https://chadooor.ir/contact.html">
 </head>
 
 <body>
+<a href="#main" class="skip-link">رفتن به محتوای اصلی</a>
 
-  <!-- HEADER -->
+<!-- HEADER -->
 <header class="site-header sticky-header">
   <a href="index.html" class="brand">
     <img src="images/favicon.svg" alt="لوگو چادردوزی جزیره" class="brand-logo" width="44" height="44">
     <span>چادردوزی جزیره J.A.T</span>
   </a>
-  <nav class="main-nav" aria-label="منوی اصلی">
+  <nav class="main-nav" id="main-nav" aria-label="منوی اصلی">
     <a href="products.html">محصولات</a>
     <a href="tolid-chador.html">تولید</a>
     <a href="shop.html">فروشگاه</a>
@@ -463,17 +510,17 @@
     <a href="gallery.html">گالری</a>
     <a href="about.html">درباره ما</a>
     <a href="blog.html">مجله سفر</a>
-    <a href="privacy.html">حریم خصوصی</a>
+    <a href="contact.html">تماس</a>
   </nav>
   <div class="header-actions">
+    <a class="header-phone" href="tel:+989118031241" aria-label="تماس تلفنی: ۰۹۱۱۸۰۳۱۲۴۱">📞 ۰۹۱۱۸۰۳۱۲۴۱</a>
     <a class="cart-link" href="cart.html" aria-label="سبد خرید">🛒 <span id="cartCount">0</span></a>
     <a href="contact.html" class="btn btn-primary btn-sm">ثبت سفارش</a>
   </div>
-  <button class="menu-toggle" aria-label="منو" aria-expanded="false">☰</button>
+  <button class="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="main-nav">☰</button>
 </header>
 
-
-<main class="contact-page">
+<main class="contact-page" id="main">
 
   <section class="page-hero">
     <h1>ثبت سفارش و تماس با ما</h1>
@@ -489,9 +536,11 @@
         <div class="icon">📱</div>
         <div>
           <strong>واتساپ و تماس</strong>
-          <a href="https://wa.me/989118031241" target="_blank" rel="noopener">989118031241</a>
+          <a href="tel:+989118031241">۰۹۱۱۸۰۳۱۲۴۱</a>
           <br>
-          <a href="https://wa.me/989158017134" target="_blank" rel="noopener">989158017134</a>
+          <a href="tel:+989158017134">۰۹۱۵۸۰۱۷۱۳۴</a>
+          <br>
+          <a href="https://wa.me/989118031241" target="_blank" rel="noopener">گفتگو در واتساپ</a>
         </div>
       </div>
 
@@ -520,7 +569,7 @@
         <div class="icon">⏰</div>
         <div>
           <strong>ساعات پاسخگویی</strong>
-          <span>همه‌روزه از 8 صبح تا 22 شب</span>
+          <span>همه‌روزه از ۸ صبح تا ۱۰ شب</span>
         </div>
       </div>
 
@@ -528,7 +577,7 @@
         <a href="https://wa.me/989118031241" target="_blank" rel="noopener" class="social-btn btn-whatsapp">گفتگو در واتساپ</a>
         <a href="https://instagram.com/chadoor_" target="_blank" rel="noopener" class="social-btn btn-instagram">اینستاگرام @chadoor_</a>
         <a href="https://instagram.com/chadortent.ir" target="_blank" rel="noopener" class="social-btn btn-instagram">اینستاگرام @chadortent.ir</a>
-        <a href="https://t.me/gattent" target="_blank" rel="noopener" class="social-btn btn-telegram">تلگرام</a>
+        <a href="https://t.me/GATTENT" target="_blank" rel="noopener" class="social-btn btn-telegram">تلگرام</a>
         <a href="https://youtube.com/@chadoortent" target="_blank" rel="noopener" class="social-btn btn-youtube">یوتیوب</a>
         <a href="https://linktr.ee/chadoor" target="_blank" rel="noopener" class="social-btn btn-linktree">لینک‌تری (همه لینک‌ها)</a>
       </div>
@@ -548,8 +597,8 @@
         <div class="form-group">
           <label for="phone">شماره موبایل *</label>
           <input type="tel" id="phone" name="phone"
-            placeholder="09118031241" required>
-          <div class="error-text">شماره موبایل معتبر وارد کنید (مثال: 09118031241)</div>
+            placeholder="۰۹۱۱۸۰۳۱۲۴۱" required>
+          <div class="error-text">شماره موبایل معتبر وارد کنید (مثال: ۰۹۱۱۸۰۳۱۲۴۱)</div>
         </div>
 
         <div class="form-group">
@@ -590,7 +639,7 @@
 
     <div class="map-container">
       <iframe
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2852.833919279709!2d52.357197924653825!3d36.37106137237263!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8fbf0008b25807%3A0x6723df08267da926!2z2obYp9iv2LHYr9mI2LLbjCDYrNiy24zYsdmH!5e1!3m2!1sfa!2sus!4v1788615803329!5m2!1sfa!2sus"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2852.833919279709!2d52.357197924653825!3d36.37106137237263!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8fbf0008b25807%3A0x6723df08267da926!2z2obYp9iv2LHYr9mI2LLbjCDYrN21Ys24zNix2YHZhIU!5e1!3m2!1sfa!2sus!4v1788615803329!5m2!1sfa!2sus"
         width="600" height="450"
         style="border:0;"
         allowfullscreen
@@ -606,139 +655,147 @@
     </div>
   </section>
 
+  <!-- بخش نظرات مشتریان -->
+  <section class="testimonials-section">
+    <div class="testimonials-inner">
+
+      <div class="testimonials-heading">
+        <h2>نظر مشتریان ما</h2>
+        <p>تجربه واقعی کسانی که از چادردوزی جزیره خرید یا تعمیر کرده‌اند</p>
+      </div>
+
+      <!-- نظرات ثابت (برای موتورهای جست‌وجو همیشه در HTML هستند) -->
+      <div class="static-testimonials">
+
+        <article class="static-review">
+          <div class="stars">★★★★★</div>
+          <p>«چادر ۸ نفره برزنتی سفارش دادم. دوخت خیلی تمیز و محکم بود. از آمل تا شیراز کاملاً سالم رسید. کیفیت عالی.»</p>
+          <strong>امیر — شیراز (۰۹۱۷***۷۴۸۶)</strong>
+          <div>خریدار چادر برزنتی</div>
+        </article>
+
+        <article class="static-review">
+          <div class="stars">★★★★★</div>
+          <p>«چادرم از چند جا پاره شده بود. تعمیر کردن و مثل روز اول شد. قیمت هم منصفانه بود. پیشنهاد می‌کنم.»</p>
+          <strong>فرحناز — تهران (۰۹۳۵***۶۳۵۸)</strong>
+          <div>خدمات تعمیر چادر</div>
+        </article>
+
+        <article class="static-review">
+          <div class="stars">★★★★★</div>
+          <p>«چادر کودک طرح سگ سفارش دادم. خیلی قشنگ و محکم بود. دخترم عاشقش شد. ارسال هم سریع انجام شد.»</p>
+          <strong>آرش — ساری (۰۹۱۱***۱۲۴۱)</strong>
+          <div>خریدار چادر کودک</div>
+        </article>
+
+        <article class="static-review">
+          <div class="stars">★★★★★</div>
+          <p>«برای باغ‌مون چادر برزنتی سفارشی دوختن. دقیقاً همون ابعادی که می‌خواستیم. کار تمیز و حرفه‌ای.»</p>
+          <strong>کوروش — آمل (۰۹۳۰***۲۰۰۴)</strong>
+          <div>سفارش سفارشی</div>
+        </article>
+
+        <blockquote class="testimonial-featured">
+          <div class="testimonial-badge">تجربه خرید عمده</div>
+          <div class="testimonial-stars">★★★★★</div>
+          <p>
+            «خرید چادر مسافرتی به‌صورت عمده در سایزهای مختلف کودک، نوجوان،
+            ۴ نفره، ۶ نفره، ۸ نفره و ۱۲ نفره داشتیم؛ در مجموع حدود ۲۷۵ عدد.
+            همه چادرها عالی بودند. از تیم J.A.T چادردوزی جزیره بابت کیفیت
+            محصولات و پیگیری خوبشان تشکر می‌کنیم. این اولین خرید ما بود و
+            حالا مشتری همیشگی این مجموعه شده‌ایم.»
+          </p>
+          <cite style="display:block;margin-top:14px;font-weight:700;color:#1a3c34;">
+            اشکان — ارومیه (۰۹۴****۰۴۳۰)<br>
+            سفارش عمده حدود ۲۷۵ عدد
+          </cite>
+        </blockquote>
+
+      </div>
+
+      <!-- نظرات تأییدشده از پایگاه داده -->
+      <h3 style="text-align:center;margin:45px 0 20px;color:#1a3c34;">نظرات ثبت‌شده مشتریان</h3>
+      <div id="approvedReviews" class="approved-reviews" aria-live="polite">
+        <p class="review-loading">در حال دریافت نظرات مشتریان...</p>
+      </div>
+
+      <!-- فرم ثبت نظر مشتری -->
+      <div class="customer-review-form">
+        <h3>تجربه خرید یا تعمیر خود را ثبت کنید</h3>
+        <p>نظر شما پس از بررسی و تأیید مدیریت در سایت نمایش داده می‌شود.</p>
+
+        <form id="customerReviewForm">
+          <div class="form-group">
+            <label for="reviewCustomerName">نام شما *</label>
+            <input id="reviewCustomerName" type="text"
+              maxlength="80" placeholder="نام خود را وارد کنید" required>
+          </div>
+
+          <div class="form-group">
+            <label for="reviewCity">شهر</label>
+            <input id="reviewCity" type="text"
+              maxlength="60" placeholder="مثلاً آمل">
+          </div>
+
+          <div class="form-group">
+            <label for="reviewProduct">محصول یا خدمت</label>
+            <input id="reviewProduct" type="text"
+              maxlength="100" placeholder="مثلاً چادر مسافرتی یا تعمیر چادر">
+          </div>
+
+          <div class="form-group">
+            <label for="reviewRating">امتیاز شما *</label>
+            <select id="reviewRating" required>
+              <option value="5">★★★★★ عالی - ۵ ستاره</option>
+              <option value="4">★★★★☆ خوب - ۴ ستاره</option>
+              <option value="3">★★★☆☆ متوسط - ۳ ستاره</option>
+              <option value="2">★★☆☆☆ ضعیف - ۲ ستاره</option>
+              <option value="1">★☆☆☆☆ خیلی ضعیف - ۱ ستاره</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="reviewText">متن نظر شما *</label>
+            <textarea id="reviewText" rows="5" maxlength="1500"
+              placeholder="تجربه خود از خرید یا خدمات ما را بنویسید..."
+              required></textarea>
+          </div>
+
+          <!-- honeypot ضداسپم -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="reviewWebsite">وب‌سایت</label>
+            <input type="text" id="reviewWebsite" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button type="submit" class="submit-btn" id="reviewSubmitBtn">
+            ثبت نظر برای بررسی
+          </button>
+
+          <p id="reviewResult" role="status"
+            aria-live="polite"
+            style="margin-top:15px;text-align:center;font-weight:600;"></p>
+        </form>
+      </div>
+
+      <div class="review-bottom">
+        <p>شما هم تجربه خرید یا تعمیر از ما دارید؟ نظرتون برامون ارزشمنده</p>
+        <a class="review-whatsapp-link"
+          href="https://wa.me/989118031241?text=%D8%AF%D8%B1%D9%88%D8%AF%D8%8C%20%D9%85%DB%8C%E2%80%8C%D8%AE%D9%88%D8%A7%D9%85%20%D9%86%D8%B8%D8%B1%D9%85%20%D8%B1%D9%88%20%D8%AF%D8%B1%20%D9%85%D9%88%D8%B1%D8%AF%20%D8%AE%D8%B1%DB%8C%D8%AF%2F%D8%AA%D8%B9%D9%85%DB%8C%D8%B1%20%D8%AB%D8%A8%D8%AA%20%DA%A9%D9%86%D9%85"
+          target="_blank" rel="noopener">
+          ارسال نظر از طریق واتساپ
+        </a>
+      </div>
+
+    </div>
+  </section>
+
 </main>
 
-<!-- بخش نظرات مشتریان -->
-<section class="testimonials-section">
-  <div class="testimonials-inner">
-
-    <div class="testimonials-heading">
-      <h2>نظر مشتریان ما</h2>
-      <p>تجربه واقعی کسانی که از چادردوزی جزیره خرید یا تعمیر کرده‌اند</p>
-    </div>
-
-    <!-- نظرات واقعی تأییدشده از پایگاه داده -->
-    <div id="approvedReviews" class="approved-reviews" aria-live="polite">
-      <p class="review-loading">در حال دریافت نظرات مشتریان...</p>
-    </div>
-
-    <!-- فرم ثبت نظر مشتری -->
-    <div class="customer-review-form">
-      <h3>تجربه خرید یا تعمیر خود را ثبت کنید</h3>
-      <p>نظر شما پس از بررسی و تأیید مدیریت در سایت نمایش داده می‌شود.</p>
-
-      <form id="customerReviewForm">
-        <div class="form-group">
-          <label for="reviewCustomerName">نام شما *</label>
-          <input id="reviewCustomerName" type="text"
-            maxlength="80" placeholder="نام خود را وارد کنید" required>
-        </div>
-
-        <div class="form-group">
-          <label for="reviewCity">شهر</label>
-          <input id="reviewCity" type="text"
-            maxlength="60" placeholder="مثلاً آمل">
-        </div>
-
-        <div class="form-group">
-          <label for="reviewProduct">محصول یا خدمت</label>
-          <input id="reviewProduct" type="text"
-            maxlength="100" placeholder="مثلاً چادر مسافرتی یا تعمیر چادر">
-        </div>
-
-        <div class="form-group">
-          <label for="reviewRating">امتیاز شما *</label>
-          <select id="reviewRating" required>
-            <option value="5">★★★★★ عالی - ۵ ستاره</option>
-            <option value="4">★★★★☆ خوب - ۴ ستاره</option>
-            <option value="3">★★★☆☆ متوسط - ۳ ستاره</option>
-            <option value="2">★★☆☆☆ ضعیف - ۲ ستاره</option>
-            <option value="1">★☆☆☆☆ خیلی ضعیف - ۱ ستاره</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="reviewText">متن نظر شما *</label>
-          <textarea id="reviewText" rows="5" maxlength="1500"
-            placeholder="تجربه خود از خرید یا خدمات ما را بنویسید..."
-            required></textarea>
-        </div>
-
-        <button type="submit" class="submit-btn" id="reviewSubmitBtn">
-          ثبت نظر برای بررسی
-        </button>
-
-        <p id="reviewResult" role="status"
-          aria-live="polite"
-          style="margin-top:15px;text-align:center;font-weight:600;"></p>
-      </form>
-    </div>
-
-    <!-- نظرات ثابت قبلی -->
-    <div class="static-testimonials">
-
-      <article class="static-review">
-        <div class="stars">★★★★★</div>
-        <p>«چادر ۸ نفره برزنتی سفارش دادم. دوخت خیلی تمیز و محکم بود. از آمل تا شیراز کاملاً سالم رسید. کیفیت عالی.»</p>
-        <strong>amir 0917***7486 از شیراز</strong>
-        <div>خریدار چادر برزنتی</div>
-      </article>
-
-      <article class="static-review">
-        <div class="stars">★★★★★</div>
-        <p>«چادرم از چند جا پاره شده بود. تعمیر کردن و مثل روز اول شد. قیمت هم منصفانه بود. پیشنهاد می‌کنم.»</p>
-        <strong>farahnaz - 09300***985 از تهران</strong>
-        <div>خدمات تعمیر چادر</div>
-      </article>
-
-      <article class="static-review">
-        <div class="stars">★★★★★</div>
-        <p>«چادر کودک طرح سگ سفارش دادم. خیلی قشنگ و محکم بود. دخترم عاشقش شد. ارسال هم سریع انجام شد.»</p>
-        <strong>arash - 0993***4106 از ساری</strong>
-        <div>خریدار چادر کودک</div>
-      </article>
-
-      <article class="static-review">
-        <div class="stars">★★★★★</div>
-        <p>«برای باغ‌مون چادر برزنتی سفارشی دوختن. دقیقاً همون ابعادی که می‌خواستیم. کار تمیز و حرفه‌ای.»</p>
-        <strong>korosh - 0930***2004 از آمل</strong>
-        <div>سفارش سفارشی</div>
-      </article>
-
-      <blockquote class="testimonial-featured">
-        <div class="testimonial-badge">تجربه خرید عمده</div>
-        <div class="testimonial-stars">★★★★★</div>
-        <p>
-          «خرید چادر مسافرتی به‌صورت عمده در سایزهای مختلف کودک، نوجوان،
-          ۴ نفره، ۶ نفره، ۸ نفره و ۱۲ نفره داشتیم؛ در مجموع حدود ۲۷۵ عدد.
-          همه چادرها عالی بودند. از تیم J.A.T چادردوزی جزیره بابت کیفیت
-          محصولات و پیگیری خوبشان تشکر می‌کنیم. این اولین خرید ما بود و
-          حالا مشتری همیشگی این مجموعه شده‌ایم.»
-        </p>
-        <cite style="display:block;margin-top:14px;font-weight:700;color:#1a3c34;">
-          اشکان-094****0430 — ارومیه<br>
-          سفارش عمده حدود ۲۷۵ عدد
-        </cite>
-      </blockquote>
-
-    </div>
-
-    <div class="review-bottom">
-      <p>شما هم تجربه خرید یا تعمیر از ما دارید؟ نظرتون برامون ارزشمنده</p>
-      <a class="review-whatsapp-link"
-        href="https://wa.me/989118031241?text=درود،%20می‌خوام%20نظرم%20رو%20در%20مورد%20خرید%2Fتعمیر%20ثبت%20کنم"
-        target="_blank" rel="noopener">
-        ارسال نظر از طریق واتساپ
-      </a>
-    </div>
-
-  </div>
-</section>
-
- <footer class="site-footer">
+<footer class="site-footer">
   <div class="footer-top">
     <a href="index.html" class="brand" style="color:white;">
-      <img src="images/favicon.svg" alt="لوگوی چادردوزی جزیره" width="44" height="44">
+      <img src="images/favicon.svg" alt="لوگوی چادردوزی جزیره" width="44" height="44"
+           loading="lazy" decoding="async">
       <span>چادردوزی جزیره J.A.T</span>
     </a>
     <p class="footer-slogan">برای هر مسیر، یک پناه مطمئن.</p>
@@ -747,50 +804,50 @@
   <nav class="footer-menu" aria-label="پیوندهای پایین صفحه">
     <a href="products.html">محصولات</a>
     <a href="shop.html">فروشگاه</a>
+    <a href="tolid-chador.html">تولید</a>
     <a href="services.html">خدمات</a>
     <a href="gallery.html">گالری</a>
     <a href="about.html">درباره ما</a>
     <a href="blog.html">مجله سفر</a>
     <a href="contact.html">تماس</a>
+    <a href="privacy.html">حریم خصوصی</a>
   </nav>
 
   <div class="social-links" aria-label="شبکه‌های اجتماعی">
     <!-- واتساپ -->
     <a href="https://wa.me/989118031241" target="_blank" rel="noopener noreferrer" aria-label="واتساپ" title="واتساپ">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.1 0C5.55 0 .22 5.33.22 11.88c0 2.1.55 4.15 1.6 5.96L.12 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.88-5.33 11.88-11.88a11.8 11.8 0 0 0-3.47-8.44ZM12.1 21.78h-.01a9.86 9.86 0 0 1-5.02-1.37l-.36-.21-3.74.98 1-3.65-.24-.37a9.84 9.84 0 0 1-1.51-5.28c0-5.45 4.43-9.88 9.88-9.88a9.8 9.8 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.88 9.88Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"></path></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.1 0C5.55 0 .22 5.33.22 11.88c0 2.1.55 4.15 1.6 5.96L.12 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.88-5.33 11.88-11.88a11.8 11.8 0 0 0-3.47-8.44ZM12.1 21.78h-.01a9.86 9.86 0 0 1-5.02-1.37l-.36-.21-3.74.98 1-3.65-.24-.37a9.84 9.84 0 0 1-1.51-5.28c0-5.45 4.43-9.88 9.88-9.88a9.8 9.8 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.88 9.88Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"></path></svg>
     </a>
     <!-- اینستاگرام -->
-    <a href="https://instagram.com/chadoor_" target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-3a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"></path></svg>
+    <a href="https://instagram.com/chadoor_" target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام" title="اینستاگرام">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-3a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"></path></svg>
     </a>
     <!-- تلگرام -->
-    <a href="https://t.me/GATTENT" target="_blank" rel="noopener noreferrer" aria-label="تلگرام">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22.4 2.6 19 21c-.25 1.3-.95 1.6-1.92 1l-5.3-3.9-2.56 2.46c-.28.28-.52.52-1.06.52l.38-5.4L18.36 6.9c.4-.38-.09-.59-.62-.21L6.1 14.2.9 12.57c-1.13-.36-1.15-1.13.24-1.68L21.48 3c.94-.35 1.76.23.92-.4Z"></path></svg>
+    <a href="https://t.me/GATTENT" target="_blank" rel="noopener noreferrer" aria-label="تلگرام" title="تلگرام">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.4 2.6 19 21c-.25 1.3-.95 1.6-1.92 1l-5.3-3.9-2.56 2.46c-.28.28-.52.52-1.06.52l.38-5.4L18.36 6.9c.4-.38-.09-.59-.62-.21L6.1 14.2.9 12.57c-1.13-.36-1.15-1.13.24-1.68L21.48 3c.94-.35 1.76.23.92-.4Z"></path></svg>
     </a>
     <!-- ایکس -->
-    <a href="https://x.com/korosh_ariaie" target="_blank" rel="noopener noreferrer" aria-label="ایکس">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.35L5.62 22H2.5l7.25-8.29L1.8 2h6.4l4.43 6.77L18.9 2Zm-1.1 18h1.73L7.27 3.9H5.4L17.8 20Z"></path></svg>
+    <a href="https://x.com/korosh_ariaie" target="_blank" rel="noopener noreferrer" aria-label="ایکس" title="ایکس">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.35L5.62 22H2.5l7.25-8.29L1.8 2h6.4l4.43 6.77L18.9 2Zm-1.1 18h1.73L7.27 3.9H5.4L17.8 20Z"></path></svg>
     </a>
     <!-- اینستاگرام دوم -->
-    <a href="https://instagram.com/chadortent.ir" target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-3a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"></path></svg>
+    <a href="https://instagram.com/chadortent.ir" target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام دوم" title="اینستاگرام دوم">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-3a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"></path></svg>
     </a>
-   
-      <a href="https://facebook.com/travel0tent"
-         target="_blank" rel="noopener noreferrer"
-         aria-label="فیسبوک" title="فیسبوک">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M13.5 22v-8.2h2.76l.41-3.2H13.5V8.56c0-.93.26-1.56 1.6-1.56h1.7V4.14A22 22 0 0 0 14.32 4c-2.46 0-4.14 1.5-4.14 4.26v2.34H7.4v3.2h2.78V22h3.32Z"/>
-        </svg>
-      </a>
-
+    <!-- فیسبوک -->
+    <a href="https://facebook.com/travel0tent" target="_blank" rel="noopener noreferrer" aria-label="فیسبوک" title="فیسبوک">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M13.5 22v-8.2h2.76l.41-3.2H13.5V8.56c0-.93.26-1.56 1.6-1.56h1.7V4.14A22 22 0 0 0 14.32 4c-2.46 0-4.14 1.5-4.14 4.26v2.34H7.4v3.2h2.78V22h3.32Z"/>
+      </svg>
+    </a>
     <!-- یوتیوب -->
-    <a href="https://youtube.com/@chadoortent" target="_blank" rel="noopener noreferrer" aria-label="یوتیوب">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.55 3.56 12 3.56 12 3.56s-7.55 0-9.4.52A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.12c1.85.52 9.4.52 9.4.52s7.55 0 9.4-.52a3 3 0 0 0 2.1-2.12A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"></path></svg>
+    <a href="https://youtube.com/@chadoortent" target="_blank" rel="noopener noreferrer" aria-label="یوتیوب" title="یوتیوب">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.55 3.56 12 3.56 12 3.56s-7.55 0-9.4.52A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.12c1.85.52 9.4.52 9.4.52s7.55 0 9.4-.52a3 3 0 0 0 2.1-2.12A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"></path></svg>
     </a>
   </div>
+
   <div class="copyright">
-    © ۲۰۲۶ چادردوزی جزیره J.A.T
+    © <span id="copyright-year">۲۰۲۶</span> چادردوزی جزیره J.A.T
     <p>کلیه حقوق این وب‌سایت محفوظ است.</p>
   </div>
 </footer>
@@ -806,11 +863,16 @@
   <span>تیم پشتیبانی</span>
 </a>
 
-<!-- کتابخانه آیکون‌ها -->
-<script src="https://unpkg.com/lucide@latest"></script>
-
 <!-- فایل اصلی سایت؛ فقط یک بار -->
-<script src="script.js"></script>
+<script src="script.js" defer></script>
+
+<!-- سال کپی‌رایت خودکار -->
+<script>
+  (function () {
+    var el = document.getElementById('copyright-year');
+    if (el) el.textContent = new Date().getFullYear().toLocaleString('fa-IR', { useGrouping: false });
+  })();
+</script>
 
 <!-- کتابخانه Supabase -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -941,6 +1003,16 @@
     reviewForm.addEventListener("submit", async function (event) {
       event.preventDefault();
 
+      /* honeypot: اگر پر شده باشد، ربات است */
+      const honeypot = document.getElementById("reviewWebsite");
+      if (honeypot && honeypot.value.trim() !== "") {
+        reviewResult.style.color = "#15803d";
+        reviewResult.textContent =
+          "نظر شما با موفقیت ثبت شد و پس از تأیید مدیریت در سایت نمایش داده می‌شود.";
+        reviewForm.reset();
+        return;
+      }
+
       const customerName =
         document.getElementById("reviewCustomerName").value.trim();
 
@@ -1019,18 +1091,25 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "چادردوزی جزیره J.A.T",
-  "image": "https://chadooor.ir/images/favicon.svg",
-  "url": "https://chadooor.ir/",
-  "telephone": "+989118031241",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "جاده هراز، روبروی پلیس‌راه محمدآباد",
-    "addressLocality": "آمل",
-    "addressRegion": "مازندران",
-    "addressCountry": "IR"
-  }
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": "https://chadooor.ir/contact.html#webpage",
+      "url": "https://chadooor.ir/contact.html",
+      "name": "تماس و ثبت سفارش | چادردوزی جزیره آمل",
+      "description": "ثبت سفارش چادر مسافرتی و برزنتی، مشاوره رایگان و تماس با چادردوزی جزیره در آمل.",
+      "inLanguage": "fa-IR",
+      "isPartOf": { "@id": "https://chadooor.ir/#website" },
+      "about": { "@id": "https://chadooor.ir/#localbusiness" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "صفحه اصلی", "item": "https://chadooor.ir/" },
+        { "@type": "ListItem", "position": 2, "name": "تماس", "item": "https://chadooor.ir/contact.html" }
+      ]
+    }
+  ]
 }
 </script>
 
