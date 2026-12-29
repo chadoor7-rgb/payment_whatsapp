@@ -270,7 +270,17 @@ function replaceMainContent(html, productContent) {
 
 /* ---------- اسکیما محصول ---------- */
 
+/*
+  محصولات بدون قیمت (استعلامی) اسکیمای Product نمی‌گیرند؛
+  چون Google Merchant Listings بدون offers خطای «قیمت مفقود»
+  می‌دهد. برای این‌ها صفحه با متا و canonical عادی کافی است.
+  صفحه تعمیر چادر بعداً با اسکیمای مستقل Service ساخته می‌شود.
+*/
 function createProductSchema(product, canonical, imageURL, price) {
+  if (!(price > 0) || !imageURL) {
+    return '';
+  }
+
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -281,25 +291,20 @@ function createProductSchema(product, canonical, imageURL, price) {
       '@type': 'Brand',
       name: 'چادردوزی جزیره J.A.T'
     },
-    url: canonical
-  };
-
-  if (imageURL) {
-    schema.image = imageURL;
-  }
-
-  if (price > 0) {
-    schema.offers = {
+    image: [imageURL],
+    url: canonical,
+    offers: {
       '@type': 'Offer',
       url: canonical,
       priceCurrency: 'IRR',
       price: String(priceToRial(price)),
+      itemCondition: 'https://schema.org/NewCondition',
       availability: 'https://schema.org/InStock'
-    };
-  }
+    }
+  };
 
   return `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`;
-}
+ }
 
 /* ---------- محتوای صفحه محصول ---------- */
 
