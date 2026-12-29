@@ -275,6 +275,11 @@ function replaceMainContent(html, productContent) {
   چون Google Merchant Listings بدون offers خطای «قیمت مفقود»
   می‌دهد. برای این‌ها صفحه با متا و canonical عادی کافی است.
   صفحه تعمیر چادر بعداً با اسکیمای مستقل Service ساخته می‌شود.
+
+  ارسال: آماده‌سازی ۱ تا ۲ روز + تحویل ۳ تا ۵ روز (طبق اعلام فروش)
+  مرجوعی: خرید اینترنتی تا ۲۴ ساعت پس از دریافت.
+  خرید حضوری قابل مرجوع نیست — این شرط در متن صفحات
+  فروشگاه و تماس هم باید نوشته شود (قانون مصرف‌کننده).
 */
 function createProductSchema(product, canonical, imageURL, price) {
   if (!(price > 0) || !imageURL) {
@@ -299,13 +304,50 @@ function createProductSchema(product, canonical, imageURL, price) {
       priceCurrency: 'IRR',
       price: String(priceToRial(price)),
       itemCondition: 'https://schema.org/NewCondition',
-      availability: 'https://schema.org/InStock'
+      availability: 'https://schema.org/InStock',
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: {
+          '@type': 'MonetaryAmount',
+          value: '0',
+          currency: 'IRR'
+        },
+        shippingDestination: {
+          '@type': 'DefinedRegion',
+          addressCountry: 'IR'
+        },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 1,
+            maxValue: 2,
+            unitCode: 'DAY'
+          },
+          transitTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 3,
+            maxValue: 5,
+            unitCode: 'DAY'
+          }
+        }
+      },
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'IR',
+        returnPolicyCategory:
+          'https://schema.org/MerchantReturnFiniteReturnWindow',
+        merchantReturnDays: 1,
+        returnMethod:
+          'https://schema.org/ReturnByMail',
+        returnFees:
+          'https://schema.org/FreeReturn'
+      }
     }
   };
 
   return `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`;
- }
-
+}
 /* ---------- محتوای صفحه محصول ---------- */
 
 function createProductContent(product) {
