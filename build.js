@@ -67,6 +67,27 @@ function priceToRial(value) {
   return PRICE_TOMAN ? Math.round(value * 10) : Math.round(value);
 }
 
+/*
+  فهرست تصاویر یک محصول:
+  - اگر فیلد images (آرایه) داشته باشد: همان
+  - وگرنه image تکی به‌عنوان تنها تصویر
+  محصولات بدون تصویر، فهرست خالی می‌گیرند.
+*/
+function getProductImages(product) {
+  let list = [];
+
+  if (Array.isArray(product.images)) {
+    list = product.images
+      .filter(item => typeof item === 'string' && item.trim());
+  }
+
+  if (!list.length && typeof product.image === 'string' && product.image.trim()) {
+    list = [product.image.trim()];
+  }
+
+  return list;
+}
+
 function getHtmlFiles(dir) {
   return fs.readdirSync(dir)
     .filter(file =>
@@ -299,10 +320,10 @@ function replaceMainContent(html, productContent) {
 /* ---------- اسکیما محصول ---------- */
 
 /*
-  محصولات بدون قیمت (استعلامی) یا بدون تصویر، اسکیمای
-  Product نمی‌گیرند؛ چون Google Merchant Listings بدون
-  offers/image خطای «قیمت مفقود» و «image مفقود» می‌دهد.
-  برای این‌ها صفحه با متا و canonical عادی کافی است.
+  محصولات بدون تصویر، اسکیمای Product نمی‌گیرند؛
+  چون Google Merchant Listings بدون image خطای
+  «image مفقود» می‌دهد. برای این‌ها صفحه با متا و
+  canonical عادی کافی است.
   صفحه تعمیر چادر بعداً با اسکیمای مستقل Service ساخته می‌شود.
 
   ارسال: آماده‌سازی ۱ تا ۲ روز + تحویل ۳ تا ۵ روز؛
@@ -311,9 +332,12 @@ function replaceMainContent(html, productContent) {
           هزینه ارسال مرجوعی هم با مشتری است.
   خرید حضوری قابل مرجوع نیست — این شرط در متن صفحات
   فروشگاه و تماس هم باید نوشته شود (قانون مصرف‌کننده).
+
+  تصاویر به‌صورت آرایه درج می‌شوند؛ چند زاویه از یک محصول
+  شانس نمایش در نتایج غنی را بالا می‌برد.
 */
-function createProductSchema(product, canonical, imageURL, price) {
-  if (!(price > 0) || !imageURL) {
+function createProductSchema(product, canonical, imageUrls, price) {
+  if (!imageUrls.length || !(price > 0)) {
     return '';
   }
 
@@ -377,12 +401,73 @@ function createProductSchema(product, canonical, imageURL, price) {
       '@type': 'Brand',
       name: 'چادردوزی جزیره J.A.T'
     },
-    image: [imageURL],
+    image: imageUrls,
     url: canonical,
     offers: offers
   };
 
   return `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`;
+}
+
+/* ---------- گالری محصول ---------- */
+
+function buildGalleryHTML(images, name) {
+  const first = images[0] || '';
+
+  const mainImg = first
+    ? `<img id="mainProductImage"
+        src="${escapeHTML(first)}"
+        alt="${escapeHTML(name)}"
+        width="900"
+        height="675"
+        loading="eager"
+        decoding="async">`
+    : '';
+
+  const zoomTag = first
+    ? `<span class="gallery-zoom">🔍 بزرگ‌نمایی تصویر</span>`
+    : '';
+
+  const errorBox = `<div id="imageError" class="image-error"${first ? '' : ' style="display:block"'}>${
+    first ? 'تصویر این محصول در دسترس نیست.' : 'تصویر این محصول ثبت نشده است.'
+  }</div>`;
+
+  /*
+    thumbnailها فقط وقتی بیش از یک تصویر هست درج می‌شوند.
+    کلیک روی هر کدام در اسکریپت محصول، تصویر اصلی را عوض می‌کند.
+  */
+  const thumbs = images.length > 1
+    ? `<div class="product-thumbs" id="productThumbs" aria-label="تصاویر محصول">
+        ${images.map((src, index) => `
+          <button type="button"
+                  class="product-thumb${index === 0 ? ' active' : ''}"
+                  data-index="${index}"
+                  aria-label="نمایش تصویر ${index + 1} از ${images.length}">
+            <img src="${escapeHTML(src)}"
+                 alt=""
+                 loading="lazy"
+                 decoding="async"
+                 width="120"
+                 height="90">
+          </button>`).join('\n')}
+      </div>`
+    : '';
+
+  return `
+    <div class="product-gallery">
+      <div class="gallery-stage"
+           id="galleryStage"
+           title="برای بزرگ‌نمایی کلیک کنید">
+        ${mainImg}
+        ${zoomTag}
+        ${errorBox}
+      </div>
+      ${thumbs}
+      <div class="gallery-caption">
+        تصویر محصول
+      </div>
+    </div>
+  `;
 }
 
 /* ---------- محتوای صفحه محصول ---------- */
@@ -391,13 +476,13 @@ function createProductContent(product) {
   const id = Number(product.id);
   const name = escapeHTML(product.name);
   const category = escapeHTML(product.category || 'محصولات');
+  const images = getProductImages(product);
 
   const description = escapeHTML(
     product.description ||
     'برای دریافت اطلاعات بیشتر درباره این محصول با چادردوزی جزیره J.A.T تماس بگیرید.'
   );
 
-  const image = escapeHTML(product.image || '');
   const price = Number(product.price) || 0;
 
   const whatsappMessage = encodeURIComponent(
@@ -422,23 +507,6 @@ function createProductContent(product) {
       </div>
       <div class="product-price-note">
         قیمت این محصول بر اساس مشخصات و جزئیات سفارش اعلام می‌شود.
-      </div>
-    `;
-
-  const imageHTML = image
-    ? `
-      <img id="mainProductImage"
-        src="${image}"
-        alt="${name}"
-        loading="eager"
-        decoding="async">
-      <div id="imageError" class="image-error">
-        تصویر این محصول در دسترس نیست.
-      </div>
-    `
-    : `
-      <div class="image-error" style="display:block">
-        تصویر این محصول ثبت نشده است.
       </div>
     `;
 
@@ -489,19 +557,7 @@ function createProductContent(product) {
 
   return `
     <section class="product-main">
-      <div class="product-gallery">
-        <div class="gallery-stage"
-             id="galleryStage"
-             title="برای بزرگ‌نمایی کلیک کنید">
-          ${imageHTML}
-          <span class="gallery-zoom">
-            🔍 بزرگ‌نمایی تصویر
-          </span>
-        </div>
-        <div class="gallery-caption">
-          تصویر محصول
-        </div>
-      </div>
+      ${buildGalleryHTML(images, product.name)}
 
       <div class="product-summary">
         <span class="product-category">${category}</span>
@@ -628,31 +684,35 @@ function createProductContent(product) {
 /* ---------- اسکریپت تعاملات محصول ---------- */
 
 /*
-  نام و تصویر محصول با safeJSON درج می‌شوند تا
+  نام و تصاویر محصول با safeJSON درج می‌شوند تا
   «</script>» در داده، تگ اسکریپت را نبندد.
 */
 
 function createInteractionScript(product) {
   const id = Number(product.id);
   const price = Number(product.price) || 0;
+  const images = getProductImages(product);
 
   return `
 <script>
 (function () {
   "use strict";
 
-  const product = {
-    id: ${id},
-    name: ${safeJSON(product.name)},
-    price: ${price},
-    image: ${safeJSON(product.image || '')}
-  };
+  const productId = ${id};
+  const productPrice = ${price};
+
+  const productName = ${safeJSON(product.name)};
+
+  const productImages = ${safeJSON(images)};
 
   const galleryStage =
     document.getElementById("galleryStage");
 
   const mainImage =
     document.getElementById("mainProductImage");
+
+  const imageError =
+    document.getElementById("imageError");
 
   const lightbox =
     document.getElementById("lightbox");
@@ -665,6 +725,13 @@ function createInteractionScript(product) {
 
   const addButton =
     document.getElementById("addToCartBtn");
+
+  const thumbs =
+    Array.prototype.slice.call(
+      document.querySelectorAll(".product-thumb")
+    );
+
+  let currentImage = 0;
 
   let previousBodyOverflow = "";
 
@@ -711,10 +778,17 @@ function createInteractionScript(product) {
   }
 
   function addProductToCart() {
+    const cartProduct = {
+      id: productId,
+      name: productName,
+      price: productPrice,
+      image: productImages[0] || ""
+    };
+
     if (
       typeof window.chadoorAddToCart === "function"
     ) {
-      window.chadoorAddToCart(product);
+      window.chadoorAddToCart(cartProduct);
       updateCartCount();
       return;
     }
@@ -732,7 +806,7 @@ function createInteractionScript(product) {
     }
 
     const existing = cart.find(
-      item => Number(item.id) === product.id
+      item => Number(item.id) === productId
     );
 
     if (existing) {
@@ -740,7 +814,7 @@ function createInteractionScript(product) {
         (Number(existing.qty) || 1) + 1;
     } else {
       cart.push({
-        ...product,
+        ...cartProduct,
         qty: 1
       });
     }
@@ -758,20 +832,59 @@ function createInteractionScript(product) {
     }
   }
 
+  function setCurrentImage(index) {
+    if (
+      !productImages.length ||
+      !mainImage
+    ) {
+      return;
+    }
+
+    currentImage =
+      (index + productImages.length) % productImages.length;
+
+    mainImage.src = productImages[currentImage];
+    mainImage.style.display = "";
+
+    if (imageError) {
+      imageError.style.display = "none";
+    }
+
+    if (galleryStage) {
+      galleryStage.classList.remove(
+        "image-unavailable"
+      );
+    }
+
+    thumbs.forEach((thumb, thumbIndex) => {
+      thumb.classList.toggle(
+        "active",
+        thumbIndex === currentImage
+      );
+    });
+
+    if (
+      lightbox &&
+      lightbox.classList.contains("open") &&
+      lightboxImage
+    ) {
+      lightboxImage.src = productImages[currentImage];
+    }
+  }
+
   function openLightbox() {
     if (
       !mainImage ||
       !lightbox ||
       !lightboxImage ||
       !closeButton ||
-      !mainImage.getAttribute("src") ||
       mainImage.style.display === "none"
     ) {
       return;
     }
 
-    lightboxImage.src = mainImage.src;
-    lightboxImage.alt = product.name;
+    lightboxImage.src = productImages[currentImage];
+    lightboxImage.alt = productName;
 
     previousBodyOverflow =
       document.body.style.overflow;
@@ -796,6 +909,14 @@ function createInteractionScript(product) {
       previousBodyOverflow;
   }
 
+  thumbs.forEach((thumb, thumbIndex) => {
+    thumb.addEventListener("click", function (event) {
+      event.stopPropagation();
+
+      setCurrentImage(thumbIndex);
+    });
+  });
+
   if (mainImage) {
     mainImage.addEventListener("error", function () {
       mainImage.style.display = "none";
@@ -806,13 +927,10 @@ function createInteractionScript(product) {
         );
       }
 
-      const error =
-        document.getElementById("imageError");
-
-      if (error) {
-        error.style.display = "block";
+      if (imageError) {
+        imageError.style.display = "block";
       }
-    }, { once: true });
+    });
 
     if (
       mainImage.complete &&
@@ -852,12 +970,29 @@ function createInteractionScript(product) {
   document.addEventListener(
     "keydown",
     function (event) {
+      if (!lightbox) return;
+
       if (
         event.key === "Escape" &&
-        lightbox &&
         lightbox.classList.contains("open")
       ) {
         closeLightbox();
+        return;
+      }
+
+      /*
+        ناوبری تصاویر با کلید — وقتی لایت‌باکس باز است.
+        در چیدمان راست‌به‌چپ، جهت راست = تصویر قبلی.
+      */
+      if (
+        lightbox.classList.contains("open") &&
+        productImages.length > 1
+      ) {
+        if (event.key === "ArrowRight") {
+          setCurrentImage(currentImage - 1);
+        } else if (event.key === "ArrowLeft") {
+          setCurrentImage(currentImage + 1);
+        }
       }
     }
   );
@@ -868,27 +1003,6 @@ function createInteractionScript(product) {
       addProductToCart
     );
   }
-
-  document.querySelectorAll(".product-tab").forEach(tab => {
-    tab.addEventListener("click", function () {
-      document.querySelectorAll(".product-tab").forEach(item => {
-        item.classList.remove("active");
-      });
-
-      tab.classList.add("active");
-
-      const target = document.getElementById(
-        tab.dataset.target
-      );
-
-      if (target) {
-        target.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
-      }
-    });
-  });
 
   updateCartCount();
 })();
@@ -952,9 +1066,8 @@ function buildStaticProductPages(layoutParts, products) {
         .slice(0, 155)
     );
 
-    const imageURL = product.image
-      ? new URL(product.image, `${SITE_URL}/`).href
-      : '';
+    const imageUrls = getProductImages(product)
+      .map(img => new URL(img, `${SITE_URL}/`).href);
 
     const price = Number(product.price) || 0;
 
@@ -999,7 +1112,7 @@ function buildStaticProductPages(layoutParts, products) {
     const schemaHTML = createProductSchema(
       product,
       canonical,
-      imageURL,
+      imageUrls,
       price
     );
 
@@ -1074,7 +1187,7 @@ function buildStaticProductPages(layoutParts, products) {
   به صفحات product-N.html نمی‌بیند. این تابع همان کارت‌ها
   را به‌صورت HTML استاتیک داخل ظرف #productGrid درج می‌کند.
   script.js بعد از لود، همان ظرف را رندر داینامیک می‌کند و
-  محتوای استاتیک جای خود را می‌دهد — برای گوگل همیشه هست.
+  محتوای استاتیک جای خود می‌دهد — برای گوگل همیشه هست.
 
   چون build روی خود فایل‌ها اجرا می‌شود، هر بار اول بلاک
   قبلی حذف و نسخه تازه (مطابق products.json روز) درج می‌شود.
@@ -1102,7 +1215,8 @@ function buildShopStaticGrid(products) {
   const cards = products.map(product => {
     const id = Number(product.id);
     const name = escapeHTML(product.name);
-    const image = escapeHTML(product.image || '');
+    const images = getProductImages(product);
+    const image = escapeHTML(images[0] || '');
     const category = escapeHTML(product.category || '');
     const price = Number(product.price) || 0;
 
@@ -1126,7 +1240,7 @@ function buildShopStaticGrid(products) {
           <h3>${name}</h3>
           <div class="product-card-price">${priceText}</div>
         </div>
-        </a>`;
+      </a>`;
   }).join('\n');
 
   const block =
