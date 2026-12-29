@@ -78,6 +78,26 @@ function getHtmlFiles(dir) {
     .map(file => path.join(dir, file));
 }
 
+/* ---------- خواندن محصولات ---------- */
+
+function loadProducts() {
+  const productsPath = path.join(ROOT, 'products.json');
+
+  if (!fs.existsSync(productsPath)) {
+    throw new Error('فایل products.json پیدا نشد.');
+  }
+
+  const products = JSON.parse(
+    fs.readFileSync(productsPath, 'utf8')
+  );
+
+  if (!Array.isArray(products) || products.length === 0) {
+    throw new Error('فهرست محصولات خالی یا نامعتبر است.');
+  }
+
+  return products;
+}
+
 /* ---------- خواندن هدر و فوتر ---------- */
 
 /*
@@ -877,26 +897,11 @@ function createInteractionScript(product) {
 
 /* ---------- ساخت صفحات مستقل محصولات ---------- */
 
-function buildStaticProductPages(layoutParts) {
-  const productsPath = path.join(ROOT, 'products.json');
+function buildStaticProductPages(layoutParts, products) {
   const templatePath = path.join(ROOT, 'product.html');
-
-  if (!fs.existsSync(productsPath)) {
-    throw new Error('فایل products.json پیدا نشد.');
-  }
 
   if (!fs.existsSync(templatePath)) {
     throw new Error('فایل product.html پیدا نشد.');
-  }
-
-  const products = JSON.parse(
-    fs.readFileSync(productsPath, 'utf8')
-  );
-
-  if (!Array.isArray(products) || products.length === 0) {
-    throw new Error(
-      'فهرست محصولات خالی یا نامعتبر است.'
-    );
   }
 
   const template = fs.readFileSync(
@@ -1061,6 +1066,99 @@ function buildStaticProductPages(layoutParts) {
   );
 }
 
+/* ---------- گرید استاتیک محصولات در shop.html ---------- */
+
+/*
+  چرا: shop.html لیست محصولات را فقط با JS از products.json
+  می‌سازد؛ یعنی خزنده و کاربر بدون جاوااسکریپت هیچ لینکی
+  به صفحات product-N.html نمی‌بیند. این تابع همان کارت‌ها
+  را به‌صورت HTML استاتیک داخل ظرف #productGrid درج می‌کند.
+  script.js بعد از لود، همان ظرف را رندر داینامیک می‌کند و
+  محتوای استاتیک جای خود را می‌دهد — برای گوگل همیشه هست.
+
+  چون build روی خود فایل‌ها اجرا می‌شود، هر بار اول بلاک
+  قبلی حذف و نسخه تازه (مطابق products.json روز) درج می‌شود.
+*/
+const SHOP_GRID_START = '<!-- STATIC_PRODUCTS:START -->';
+const SHOP_GRID_END = '<!-- STATIC_PRODUCTS:END -->';
+
+function buildShopStaticGrid(products) {
+  const shopPath = path.join(ROOT, 'shop.html');
+
+  if (!fs.existsSync(shopPath)) {
+    console.log('! shop.html پیدا نشد؛ گرید استاتیک درج نشد.');
+    return;
+  }
+
+  let shop = fs.readFileSync(shopPath, 'utf8');
+
+  // حذف بلاک قبلی (اگر از build قبلی مانده)
+  const previousBlock = new RegExp(
+    `${SHOP_GRID_START}[\\s\\S]*?${SHOP_GRID_END}\\s*`,
+    'g'
+  );
+  shop = shop.replace(previousBlock, '');
+
+  const cards = products.map(product => {
+    const id = Number(product.id);
+    const name = escapeHTML(product.name);
+    const image = escapeHTML(product.image || '');
+    const category = escapeHTML(product.category || '');
+    const price = Number(product.price) || 0;
+
+    const priceText = price > 0
+      ? `${formatPrice(price)} تومان`
+      : 'استعلام قیمت';
+
+    const imageTag = image
+      ? `<img src="${image}" alt="${name}" loading="lazy" decoding="async">`
+      : '';
+
+    const categoryTag = category
+      ? `<span class="product-card-cat">${category}</span>`
+      : '';
+
+    return `
+      <a class="product-card" href="product-${id}.html">
+        ${imageTag}
+        <div class="product-card-body">
+          ${categoryTag}
+          <h3>${name}</h3>
+          <div class="product-card-price">${priceText}</div>
+        </div>
+      </a>`;
+  }).join('\n');
+
+  const block =
+    `${SHOP_GRID_START}
+<div class="products-grid static-products">
+${cards}
+</div>
+${SHOP_GRID_END}
+`;
+
+  // درج داخل ظرف #productGrid (اگر وجود داشته باشد)
+  const gridMatch = /<div\b(?=[^>]*\bid=["']productGrid["'])[^>]*>/i.exec(shop);
+
+  if (gridMatch) {
+    const insertAt = gridMatch.index + gridMatch[0].length;
+    shop =
+      shop.slice(0, insertAt) +
+      '\n' + block +
+      shop.slice(insertAt);
+
+    console.log('✓ Static grid: shop.html (داخل #productGrid)');
+  } else {
+    console.log(
+      '! ظرف #productGrid در shop.html پیدا نشد؛ گرید استاتیک درج نشد.'
+    );
+    fs.writeFileSync(shopPath, shop, 'utf8');
+    return;
+  }
+
+  fs.writeFileSync(shopPath, shop, 'utf8');
+}
+
 /* ---------- به‌روزرسانی خودکار نقشه سایت ---------- */
 
 /*
@@ -1069,7 +1167,7 @@ function buildStaticProductPages(layoutParts) {
   صفحه حذف‌شده از sitemap هم حذف می‌شود.
 */
 
-function updateSitemap() {
+function updateSitemap(products) {
   const sitemapPath = path.join(ROOT, 'sitemap.xml');
 
   const pageFiles = fs.readdirSync(ROOT)
@@ -1081,19 +1179,6 @@ function updateSitemap() {
     )
     .sort()
     .map(file => `${SITE_URL}/${file}`);
-
-  const products = JSON.parse(
-    fs.readFileSync(
-      path.join(ROOT, 'products.json'),
-      'utf8'
-    )
-  );
-
-  if (!Array.isArray(products)) {
-    throw new Error(
-      'فایل products.json برای ساخت نقشه سایت معتبر نیست.'
-    );
-  }
 
   const seenIds = new Set();
 
@@ -1145,6 +1230,7 @@ function updateSitemap() {
 console.log('Building headers & footers...\n');
 
 const layoutParts = loadLayoutParts();
+const products = loadProducts();
 
 getHtmlFiles(ROOT).forEach(filePath => {
   inject(
@@ -1156,10 +1242,14 @@ getHtmlFiles(ROOT).forEach(filePath => {
 
 console.log('\nBuilding independent product pages...\n');
 
-buildStaticProductPages(layoutParts);
+buildStaticProductPages(layoutParts, products);
+
+console.log('\nUpdating shop static grid...\n');
+
+buildShopStaticGrid(products);
 
 console.log('\nUpdating sitemap...\n');
 
-updateSitemap();
+updateSitemap(products);
 
 console.log('\nBuild completed successfully.');
