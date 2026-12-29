@@ -1126,7 +1126,7 @@ function buildShopStaticGrid(products) {
           <h3>${name}</h3>
           <div class="product-card-price">${priceText}</div>
         </div>
-      </a>`;
+        </a>`;
   }).join('\n');
 
   const block =
