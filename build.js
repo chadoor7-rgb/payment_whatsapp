@@ -286,8 +286,8 @@ function createProductSchema(product, canonical, imageURL, price) {
     return '';
   }
 
-  const schema = {
-    '@context': 'https://schema.org',
+const SAMPLE_SHIPPING_TOMAN = 100000;
+  '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
     description: product.description || '',
