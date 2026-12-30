@@ -4,721 +4,242 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>چادر برزنتی سفارشی | دوخت و فروش چادر برزنتی در آمل</title>
-<meta name="description" content="دوخت و فروش چادر برزنتی سفارشی در ابعاد مختلف. مقاوم، ضدآب و مناسب کمپینگ، باغ و فضای باز. تولید در چادردوزی جزیره آمل.">
-
+  <title>پارچه برزنت | خرید و استعلام قیمت | چادردوزی جزیره</title>
+  <meta name="description" content="پارچه برزنت مناسب چادر، سایبان و پوشش محافظ. استعلام قیمت، عرض و مشخصات فنی از چادردوزی جزیره آمل.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#155e55">
 
   <link rel="canonical" href="https://chadooor.ir/barezent.html">
-
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="چادردوزی جزیره">
+  <meta property="og:title" content="پارچه برزنت | چادردوزی جزیره">
+  <meta property="og:description" content="پارچه برزنت برای چادر، سایبان و پوشش محافظ — استعلام از کارگاه آمل">
+  <meta property="og:url" content="https://chadooor.ir/barezent.html">
+  <meta property="og:locale" content="fa_IR">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
 
   <style>
-    :root {
-      --green: #155e55;
-      --dark-green: #0f4c45;
-      --lime: #d5f263;
-      --text: #24312f;
-      --muted: #687572;
-      --bg: #f5f8f6;
-      --white: #fff;
-      --border: #e0e8e4;
-      --radius: 18px;
-      --shadow: 0 8px 30px rgba(15, 76, 69, .07);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      font-family: "Estedad", Tahoma, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 2;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      max-width: 100%;
-      height: auto;
-    }
-
-    button,
-    a {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .container {
-      width: min(1120px, 92%);
-      margin-inline: auto;
-    }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, .97);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(12px);
-    }
-
-    .header-inner {
-      min-height: 78px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--green);
-      font-weight: 800;
-      font-size: 17px;
-    }
-
-    .brand img {
-      width: 44px;
-      height: 44px;
-      object-fit: contain;
-    }
-
-    .nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 20px;
-      font-size: 14px;
-      color: #44534f;
-    }
-
-    .nav a:hover {
-      color: var(--green);
-    }
-
-    .breadcrumb {
-      padding: 18px 0;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .breadcrumb span {
-      margin-inline: 5px;
-      color: #9aa7a2;
-    }
-
-    .hero {
-      padding: 36px 0 55px;
-    }
-
-    .product-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 36px;
-      align-items: start;
-    }
-
-    .product-image,
-    .product-info,
-    .content-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    .product-image {
-      overflow: hidden;
-      min-height: 340px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #edf3ef;
-    }
-
-    .product-image img {
-      width: 100%;
-      min-height: 340px;
-      object-fit: cover;
-    }
-
-    .image-placeholder {
-      text-align: center;
-      padding: 45px 25px;
-      color: var(--green);
-    }
-
-    .image-placeholder svg {
-      width: 88px;
-      height: 88px;
-      margin-bottom: 12px;
-    }
-
-    .product-info {
-      padding: 30px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      background: #edf6e8;
-      color: var(--green);
-      padding: 4px 12px;
-      border-radius: 30px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    h1 {
-      font-size: clamp(25px, 3vw, 35px);
-      line-height: 1.7;
-      margin: 14px 0;
-      color: var(--dark-green);
-    }
-
-    h2 {
-      font-size: 23px;
-      line-height: 1.8;
-      color: var(--dark-green);
-      margin-top: 0;
-    }
-
-    h3 {
-      font-size: 17px;
-      color: var(--green);
-    }
-
-    .intro {
-      color: #53625d;
-      font-size: 15px;
-    }
-
-    .notice {
-      background: #f5f8e9;
-      border-right: 4px solid #a6bd45;
-      padding: 13px 16px;
-      border-radius: 9px;
-      margin: 20px 0;
-      font-size: 13px;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin: 22px 0;
-    }
-
-    .feature {
-      background: #f6f9f7;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 13px;
-    }
-
-    .feature strong {
-      display: block;
-      color: var(--green);
-      margin-bottom: 3px;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 25px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 10px 22px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      transition: .2s;
-    }
-
-    .btn-primary {
-      background: var(--green);
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background: var(--dark-green);
-    }
-
-    .btn-secondary {
-      border: 1px solid var(--green);
-      color: var(--green);
-      background: white;
-    }
-
-    .btn-secondary:hover {
-      background: #eff6f2;
-    }
-
-    .content-section {
-      padding: 0 0 30px;
-    }
-
-    .content-card {
-      padding: 30px;
-      margin-bottom: 24px;
-    }
-
-    .content-card p {
-      color: #53615d;
-      margin: 10px 0 16px;
-    }
-
-    .check-list {
-      padding-right: 22px;
-      margin: 10px 0;
-    }
-
-    .check-list li {
-      padding: 5px 0;
-    }
-
-    .spec-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 16px;
-    }
-
-    .spec-table th,
-    .spec-table td {
-      text-align: right;
-      padding: 13px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    .spec-table th {
-      width: 35%;
-      color: var(--green);
-      background: #f6f9f7;
-    }
-
-    .faq-item {
-      padding: 16px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .faq-item:last-child {
-      border-bottom: 0;
-    }
-
-    .faq-item h3 {
-      margin: 0 0 7px;
-    }
-
-    .faq-item p {
-      margin: 0;
-    }
-
-    .cta {
-      text-align: center;
-      padding: 35px 22px;
-      background: var(--dark-green);
-      color: white;
-      border-radius: var(--radius);
-      margin-bottom: 45px;
-    }
-
-    .cta h2 {
-      color: white;
-      margin-bottom: 8px;
-    }
-
-    .cta p {
-      color: #e1efeb;
-    }
-
-    .cta .btn {
-      background: var(--lime);
-      color: #20352f;
-      margin-top: 10px;
-    }
-
-    .site-footer {
-      background: #103d37;
-      color: #e5efeb;
-      padding: 30px 0;
-      font-size: 13px;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
+    /* فقط استایل‌های مخصوص محتوای این صفحه */
+    .page-wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 40px; }
+    .breadcrumb { font-size: 13px; color: #68736f; margin-bottom: 20px; }
+    .breadcrumb a { color: #155e55; text-decoration: none; }
+    .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; margin-bottom: 28px; }
+    .product-image { background: #edf3ef; border-radius: 16px; overflow: hidden; border: 1px solid #e3eae5; }
+    .product-image img { width: 100%; display: block; min-height: 280px; object-fit: cover; }
+    .product-info { background: #fff; border: 1px solid #e3eae5; border-radius: 16px; padding: 28px; }
+    .eyebrow { display: inline-block; background: #edf6e8; color: #155e55; padding: 4px 12px; border-radius: 30px; font-size: 12px; font-weight: 700; }
+    .product-info h1 { font-size: clamp(22px, 3vw, 30px); color: #10483f; margin: 12px 0; line-height: 1.6; }
+    .intro { color: #53625d; font-size: 15px; line-height: 1.9; }
+    .notice { background: #f5f8e9; border-right: 4px solid #a6bd45; padding: 12px 14px; border-radius: 8px; margin: 18px 0; font-size: 13px; }
+    .features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0; }
+    .feature { background: #f6f9f7; border: 1px solid #e3eae5; border-radius: 10px; padding: 12px; font-size: 13px; }
+    .feature strong { display: block; color: #155e55; margin-bottom: 3px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .content-card { background: #fff; border: 1px solid #e3eae5; border-radius: 16px; padding: 26px; margin-bottom: 18px; }
+    .content-card h2 { color: #10483f; font-size: 20px; margin-top: 0; }
+    .content-card p, .content-card li { color: #53615d; line-height: 1.9; }
+    .check-list { padding-right: 20px; }
+    .spec-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    .spec-table th, .spec-table td { text-align: right; padding: 12px; border-bottom: 1px solid #e3eae5; }
+    .spec-table th { width: 35%; color: #155e55; background: #f6f9f7; }
+    .faq-item { padding: 14px 0; border-bottom: 1px solid #e3eae5; }
+    .faq-item:last-child { border-bottom: 0; }
+    .faq-item h3 { margin: 0 0 6px; color: #155e55; font-size: 16px; }
+    .page-cta { text-align: center; padding: 32px 20px; background: #10483f; color: #fff; border-radius: 16px; margin: 28px 0 10px; }
+    .page-cta h2 { color: #fff; margin: 0 0 8px; }
+    .page-cta p { color: #e1efeb; margin: 0 0 14px; }
+    .page-cta .btn { background: #d5f263; color: #20352f; }
     @media (max-width: 800px) {
-      .header-inner {
-        padding: 12px 0;
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 10px;
-      }
-
-      .nav {
-        gap: 12px;
-      }
-
-      .product-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-
-      .product-image,
-      .product-image img {
-        min-height: 260px;
-      }
-
-      .product-info,
-      .content-card {
-        padding: 22px;
-      }
-
-      .hero {
-        padding-top: 18px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .brand {
-        font-size: 15px;
-      }
-
-      .nav {
-        font-size: 12px;
-      }
-
-      .features {
-        grid-template-columns: 1fr;
-      }
-
-      .actions {
-        flex-direction: column;
-      }
-
-      .btn {
-        width: 100%;
-      }
-
-      .spec-table th,
-      .spec-table td {
-        padding: 10px 8px;
-        font-size: 13px;
-      }
+      .product-grid { grid-template-columns: 1fr; }
+      .features { grid-template-columns: 1fr; }
+      .actions { flex-direction: column; }
+      .actions .btn { width: 100%; text-align: center; }
     }
   </style>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "پارچه برزنت | چادردوزی جزیره J.A.T",
-    "description": "معرفی پارچه برزنت و راهنمای انتخاب آن برای چادر، سایبان و پوشش‌های محافظ.",
-    "url": "https://chadooor.ir/parcheh-berenzt.html",
-    "inLanguage": "fa-IR",
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "چادردوزی جزیره J.A.T",
-      "url": "https://chadooor.ir/"
+    "@type": "Product",
+    "name": "پارچه برزنت",
+    "description": "پارچه برزنت مناسب چادر، سایبان و پوشش‌های محافظ — استعلام از چادردوزی جزیره آمل",
+    "image": "https://chadooor.ir/images/barezent1.webp",
+    "brand": { "@type": "Brand", "name": "چادردوزی جزیره J.A.T" },
+    "offers": {
+      "@type": "Offer",
+      "availability": "https://schema.org/InStock",
+      "priceCurrency": "IRR",
+      "url": "https://chadooor.ir/barezent.html"
     }
   }
   </script>
-  <link rel="canonical" href="https://chadooor.ir/barezent.html">
 </head>
-
 <body>
 
+<!-- هدر اصلی سایت -->
 <header class="site-header sticky-header">
-  <a href="index.html" class="brand">
-    <img src="images/favicon.svg" alt="لوگو چادردوزی جزیره" class="brand-logo" width="44" height="44">
+  <a href="index.html" class="brand" aria-label="صفحه اصلی چادردوزی جزیره">
+    <img src="images/favicon.svg" alt="لوگو چادردوزی جزیره J.A.T" class="brand-logo" width="56" height="56" decoding="async">
     <span>چادردوزی جزیره J.A.T</span>
   </a>
-  <nav class="main-nav" aria-label="منوی اصلی">
+
+  <nav class="main-nav" id="main-nav" aria-label="منوی اصلی">
     <a href="products.html">محصولات</a>
-    <a href="tolid-chador.html">تولید</a>
     <a href="shop.html">فروشگاه</a>
+    <a href="tolid-chador.html">تولید</a>
     <a href="services.html">خدمات</a>
     <a href="gallery.html">گالری</a>
     <a href="about.html">درباره ما</a>
     <a href="blog.html">مجله سفر</a>
-    <a href="privacy.html">حریم خصوصی</a>
+    <a href="contact.html">تماس</a>
   </nav>
+
   <div class="header-actions">
-    <a class="cart-link" href="cart.html" aria-label="سبد خرید">🛒 <span id="cartCount">0</span></a>
-    <a href="contact.html" class="btn btn-primary btn-sm">تماس و ثبت سفارش</a>
+    <a class="cart-link" href="cart.html" aria-label="سبد خرید">
+      <span aria-hidden="true">🛒</span>
+      <span id="cartCount">0</span>
+    </a>
+    <a href="contact.html" class="btn btn-primary btn-sm">ثبت سفارش</a>
   </div>
-  <button class="menu-toggle" aria-label="منو" aria-expanded="false">☰</button>
+
+  <button class="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="main-nav">☰</button>
 </header>
 
-  <main class="container">
+<main>
+  <div class="page-wrap">
 
     <nav class="breadcrumb" aria-label="مسیر صفحه">
-      <a href="index.html">خانه</a>
-      <span>/</span>
-      <a href="shop.html">فروشگاه</a>
-      <span>/</span>
+      <a href="index.html">خانه</a> /
+      <a href="shop.html">فروشگاه</a> /
       <strong>پارچه برزنت</strong>
     </nav>
 
-    <section class="hero">
-      <div class="product-grid">
+    <section class="product-grid">
+      <div class="product-image">
+        <img src="images/barezent1.webp" alt="پارچه برزنت چادردوزی جزیره" loading="eager" onerror="this.src='images/favicon.svg'">
+      </div>
 
+      <div class="product-info">
+        <span class="eyebrow">محصولات چادردوزی جزیره</span>
+        <h1>پارچه برزنت؛ مناسب پوشش و تولید تجهیزات</h1>
+        <p class="intro">
+          پارچه برزنت از متریال‌های پرکاربرد در ساخت چادر برزنتی، سایبان و انواع پوشش‌های محافظ است.
+          انتخاب نوع مناسب آن به ابعاد مورد نیاز، شرایط مصرف و مشخصات فنی پارچه بستگی دارد.
+        </p>
 
-<img
-  class="article-cover"
-  src="images/barezent1.webp"
-  alt="برزنت"
-  loading="eager"
-  onerror="images/barezent1.webp'">
-
-<div class="article-body">
-
-        <div class="product-info">
-          <span class="eyebrow">محصولات چادردوزی جزیره</span>
-
-          <h1>پارچه برزنت؛ مناسب پوشش و تولید تجهیزات</h1>
-
-          <p class="intro">
-            پارچه برزنت از متریال‌های پرکاربرد در ساخت چادر برزنتی،
-            سایبان و انواع پوشش‌های محافظ است. انتخاب نوع مناسب آن
-            به ابعاد مورد نیاز، شرایط مصرف و مشخصات فنی پارچه بستگی دارد.
-          </p>
-
-          <div class="notice">
-            مشخصات فنی، موجودی، عرض قابل سفارش و قیمت این محصول باید
-            پیش از خرید از مجموعه JATاستعلام شود.
-          </div>
-
-          <div class="features">
-            <div class="feature">
-              <strong>کاربردهای متنوع</strong>
-              چادر، سایبان و پوشش محافظ
-            </div>
-            <div class="feature">
-              <strong>انتخاب متناسب با نیاز</strong>
-              با توجه به ابعاد پروژه
-            </div>
-            <div class="feature">
-              <strong>مشخصات فنی</strong>
-              قابل بررسی پیش از سفارش
-            </div>
-            <div class="feature">
-              <strong>ثبت درخواست</strong>
-              برای استعلام قیمت و موجودی
-            </div>
-          </div>
-
-          <div class="actions">
-            <a class="btn btn-primary"
-               href="https://wa.me/989118031241?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%AE%D8%B1%DB%8C%D8%AF%20%D9%BE%D8%A7%D8%B1%DA%86%D9%87%20%D8%A8%D8%B1%D8%B2%D9%86%D8%AA%20%D9%88%20%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85%20%D9%82%DB%8C%D9%85%D8%AA%20%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C%DB%8C%20%D9%85%DB%8C%E2%80%8C%D8%AE%D9%88%D8%A7%D9%87%D9%85."
-               target="_blank" rel="noopener noreferrer">
-              استعلام قیمت در واتساپ
-            </a>
-
-            <a class="btn btn-secondary" href="contact.html">
-              ثبت سفارش
-            </a>
-          </div>
+        <div class="notice">
+          مشخصات فنی، موجودی، عرض قابل سفارش و قیمت این محصول باید پیش از خرید از مجموعه J.A.T استعلام شود.
         </div>
 
+        <div class="features">
+          <div class="feature"><strong>کاربردهای متنوع</strong>چادر، سایبان و پوشش محافظ</div>
+          <div class="feature"><strong>انتخاب متناسب با نیاز</strong>با توجه به ابعاد پروژه</div>
+          <div class="feature"><strong>مشخصات فنی</strong>قابل بررسی پیش از سفارش</div>
+          <div class="feature"><strong>ثبت درخواست</strong>برای استعلام قیمت و موجودی</div>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-primary"
+             href="https://wa.me/989118031241?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%AE%D8%B1%DB%8C%D8%AF%20%D9%BE%D8%A7%D8%B1%DA%86%D9%87%20%D8%A8%D8%B1%D8%B2%D9%86%D8%AA%20%D9%88%20%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85%20%D9%82%DB%8C%D9%85%D8%AA%20%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C%DB%8C%20%D9%85%DB%8C%E2%80%8C%D8%AE%D9%88%D8%A7%D9%87%D9%85."
+             target="_blank" rel="noopener noreferrer">استعلام قیمت در واتساپ</a>
+          <a class="btn btn-secondary" href="contact.html">ثبت سفارش</a>
+        </div>
       </div>
     </section>
 
-    <section class="content-section">
-      <article class="content-card">
-        <h2>معرفی پارچه برزنت</h2>
-
-        <p>
-          پارچه برزنت در تولید و ساخت پوشش‌های مختلف مورد استفاده قرار
-          می‌گیرد. ویژگی‌هایی مانند جنس الیاف، نوع پوشش، گرماژ و عرض پارچه
-          در انتخاب محصول مناسب نقش دارند. به همین دلیل، بهتر است پارچه
-          بر اساس نوع کاربرد و شرایط استفاده انتخاب شود.
-        </p>
-
-        <p>
-          در چادردوزی جزیره J.A.T می‌توانید برای بررسی نیاز پروژه،
-          انتخاب پوشش مناسب و اطلاع از امکان سفارش محصولات مرتبط
-          با چادر و پوشش‌های محافظ، درخواست خود را مطرح کنید.
-        </p>
-      </article>
-
-      <article class="content-card">
-        <h2>کاربردهای پارچه برزنت</h2>
-
-        <ul class="check-list">
-          <li>تولید چادرهای برزنتی با توجه به نوع پارچه</li>
-          <li>ساخت سایبان و پوشش‌های سفارشی</li>
-          <li>پوشش برخی تجهیزات و کالاها</li>
-          <li>تولید روکش‌های محافظ متناسب با ابعاد مورد نیاز</li>
-          <li>کاربردهای کارگاهی و صنعتی متناسب با مشخصات فنی</li>
-        </ul>
-
-        <p>
-          مناسب بودن هر پارچه برای یک کاربرد خاص باید با توجه به
-          ویژگی‌های واقعی آن بررسی شود؛ برای مثال، همه انواع برزنت
-          الزاماً ضدآب یا مناسب استفاده طولانی‌مدت در فضای باز نیستند.
-        </p>
-      </article>
-
-      <article class="content-card">
-        <h2>مشخصات فنی و ابعاد پارچه برزنت</h2>
-
-        <p>
-          اطلاعات زیر باید برای محصول موجود در فروشگاه چادردوزی جزیره
-          پس از تأیید JAT شود.
-        </p>
-
-        <table class="spec-table">
-          <tbody>
-            <tr>
-              <th scope="row">نوع محصول</th>
-              <td>پارچه برزنت</td>
-            </tr>
-            <tr>
-              <th scope="row">گرماژ</th>
-              <td>مشاوره</td>
-            </tr>
-            <tr>
-              <th scope="row">عرض پارچه</th>
-              <td>100-200سانتیمتر</td>
-            </tr>
-            <tr>
-              <th scope="row">طول رول یا متراژ فروش</th>
-              <td>نیازمند استعلام</td>
-            </tr>
-            <tr>
-              <th scope="row">ضدآب بودن</th>
-              <td>برزنت متنوع است باید بر اساس مشخصات واقعی پارچه تأیید شود</td>
-            </tr>
-            <tr>
-              <th scope="row">قیمت</th>
-              <td>برای اطلاع از قیمت روز تماس بگیرید</td>
-            </tr>
-          </tbody>
-        </table>
-      </article>
-
-      <article class="content-card">
-        <h2>راهنمای خرید برزنت</h2>
-
-        <h3>۱. مشخص کردن نوع مصرف</h3>
-        <p>
-          ابتدا تعیین کنید پارچه برای چادر، سایبان، روکش یا کاربرد
-          دیگری مورد نیاز است. شرایط استفاده بر انتخاب نوع پارچه تأثیر دارد.
-        </p>
-
-        <h3>۲. انتخاب عرض و متراژ</h3>
-        <p>
-          ابعاد محل پوشش را اندازه‌گیری کنید و با در نظر گرفتن محل دوخت،
-          لبه‌ها و میزان برش مورد نیاز، متراژ مناسب را مشخص کنید.
-        </p>
-
-        <h3>۳. بررسی مشخصات فنی</h3>
-        <p>
-          پیش از خرید، اطلاعات مربوط به گرماژ، جنس، پوشش سطحی و مقاومت
-          مورد انتظار را از JAT دریافت کنید.
-        </p>
-
-        <h3>۴. استعلام قیمت و موجودی</h3>
-        <p>
-          قیمت نهایی ممکن است با توجه به نوع پارچه، متراژ، عرض و شیوه
-          عرضه متفاوت باشد. پیش از ثبت سفارش، اطلاعات نهایی را تأیید کنید.
-        </p>
-      </article>
-
-      <article class="content-card">
-        <h2>سؤالات متداول درباره پارچه برزنت</h2>
-
-        <div class="faq-item">
-          <h3>پارچه برزنت چه کاربردی دارد؟</h3>
-          <p>
-            بسته به جنس و پوشش پارچه، می‌توان از آن در تولید چادر،
-            سایبان و پوشش‌های محافظ استفاده کرد.
-          </p>
-        </div>
-
-        <div class="faq-item">
-          <h3>آیا همه پارچه‌های برزنت ضدآب هستند؟</h3>
-          <p>
-            خیر. ضدآب بودن به جنس، پوشش و ویژگی‌های فنی پارچه بستگی دارد
-            و باید برای محصول مورد نظر تأیید شود.
-          </p>
-        </div>
-
-        <div class="faq-item">
-          <h3>قیمت پارچه برزنت چگونه تعیین می‌شود؟</h3>
-          <p>
-            نوع پارچه، گرماژ، عرض، متراژ و شرایط عرضه می‌توانند بر قیمت
-            تأثیر بگذارند. برای دریافت قیمت دقیق باید مشخصات محصول استعلام شود.
-          </p>
-        </div>
-
-        <div class="faq-item">
-          <h3>چگونه برای خرید برزنت سفارش ثبت کنیم؟</h3>
-          <p>
-            از طریق واتساپ یا صفحه تماس با ما، کاربرد مورد نظر و ابعاد
-            مورد نیاز خود را ارسال کنید تا امکان سفارش بررسی شود.
-          </p>
-        </div>
-      </article>
-    </section>
-
-    <section class="cta">
-      <h2>برای انتخاب پارچه برزنت راهنمایی می‌خواهید؟</h2>
+    <article class="content-card">
+      <h2>معرفی پارچه برزنت</h2>
       <p>
-        برای استعلام مشخصات، موجودی، قیمت و امکان سفارش با چادردوزی
-        جزیره J.A.T در ارتباط باشید.
+        پارچه برزنت در تولید و ساخت پوشش‌های مختلف مورد استفاده قرار می‌گیرد.
+        ویژگی‌هایی مانند جنس الیاف، نوع پوشش، گرماژ و عرض پارچه در انتخاب محصول مناسب نقش دارند.
       </p>
+      <p>
+        در چادردوزی جزیره J.A.T می‌توانید برای بررسی نیاز پروژه، انتخاب پوشش مناسب و اطلاع از امکان سفارش، درخواست خود را مطرح کنید.
+      </p>
+    </article>
 
+    <article class="content-card">
+      <h2>کاربردهای پارچه برزنت</h2>
+      <ul class="check-list">
+        <li>تولید چادرهای برزنتی با توجه به نوع پارچه</li>
+        <li>ساخت سایبان و پوشش‌های سفارشی</li>
+        <li>پوشش برخی تجهیزات و کالاها</li>
+        <li>تولید روکش‌های محافظ متناسب با ابعاد مورد نیاز</li>
+        <li>کاربردهای کارگاهی و صنعتی متناسب با مشخصات فنی</li>
+      </ul>
+      <p>
+        مناسب بودن هر پارچه برای یک کاربرد خاص باید با توجه به ویژگی‌های واقعی آن بررسی شود؛
+        برای مثال، همه انواع برزنت الزاماً ضدآب یا مناسب استفاده طولانی‌مدت در فضای باز نیستند.
+      </p>
+    </article>
+
+    <article class="content-card">
+      <h2>مشخصات فنی و ابعاد پارچه برزنت</h2>
+      <p>اطلاعات زیر باید برای محصول موجود پس از تأیید J.A.T استعلام شود.</p>
+      <table class="spec-table">
+        <tbody>
+          <tr><th scope="row">نوع محصول</th><td>پارچه برزنت</td></tr>
+          <tr><th scope="row">گرماژ</th><td>نیازمند مشاوره</td></tr>
+          <tr><th scope="row">عرض پارچه</th><td>۱۰۰ تا ۲۰۰ سانتی‌متر</td></tr>
+          <tr><th scope="row">طول رول یا متراژ فروش</th><td>نیازمند استعلام</td></tr>
+          <tr><th scope="row">ضدآب بودن</th><td>بسته به نوع پارچه؛ باید تأیید شود</td></tr>
+          <tr><th scope="row">قیمت</th><td>برای اطلاع از قیمت روز تماس بگیرید</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="content-card">
+      <h2>راهنمای خرید برزنت</h2>
+      <h3>۱. مشخص کردن نوع مصرف</h3>
+      <p>ابتدا تعیین کنید پارچه برای چادر، سایبان، روکش یا کاربرد دیگری است.</p>
+      <h3>۲. انتخاب عرض و متراژ</h3>
+      <p>ابعاد محل پوشش را اندازه‌گیری کنید و متراژ را با در نظر گرفتن دوخت و برش مشخص کنید.</p>
+      <h3>۳. بررسی مشخصات فنی</h3>
+      <p>گرماژ، جنس، پوشش سطحی و مقاومت مورد انتظار را پیش از خرید استعلام کنید.</p>
+      <h3>۴. استعلام قیمت و موجودی</h3>
+      <p>قیمت نهایی با توجه به نوع پارچه، متراژ و عرض متفاوت است؛ قبل از سفارش تأیید کنید.</p>
+    </article>
+
+    <article class="content-card">
+      <h2>سؤالات متداول درباره پارچه برزنت</h2>
+      <div class="faq-item">
+        <h3>پارچه برزنت چه کاربردی دارد؟</h3>
+        <p>بسته به جنس و پوشش، در تولید چادر، سایبان و پوشش‌های محافظ استفاده می‌شود.</p>
+      </div>
+      <div class="faq-item">
+        <h3>آیا همه پارچه‌های برزنت ضدآب هستند؟</h3>
+        <p>خیر. ضدآب بودن به جنس و پوشش پارچه بستگی دارد و باید برای محصول مورد نظر تأیید شود.</p>
+      </div>
+      <div class="faq-item">
+        <h3>قیمت پارچه برزنت چگونه تعیین می‌شود؟</h3>
+        <p>نوع پارچه، گرماژ، عرض و متراژ روی قیمت اثر دارد. برای قیمت دقیق استعلام بگیرید.</p>
+      </div>
+      <div class="faq-item">
+        <h3>چگونه سفارش ثبت کنیم؟</h3>
+        <p>از طریق واتساپ یا صفحه تماس، کاربرد و ابعاد مورد نیاز را ارسال کنید.</p>
+      </div>
+    </article>
+
+    <section class="page-cta">
+      <h2>برای انتخاب پارچه برزنت راهنمایی می‌خواهید؟</h2>
+      <p>برای استعلام مشخصات، موجودی و قیمت با چادردوزی جزیره در ارتباط باشید.</p>
       <a class="btn"
          href="https://wa.me/989118031241?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%B3%D9%81%D8%A7%D8%B1%D8%B4%20%D9%BE%D8%A7%D8%B1%DA%86%D9%87%20%D8%A8%D8%B1%D8%B2%D9%86%D8%AA%20%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%D8%A7%D8%AA%20%D9%85%DB%8C%E2%80%8C%D8%AE%D9%88%D8%A7%D9%87%D9%85."
-         target="_blank" rel="noopener noreferrer">
-        ارتباط از طریق واتساپ
-      </a>
+         target="_blank" rel="noopener noreferrer">ارتباط از طریق واتساپ</a>
     </section>
 
-  </main>
+  </div>
+</main>
 
+<!-- فوتر اصلی سایت -->
 <footer class="site-footer">
   <div class="footer-top">
-    <a href="index.html" class="brand">
-      <img src="images/favicon.svg" alt="لوگوی چادردوزی جزیره" width="44" height="44">
+    <a href="index.html" class="brand" aria-label="صفحه اصلی چادردوزی جزیره">
+      <img src="images/favicon.svg" alt="لوگو چادردوزی جزیره J.A.T" class="brand-logo" width="56" height="56" decoding="async">
       <span>چادردوزی جزیره J.A.T</span>
     </a>
     <p class="footer-slogan">برای هر مسیر، یک پناه مطمئن.</p>
@@ -727,67 +248,27 @@
   <nav class="footer-menu" aria-label="پیوندهای پایین صفحه">
     <a href="products.html">محصولات</a>
     <a href="shop.html">فروشگاه</a>
+    <a href="tolid-chador.html">تولید</a>
     <a href="services.html">خدمات</a>
     <a href="gallery.html">گالری</a>
     <a href="about.html">درباره ما</a>
     <a href="blog.html">مجله سفر</a>
-    <a href="contact.html">تماس </a>
+    <a href="contact.html">تماس</a>
+    <a href="privacy.html">حریم خصوصی</a>
   </nav>
 
   <div class="social-links" aria-label="شبکه‌های اجتماعی">
-    <a href="https://wa.me/989118031241"
-       target="_blank" rel="noopener noreferrer"
-       aria-label="واتساپ" title="واتساپ">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M20.52 3.48A11.82 11.82 0 0 0 12.1 0C5.55 0 .22 5.33.22 11.88c0 2.1.55 4.15 1.6 5.96L.12 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.88-5.33 11.88-11.88a11.8 11.8 0 0 0-3.47-8.44ZM12.1 21.78h-.01a9.86 9.86 0 0 1-5.02-1.37l-.36-.21-3.74.98 1-3.65-.24-.37a9.84 9.84 0 0 1-1.51-5.28c0-5.45 4.43-9.88 9.88-9.88a9.8 9.8 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.88 9.88Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
-      </svg>
+    <a href="https://wa.me/989118031241" target="_blank" rel="noopener noreferrer" aria-label="واتساپ" title="واتساپ">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.1 0C5.55 0 .22 5.33.22 11.88c0 2.1.55 4.15 1.6 5.96L.12 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.88-5.33 11.88-11.88a11.8 11.8 0 0 0-3.47-8.44ZM12.1 21.78h-.01a9.86 9.86 0 0 1-5.02-1.37l-.36-.21-3.74.98 1-3.65-.24-.37a9.84 9.84 0 0 1-1.51-5.28c0-5.45 4.43-9.88 9.88-9.88a9.8 9.8 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.88 9.88Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
     </a>
-
-    <a href="https://instagram.com/chadoor_"
-       target="_blank" rel="noopener noreferrer"
-       aria-label="اینستاگرام" title="اینستاگرام">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-3a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/>
-      </svg>
+    <a href="https://instagram.com/chadoor_" target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام" title="اینستاگرام">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-3a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>
     </a>
-
-    <a href="https://t.me/GATTENT"
-       target="_blank" rel="noopener noreferrer"
-       aria-label="تلگرام" title="تلگرام">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M22.4 2.6 19 21c-.25 1.3-.95 1.6-1.92 1l-5.3-3.9-2.56 2.46c-.28.28-.52.52-1.06.52l.38-5.4L18.36 6.9c.4-.38-.09-.59-.62-.21L6.1 14.2.9 12.57c-1.13-.36-1.15-1.13.24-1.68L21.48 3c.94-.35 1.76.23.92-.4Z"/>
-      </svg>
+    <a href="https://t.me/chadoorJAT" target="_blank" rel="noopener noreferrer" aria-label="تلگرام" title="تلگرام">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.4 2.6 19 21c-.25 1.3-.95 1.6-1.92 1l-5.3-3.9-2.56 2.46c-.28.28-.52.52-1.06.52l.38-5.4L18.36 6.9c.4-.38-.09-.59-.62-.21L6.1 14.2.9 12.57c-1.13-.36-1.15-1.13.24-1.68L21.48 3c.94-.35 1.76.23.92-.4Z"/></svg>
     </a>
-
-    <a href="https://x.com/korosh_ariaie"
-       target="_blank" rel="noopener noreferrer"
-       aria-label="ایکس" title="ایکس">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.35L5.62 22H2.5l7.25-8.29L1.8 2h6.4l4.43 6.77L18.9 2Zm-1.1 18h1.73L7.27 3.9H5.4L17.8 20Z"/>
-      </svg>
-    </a>
-
-    <a href="https://instagram.com/chadortent.ir"
-       target="_blank" rel="noopener noreferrer"
-       aria-label="اینستاگرام" title="اینستاگرام">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-3a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/>
-      </svg>
-    </a>
-    <a href="https://facebook.com/travel0tent"
-       target="_blank" rel="noopener noreferrer"
-       aria-label="فیسبوک" title="فیسبوک">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M13.5 22v-8.2h2.76l.41-3.2H13.5V8.56c0-.93.26-1.56 1.6-1.56h1.7V4.14A22 22 0 0 0 14.32 4c-2.46 0-4.14 1.5-4.14 4.26v2.34H7.4v3.2h2.78V22h3.32Z"/>
-      </svg>
-    </a>
-
-    <a href="https://youtube.com/@chadoortent"
-       target="_blank" rel="noopener noreferrer"
-       aria-label="یوتیوب" title="یوتیوب">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.55 3.56 12 3.56 12 3.56s-7.55 0-9.4.52A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.12c1.85.52 9.4.52 9.4.52s7.55 0 9.4-.52a3 3 0 0 0 2.1-2.12A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
-      </svg>
+    <a href="https://youtube.com/@chadoortent" target="_blank" rel="noopener noreferrer" aria-label="یوتیوب" title="یوتیوب">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.55 3.56 12 3.56 12 3.56s-7.55 0-9.4.52A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.12c1.85.52 9.4.52 9.4.52s7.55 0 9.4-.52a3 3 0 0 0 2.1-2.12A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
     </a>
   </div>
 
@@ -797,35 +278,11 @@
   </div>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js" defer></script>
 
-<!-- اطلاعات کسب‌وکار برای موتورهای جست‌وجو -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "چادردوزی جزیره J.A.T",
-  "image": "https://chadooor.ir/images/favicon.svg",
-  "url": "https://chadooor.ir/",
-  "telephone": "+989118031241",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "جاده هراز، روبروی پلیس‌راه محمدآباد",
-    "addressLocality": "آمل",
-    "addressRegion": "مازندران",
-    "addressCountry": "IR"
-  }
-}
-</script>
-
-<!-- دکمه شناور واتساپ -->
-<a
-  href="https://wa.me/989118031241?text=%D8%AF%D8%B1%D9%88%D8%AF%D8%8C%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%20%DA%86%D8%A7%D8%AF%D8%B1%20%D8%B3%D9%88%D8%A7%D9%84%20%D8%AF%D8%A7%D8%B1%D9%85"
-  class="floating-whatsapp"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="مشاوره از طریق واتساپ"
-  title="گفتگو در واتساپ">
+<a href="https://wa.me/989118031241?text=%D8%AF%D8%B1%D9%88%D8%AF%D8%8C%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%20%D9%BE%D8%A7%D8%B1%DA%86%D9%87%20%D8%A8%D8%B1%D8%B2%D9%86%D8%AA%20%D8%B3%D9%88%D8%A7%D9%84%20%D8%AF%D8%A7%D8%B1%D9%85"
+   class="floating-whatsapp" target="_blank" rel="noopener noreferrer"
+   aria-label="مشاوره از طریق واتساپ" title="گفتگو در واتساپ">
   <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
   </svg>
